@@ -381,6 +381,7 @@ header nav ul li a:hover {
     width: 2.5em;
     height: auto;
     margin-right: 0.2em;
+    border-radius: 50%;
 }
 
 .user-name {
