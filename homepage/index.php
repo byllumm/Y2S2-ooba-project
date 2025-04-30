@@ -1,3 +1,9 @@
+<?php
+require_once '../database/connectdb.php';
+$db = getDatabaseConnection();
+?>
+
+
 <!DOCTYPE html>
 <html lang = "en-US">
     <head>
@@ -54,9 +60,12 @@
             </form>
         </section>
 
+        <?php
+            $stmt = $db->query('SELECT name_ FROM categories');
+            $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        ?>
         <section class="categories-section">
             <h2 class="categories-title">Categories</h2>
-            
             <div class="categories-slider">
                 <div class="categories-arrows">
                     <button class="categories-backwards-button" type="button">
@@ -66,16 +75,10 @@
                         <span class="material-symbols-rounded">arrow_forward_ios</span>
                     </button>
                 </div>
-                
                 <div class="categories-container">
-                    <div class="category-box"><a href="#">Programming & Tech</a></div>
-                    <div class="category-box"><a href="#">Graphics & Design</a></div>
-                    <div class="category-box"><a href="#">Writing & Translation</a></div>
-                    <div class="category-box"><a href="#">Video & Animation</a></div>
-                    <div class="category-box"><a href="#">Music & Audio</a></div>
-                    <div class="category-box"><a href="#">Digital Marketing</a></div>
-                    <div class="category-box"><a href="#">Business & Finance</a></div>
-                    <div class="category-box"><a href="#">SEO Services</a></div>
+                    <?php foreach ($categories as $category): ?>
+                        <div class="category-box"><a href="#"><?= htmlspecialchars($category['name_']) ?></a></div>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </section>

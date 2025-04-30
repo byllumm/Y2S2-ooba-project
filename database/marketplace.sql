@@ -22,8 +22,7 @@ CREATE TABLE users (
 
 CREATE TABLE categories (
     id_ INTEGER PRIMARY KEY AUTOINCREMENT,
-    name_ TEXT UNIQUE NOT NULL,
-    description_ TEXT
+    name_ TEXT UNIQUE NOT NULL
 );
 
 CREATE TABLE services (
@@ -62,7 +61,7 @@ CREATE TABLE transactions (
     tax_amount REAL DEFAULT 0.00,
     final_amount REAL NOT NULL,
     payment_status INTEGER DEFAULT 0,   -- 0: oending, 1: completed
-    FOREIGN KEY (client_id) REFERENCES users(id_)
+    FOREIGN KEY (user_id) REFERENCES users(id_)
 );
 
 -- for client-freelancer communication
@@ -104,3 +103,13 @@ CREATE TABLE promotional_services (
     featured_until DATETIME NOT NULL,
     FOREIGN KEY (service_id) REFERENCES services(id_)
 );
+
+
+INSERT INTO categories (name_) VALUES ('Programming & Tech');
+INSERT INTO categories (name_) VALUES ('Graphics & Design');
+INSERT INTO categories (name_) VALUES ('Writing & Translation');
+INSERT INTO categories (name_) VALUES ('Video & Animation');
+INSERT INTO categories (name_) VALUES ('Music & Audio');
+INSERT INTO categories (name_) VALUES ('Digital Marketing');
+INSERT INTO categories (name_) VALUES ('Business & Finance');
+INSERT INTO categories (name_) VALUES ('SEO Services');
