@@ -1,3 +1,8 @@
+<?php
+require_once '../database/connectdb.php';
+$db = getDatabaseConnection();
+?>
+
 <!DOCTYPE html>
 <html lang = "en-US">
     <head>
@@ -16,14 +21,14 @@
     <body>
         <header>
             <div class="branding">
-                <a href="../homepage/homepage.html"><img src="../images/indicator.png" alt="logo" class="logo"></a>
-                <h1><a href="../homepage/homepage.html">ooba</a></h1>
+                <a href="../homepage/index.php"><img src="../images/indicator.png" alt="logo" class="logo"></a>
+                <h1><a href="../homepage/index.php">ooba</a></h1>
             </div>
 
             <nav>
                 <ul>
-                    <li><a href="../homepage/homepage.html">home</a></li>
-                    <li><a href="explorepage.html">explore</a></li>
+                    <li><a href="../homepage/index.php">home</a></li>
+                    <li><a href="explorepage.php">explore</a></li>
                     <li><a href="../signinpage/signinpage.html">sign in</a></li>
                     <li class="signup-button">
                         <a href="../signuppage/signuppage.html">
@@ -53,15 +58,16 @@
                     <span class="material-symbols-rounded">arrow_forward_ios</span>
                 </button>
                     
+                <?php
+                    $stmt = $db->query('SELECT name_ FROM categories');
+                    $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                ?>
             <div class="categories-container">
-                <div class="category-box"><a href="#">Programming & Tech</a></div>
-                <div class="category-box"><a href="#">Graphics & Design</a></div>
-                <div class="category-box"><a href="#">Writing & Translation</a></div>
-                <div class="category-box"><a href="#">Video & Animation</a></div>
-                <div class="category-box"><a href="#">Music & Audio</a></div>
-                <div class="category-box"><a href="#">Digital Marketing</a></div>
-                <div class="category-box"><a href="#">Business & Finance</a></div>
-                <div class="category-box"><a href="#">SEO Services</a></div>
+                <?php foreach ($categories as $category): ?>
+                    <div class="category-box">
+                        <a href="#"><?php echo htmlspecialchars($category['name_']) ?></a>
+                    </div>
+                <?php endforeach; ?>
             </div>
         </section>
 

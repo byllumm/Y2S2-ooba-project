@@ -71,7 +71,7 @@ CREATE TABLE messages (
     service_request_id INTEGER NOT NULL,
     message_ TEXT NOT NULL,
     send_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (sender_id) REFERENCES users(user_id),
+    FOREIGN KEY (sender_id) REFERENCES users(id_),
     FOREIGN KEY (service_request_id) REFERENCES service_requests(id_)
 );
 
@@ -113,3 +113,21 @@ INSERT INTO categories (name_) VALUES ('Music & Audio');
 INSERT INTO categories (name_) VALUES ('Digital Marketing');
 INSERT INTO categories (name_) VALUES ('Business & Finance');
 INSERT INTO categories (name_) VALUES ('SEO Services');
+
+-- Insert 6 users
+INSERT INTO users (username_, name_, email_, password_, is_admin) VALUES 
+('john_doe', 'John Doe', 'john.doe@example.com', 'password123', 0),
+('jane_smith', 'Jane Smith', 'jane.smith@example.com', 'password456', 0),
+('mike_brown', 'Mike Brown', 'mike.brown@example.com', 'password789', 0),
+('susan_white', 'Susan White', 'susan.white@example.com', 'password321', 0),
+('emma_jones', 'Emma Jones', 'emma.jones@example.com', 'password654', 0),
+('david_clark', 'David Clark', 'david.clark@example.com', 'password987', 0);
+
+-- Insert 6 services (1 per user)
+INSERT INTO services (user_id, category_id, title_, description_, price_, delivery_time, media_url, is_featured) VALUES 
+(1, 1, 'Custom Website Development', 'I will create a custom website tailored to your needs.', 500.00, 7, '../images/featured-1.png', 1),
+(2, 2, 'Logo Design', 'I will design a professional logo for your business.', 150.00, 3, '../images/featured-2.png', 1),
+(3, 8, 'SEO Optimization', 'Want to better your site visibility? I can make it happen with my SEO services.', 300.00, 5, '../images/featured-3.png', 1),
+(4, 6, 'Social Media Management', 'Tailored social media management just for you. Grow your audience now!', 400.00, 10, '../images/featured-4.png', 1),
+(5, 4, 'Video Editing', 'I will take away the boring part of making your own videos, just leave the editing to me.', 200.00, 4, '../images/featured-5.png', 1),
+(6, 5, 'Music Production', 'Helping new musicians is my passion. Turn your sound into something legendary with my professional music production.', 350.00, 14, '../images/featured-6.png', 1);

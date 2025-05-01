@@ -22,14 +22,14 @@ $db = getDatabaseConnection();
     <body>
         <header>
             <div class="branding">
-                <a href="homepage.html"><img src="../images/indicator.png" alt="logo" class="logo"></a>
-                <h1><a href="homepage.html">ooba</a></h1>
+                <a href="index.php"><img src="../images/indicator.png" alt="logo" class="logo"></a>
+                <h1><a href="index.php">ooba</a></h1>
             </div>
 
             <nav>
                 <ul>
-                    <li><a href="homepage.html">home</a></li>
-                    <li><a href="../explorepage/explorepage.html">explore</a></li>
+                    <li><a href="index.php">home</a></li>
+                    <li><a href="../explorepage/explorepage.php">explore</a></li>
                     <li><a href="../signinpage/signinpage.html">sign in</a></li>
                     <li class="signup-button">
                         <a href="../signuppage/signuppage.html">
@@ -77,7 +77,7 @@ $db = getDatabaseConnection();
                 </div>
                 <div class="categories-container">
                     <?php foreach ($categories as $category): ?>
-                        <div class="category-box"><a href="#"><?= htmlspecialchars($category['name_']) ?></a></div>
+                        <div class="category-box"><a href="#"><?php echo htmlspecialchars($category['name_']) ?></a></div>
                     <?php endforeach; ?>
                 </div>
             </div>
@@ -95,92 +95,32 @@ $db = getDatabaseConnection();
                 </button>
             </div>
 
+            
             <div class="featured-container">
-                <div class="featured-box">
-                    <a href="#" class="featured-link">
-                        <img src="../images/featured-1.png" alt="Featured 1 Image" class="featured-image">
-                        <h3 class="featured-item-title">I make logo design on photoshop</h3>
-                    </a>
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Ada Lovelace</span>
+            <?php
+                $stmt = $db->query
+                ('
+                    SELECT services.media_url, services.description_, users.name_ 
+                    FROM services 
+                    JOIN users ON services.user_id = users.id_ 
+                    WHERE services.is_featured = 1
+                ');
+                $featuredServices = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                foreach ($featuredServices as $service): ?>
+                    <div class="featured-box">
+                        <a href="#" class="featured-link">
+                            <img src="<?php echo htmlspecialchars($service['media_url']); ?>" alt="Featured Image" class="featured-image">
+                            <h3 class="featured-item-title"><?php echo htmlspecialchars($service['description_']); ?></h3>
                         </a>
+                        <div class="user-info">
+                            <span class="user-by">by</span>
+                            <a href="#" class="user-link">
+                                <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
+                                <span class="user-name"><?php echo htmlspecialchars($service['name_']); ?></span>
+                            </a>
+                        </div>
                     </div>
-                </div>
-
-                <div class="featured-box">
-                    <a href="#" class="featured-link">
-                        <img src="../images/featured-2.png" alt="Featured 2 Image" class="featured-image">
-                        <h3 class="featured-item-title">Any website you want, I can make it using HTML and CSS</h3>
-                    </a>
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Louis Pasteur</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="featured-box">
-                    <a href="#" class="featured-link">
-                        <img src="../images/featured-3.png" alt="Featured 3 Image" class="featured-image">
-                        <h3 class="featured-item-title">Want to better your site's visibility? I can make it happen with my SEO services</h3>
-                    </a>
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Niels Bohr</span>
-                        </a>
-                    </div>
-                </div>
- 
-                <div class="featured-box">
-                    <a href="#" class="featured-link">
-                        <img src="../images/featured-4.png" alt="Featured 4 Image" class="featured-image">
-                        <h3 class="featured-item-title">Tailored social media management just for you. Grow your audience now!</h3>
-                    </a>
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Pitagoras</span>
-                        </a>
-                    </div>
-                </div>
-
-
-                <div class="featured-box">
-                    <a href="#" class="featured-link">
-                        <img src="../images/featured-5.png" alt="Featured 5 Image" class="featured-image">
-                        <h3 class="featured-item-title">I will take away the boring part of making your own videos, just leave the editing to me</h3>
-                    </a>
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Max Planck</span>
-                        </a>
-                    </div>
-                </div>
-
-
-                <div class="featured-box">
-                    <a href="#" class="featured-link">
-                        <img src="../images/featured-6.png" alt="Featured 6 Image" class="featured-image">
-                        <h3 class="featured-item-title">Helping new musicians is my passion, turn your sound into something legendary with my professional music production</h3>
-                    </a>
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Dimitri Mendeleev</span>
-                        </a>
-                    </div>
-                </div>
+                <?php endforeach; ?>
             </div>
         </section>
 
