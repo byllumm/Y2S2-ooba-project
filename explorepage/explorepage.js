@@ -45,16 +45,70 @@ categoriesContainer.forEach((item, i) => {
     item.addEventListener('scroll', updateCategoryButtonStates);
 });
 
-// Order buttons
-const defaultButton = document.querySelector('.explore-order-default');
-const atozButton = document.querySelector('.explore-order-atoz');
+// Price filter
+const filterToggle = document.getElementById("filter-toggle");
+const priceDropdown = document.getElementById("filter-price-dropdown");
+const services = document.querySelectorAll(".service-item");
 
-defaultButton.addEventListener('click', () => {
-    defaultButton.classList.add('active');
-    atozButton.classList.remove('active');
+filterToggle.addEventListener("click", () => {
+    priceDropdown.classList.toggle("dropdown-hidden");
+    filterToggle.classList.toggle("active");
 });
 
-atozButton.addEventListener('click', () => {
-    atozButton.classList.add('active');
-    defaultButton.classList.remove('active');
+priceDropdown.addEventListener("click", (e) => {
+    if(e.target.tagName === "LI") {
+        const min = parseFloat(e.target.getAttribute("data-min"));
+        const max = parseFloat(e.target.getAttribute("data-max"));
+
+        filterByPrice(min, max);
+
+        filterToggle.innerHTML = 
+            max === Infinity
+            ? `€${min}+ <span class="material-symbols-rounded">keyboard_arrow_down</span>`
+            : `€${min} - €${max} <span class="material-symbols-rounded">keyboard_arrow_down</span>`
+
+        priceDropdown.classList.add("dropdown-hidden");
+        filterToggle.classList.remove("active");
+    }
+});
+
+function filterByPrice(min, max) {
+    services.forEach((service) => {
+        const priceText = service.querySelector(".service-price").textContent.trim();
+        const priceValue = parseFloat(priceText.replace("€", ""));
+
+        if(priceValue >= min && priceValue <= max) {
+            service.style.display = "block";
+        }
+
+        else {
+            service.style.display = "none";
+        }
+    });
+}
+
+// Category filter
+const categoryButtons = document.querySelectorAll('.category-box');
+const exploreTitle = document.querySelector('.explore-title');
+
+categoryButtons.forEach(button => {
+    button.addEventListener("click", (e) => {
+        const categoryBox = e.target.closest('.category-box');
+        const category = categoryBox.getAttribute('data-category');
+        const categoryName = categoryBox.textContent.trim();
+
+        exploreTitle.textContent = categoryName;
+
+        services.forEach(service => {
+            const serviceCategory = service.getAttribute('data-category');
+
+            if(category === "all" || serviceCategory === category) {
+                service.style.display = "block";
+            }
+
+            else {
+                service.style.display = "none";
+            }
+        });
+    });
 });

@@ -54,27 +54,37 @@
                 </button>
                     
             <div class="categories-container">
-                <div class="category-box"><a href="#">Programming & Tech</a></div>
-                <div class="category-box"><a href="#">Graphics & Design</a></div>
-                <div class="category-box"><a href="#">Writing & Translation</a></div>
-                <div class="category-box"><a href="#">Video & Animation</a></div>
-                <div class="category-box"><a href="#">Music & Audio</a></div>
-                <div class="category-box"><a href="#">Digital Marketing</a></div>
-                <div class="category-box"><a href="#">Business & Finance</a></div>
-                <div class="category-box"><a href="#">SEO Services</a></div>
+                <div class="category-box" data-category="programming-tech"><a href="#">Programming & Tech</a></div>
+                <div class="category-box" data-category="graphics-design"><a href="#">Graphics & Design</a></div>
+                <div class="category-box" data-category="writing-translation"><a href="#">Writing & Translation</a></div>
+                <div class="category-box" data-category="video-animation"><a href="#">Video & Animation</a></div>
+                <div class="category-box" data-category="music-audio"><a href="#">Music & Audio</a></div>
+                <div class="category-box" data-category="digital-marketing"><a href="#">Digital Marketing</a></div>
+                <div class="category-box" data-category="business-finance"><a href="#">Business & Finance</a></div>
+                <div class="category-box" data-category="seo-services"><a href="#">SEO Services</a></div>
             </div>
         </section>
 
         <section class="explore-title-and-order">
             <h2 class="explore-title">All Services</h2>
-            <div class="explore-order-buttons">
-                <button class="explore-order-default active" type="button">default</button>
-                <button class="explore-order-atoz" type="button">a-z</button>
-            </div>
+            <div class="filter-price-container">
+                <button id="filter-toggle">Price
+                    <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                </button>
+                <ul id="filter-price-dropdown" class="dropdown-hidden">
+                  <li data-min="0" data-max="50">€0 - €50</li>
+                  <li data-min="50" data-max="100">€50 - €100</li>
+                  <li data-min="100" data-max="150">€100 - €150</li>
+                  <li data-min="150" data-max="200">€150 - €200</li>
+                  <li data-min="200" data-max="250">€200 - €250</li>
+                  <li data-min="250" data-max="300">€250 - €300</li>
+                  <li data-min="300" data-max="Infinity">€300+</li>
+                </ul>
+              </div>
         </section>
 
         <section class="services">
-            <div class="service-item">
+            <div class="service-item" data-price="159" data-category="graphics-design">
                 <a href="#" class="service-link">
                     <div class = "service-image-container">
                         <img src="../images/featured-1.png" alt="Service 1 Image" class="service-image">
@@ -103,7 +113,7 @@
                 </div>
             </div>
 
-            <div class="service-item">
+            <div class="service-item" data-price="180" data-category="programming-tech">
                 <a href="#" class="service-link">
                     <div class="service-image-container">
                         <img src="../images/featured-2.png" alt="Service 2 Image" class="service-image">
@@ -133,7 +143,7 @@
                 </div>
             </div>
 
-            <div class="service-item">
+            <div class="service-item" data-price="99" data-category="seo-services">
                 <a href="#" class="service-link">
                     <div class="service-image-container">
                         <img src="../images/featured-3.png" alt="Service 3 Image" class="service-image">
@@ -163,7 +173,7 @@
                 </div>
             </div>
 
-            <div class="service-item">
+            <div class="service-item" data-price="93" data-category="digital-marketing">
                 <a href="#" class="service-link">
                     <div class="service-image-container">
                         <img src="../images/featured-4.png" alt="Service 4 Image" class="service-image">
@@ -193,7 +203,7 @@
                 </div>
             </div>
 
-            <div class="service-item">
+            <div class="service-item" data-price="30" data-category="video-animation">
                 <a href="#" class="service-link">
                     <div class="service-image-container">
                         <img src="../images/featured-5.png" alt="Service 5 Image" class="service-image">
@@ -223,7 +233,7 @@
                 </div>
             </div>
 
-            <div class="service-item">
+            <div class="service-item" data-price="84" data-category="music-audio">
                 <a href="#" class="service-link">
                     <div class="service-image-container">
                         <img src="../images/featured-6.png" alt="Service 6 Image" class="service-image">
