@@ -100,7 +100,7 @@ $db = getDatabaseConnection();
             <?php
                 $stmt = $db->query
                 ('
-                    SELECT services.media_url, services.description_, users.name_ 
+                    SELECT services.media_url, services.title_, users.name_ 
                     FROM services 
                     JOIN users ON services.user_id = users.id_ 
                     WHERE services.is_featured = 1
@@ -110,7 +110,7 @@ $db = getDatabaseConnection();
                     <div class="featured-box">
                         <a href="#" class="featured-link">
                             <img src="<?php echo htmlspecialchars($service['media_url']); ?>" alt="Featured Image" class="featured-image">
-                            <h3 class="featured-item-title"><?php echo htmlspecialchars($service['description_']); ?></h3>
+                            <h3 class="featured-item-title"><?php echo htmlspecialchars($service['title_']); ?></h3>
                         </a>
                         <div class="user-info">
                             <span class="user-by">by</span>
