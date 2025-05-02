@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang = "en-US">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="userpage.css">
+        <!-- Linking google icons-->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"/>
+        <!-- Linking google fonts-->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Imperial+Script&family=Lora:ital,wght@0,400..700;1,400..700&family=Ruda:wght@400..900&display=swap">
+        <title>ooba</title>
+    </head>
+
+    <body>
+        <header>
+            <div class="branding">
+                <a href="../homepage/homepage.html"><img src="../images/indicator.png" alt="logo" class="logo"></a>
+                <h1><a href="../homepage/homepage.html">ooba</a></h1>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="../homepage/homepage.html">home</a></li>
+                    <li><a href="explorepage.html">explore</a></li>
+                    <li><a href="../signinpage/signinpage.html">sign in</a></li>
+                    <li class="signup-button">
+                        <a href="../signuppage/signuppage.html">
+                            <button class="signup-button" type="button">sign up</button>
+                        </a>
+                    </li>
+                    <li class="currency-dropdown">
+                        <button class="currency-button" type="button">
+                            <img src="../images/currency-icon.png" class="currency-icon-default">
+                            <img src="../images/currency-icon-hover.png" class="currency-icon-hover">
+                        </button>
+                        <ul class = "dropdown-menu">
+                            <li data-currency="USD">USD $</li>
+                            <li data-currency="EUR">EUR €</li>
+                            <li data-currency="GBP">GBP £</li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="profile-section">
+            <img src="../images/default-user-image.png" class="user-profile-pic">
+            <span class="user-name">Henry Moseley</span>
+            <span class="user-username">@moseley123</span>
+            <span class="user-bio">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia.</span>
+            <div class="edit-user-profile">
+                <button class="edit-user-profile-button">
+                    <span class="material-symbols-rounded">stylus</span>
+                    <span class="edit-user-profile-text">Edit profile</span>
+                </button>
+            </div>
+        </section>
+
+        <nav class="user-toolbar">
+            <div class="toolbar-exclusive-selector">
+                <button class="to-do-button">To do</button>
+                <button class="to-receive-button">To receive</button>
+            </div>
+
+            <div class="user-notifications">
+                <button class="notifications-button">
+                    <span id="icon-inactive" class="material-symbols-rounded">notifications</span>
+                    <span id="icon-active" class="material-symbols-rounded">notifications_active</span>
+                </button> 
+            </div>
+        </nav>
+
+        <section class="user-services" id="todo">
+            <div class="service-item" data-price="84" data-category="music-audio">
+                <a href="#" class="service-link">
+                    <div class="service-image-container">
+                        <img src="../images/featured-6.png" alt="Service 6 Image" class="service-image">
+                    </div>
+                </a>
+
+                <div class="service-info">
+                    <div class="user-info">
+                        <span class="user-by">for</span>
+                        <a href="#" class="user-link">
+                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
+                            <span class="user-name">Dimitri Mendeleev</span>
+                        </a>
+                    </div>
+
+                    <a href="#" class="service-link">
+                        <h3 class="service-item-title">Helping new musicians is my passion, turn your sound into something legendary with my professional music production</h3>
+                    </a>
+
+                   <span class="service-price">€84</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="user-services" id="toreceive">
+            <div class="service-item" data-price="84" data-category="music-audio">
+                <a href="#" class="service-link">
+                    <div class="service-image-container">
+                        <img src="../images/featured-6.png" alt="Service 6 Image" class="service-image">
+                    </div>
+                </a>
+
+                <div class="service-info">
+                    <div class="user-info">
+                        <span class="user-by">by</span>
+                        <a href="#" class="user-link">
+                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
+                            <span class="user-name">Dimitri Mendeleev</span>
+                        </a>
+                    </div>
+
+                    <a href="#" class="service-link">
+                        <h3 class="service-item-title">Helping new musicians is my passion, turn your sound into something legendary with my professional music production</h3>
+                    </a>
+
+                   <span class="service-price">€84</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="user-list-chats" id="notifications">
+            <div class="user-conversation">
+                <img src="../images/default-user-image.png" class="talk-to-user-img">
+                <div class="user-conversation-info">
+                    <span class="talk-to-user-name">Max Planck</span>
+                    <span class="talk-to-user-last-message">This is a test message</span>
+                </div>
+                <span class="new-message-dot">&#9679;</span>
+            </div>
+        </section>
+
+        <script src="userpage.js"></script>
+
+        <footer>
+            <p>&copy; ooba, 2025</p>
+        </footer>
+
+    </body>
+</html>

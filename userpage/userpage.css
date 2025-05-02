@@ -1,0 +1,18 @@
+#todo,
+#toreceive,
+#notifications {
+    display: none;
+}
+
+#todo {
+    display: block; /* default visible */
+}
+
+/* Hide active icon by default */
+#icon-active {
+    display: none;
+}
+
+#icon-inactive {
+    display: inline;
+} 
