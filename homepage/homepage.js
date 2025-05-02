@@ -84,4 +84,47 @@ featuredContainer.forEach((item, i) => {
 
     updateFeaturedButtonStates();
     item.addEventListener('scroll', updateFeaturedButtonStates);
-})
+});
+
+// Overlay Sign Up
+const openSignUpBtn = document.getElementById("openSignUpBtn");
+const joinNowBtn = document.querySelector(".join-now-button");
+const closeSignUpBtn = document.querySelector(".close-signup-btn");
+const signUpPopup = document.querySelector(".signup-popup");
+const signUpForm = document.querySelectorAll(".signup-form-element input");
+const content = document.getElementById("homepage-content"); 
+
+function closePopup(popupElement, inputFields) {
+    popupElement.classList.remove("active");
+    content.classList.remove("blur-background");
+    inputFields.forEach(input => input.value = "");
+}
+
+openSignUpBtn.addEventListener("click", function() {
+    signUpPopup.classList.add("active");
+    content.classList.add("blur-background");
+});
+
+joinNowBtn.addEventListener("click", function() {
+    signUpPopup.classList.add("active");
+    content.classList.add("blur-background");
+});
+
+closeSignUpBtn.addEventListener("click", () => {
+    closePopup(signUpPopup, signUpForm);
+});
+
+// Sign In PopUp
+const openSignInBtn = document.getElementById("openSignInBtn");
+const closeSignInBtn = document.querySelector(".close-signin-btn");
+const signInPopup = document.querySelector(".signin-popup");
+const signInForm = document.querySelectorAll(".signin-form-element input");
+
+openSignInBtn.addEventListener("click", function() {
+    signInPopup.classList.add("active");
+    content.classList.add("blur-background");
+});
+
+closeSignInBtn.addEventListener("click", () => {
+    closePopup(signInPopup, signInForm);
+});

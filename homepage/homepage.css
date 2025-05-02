@@ -65,19 +65,33 @@ header nav ul li a:hover {
     color: #2A6FC3;
 }
 
-.signup-button {
+#openSignInBtn {
+    background-color: transparent;
+    color: #FFFFFF;
+    border: none;
+    font-weight: 900;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1em;
+    transition: color 0.2s ease;
+}
+
+#openSignInBtn:hover {
+    color: #2A6FC3;
+}
+
+#openSignUpBtn {
     background-color: #2A6FC3;
     color: #FFFFFF;
     font-family: "DM Sans", sans-serif;
     font-size: 1em;
     font-weight: 900;
     border: none;
-    padding: 0.25em;
+    padding: 0.5em;
     border-radius: 0.5em;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.signup-button:hover {
+#openSignUpBtn:hover {
     background-color: #34496B;
     transform: scale(1.05);
 }
@@ -465,6 +479,107 @@ header nav ul li a:hover {
 .join-now-button:hover {
     transform: scale(1.05);
     box-shadow: 0.5em 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.3);
+}
+
+.signup-popup,
+.signin-popup {
+    background-color: #D7D0D0;
+    position: fixed;
+    top: -150%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30em;
+    border-radius: 1em;
+    opacity: 0;
+    box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.1);
+    transition: top 0s ease-in-out 0.2s, opacity 0.2s ease-in-out 0s;
+}
+
+.signup-popup {
+    height: 26em;
+    padding: 3em;
+}
+
+.signin-popup {
+    height: 16em;
+    padding: 3em;
+}
+
+.signup-popup.active,
+.signin-popup.active {
+    top: 50%;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    transition: top 0s ease-in-out 0s, opacity 0.2s ease-in-out 0s;
+}
+
+.close-signup-btn,
+.close-signin-btn {
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+    width: 2em;
+    height: 2em;
+    font-size: 1.5em;
+    color: #303030;
+    font-weight: bold;
+    border: none;
+    background-color: transparent;
+}
+
+.signup-form-element,
+.signin-form-element {
+    display: flex;
+    flex-direction: column;
+    margin: 1em 0;
+}
+
+.signup-form-element label,
+.signin-form-element label {
+    font-weight: 900;
+    font-size: 1.2em;
+    color: #303030;
+    margin-bottom: 0.3em;
+}
+
+.signup-form-element input,
+.signin-form-element input {
+    border: none;
+    color: #303030;
+    background-color: #FFFFFF;
+    padding: 0.5em;
+    border-radius: 0.5em;
+    font-size: 1em;
+}
+
+.finish-signup-btn,
+.finish-signin-btn{
+    display: inline-block;
+    box-sizing: border-box;
+    border: none;
+    background-color: #2A6FC3;
+    color: #FFFFFF;
+    padding: 0.5em 1em;
+    border-radius: 0.5em;
+    margin-top: 1em;
+    font-size: 1.3em;
+    font-weight: 900;
+    width: 100%;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.finish-signup-btn:hover,
+.finish-signin-btn:hover {
+    background-color: #34496B;
+    transform: scale(1.02);
+    box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.3);
+}
+
+.blur-background {
+    filter: blur(5px);
+    pointer-events: none;
+    transition: filter 0.3s ease;
 }
 
 footer {
