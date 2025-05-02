@@ -80,184 +80,44 @@ $db = getDatabaseConnection();
         </section>
 
         <section class="services">
-            <div class="service-item">
-                <a href="#" class="service-link">
-                    <div class = "service-image-container">
-                        <img src="../images/featured-1.png" alt="Service 1 Image" class="service-image">
-                    </div>
-                </a>
-                <div class="service-info">
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Ada Lovelace</span>
-                        </a>
-                    </div>
-    
-                    <a href="#" class="service-link">
-                        <h3 class="service-item-title">I make logo design on photoshop</h3>
-                    </a>
-    
-                   <div class="rating-info">
-                        <img src="../images/star-filled-black.png" alt="Star Rating" class="star-rating-image">
-                        <span class="rating">5.0</span>
-                        <span class="number-of-ratings">(38)</span>
-                   </div> 
-    
-                   <span class="service-price">€159</span>
-                </div>
-            </div>
+        <?php
+            $stmt = $db->query('
+                SELECT services.title_, services.price_, services.media_url, services.avg_rating, users.name_ 
+                FROM services 
+                JOIN users ON services.user_id = users.id_
+            ');
+            $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-            <div class="service-item">
+            foreach ($services as $service):
+        ?> 
+        <div class="service-item">
+            <a href="#" class="service-link">
+                <div class="service-image-container">
+                    <img src="<?php echo htmlspecialchars($service['media_url']); ?>" alt="Service Image" class="service-image">
+                </div>
+            </a>
+            <div class="service-info">
+                <div class="user-info">
+                    <span class="user-by">by</span>
+                    <a href="#" class="user-link">
+                        <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
+                        <span class="user-name"><?php echo htmlspecialchars($service['name_']); ?></span>
+                    </a>
+                </div>
+
                 <a href="#" class="service-link">
-                    <div class="service-image-container">
-                        <img src="../images/featured-2.png" alt="Service 2 Image" class="service-image">
-                    </div>
+                    <h3 class="service-item-title"><?php echo htmlspecialchars($service['title_']); ?></h3>
                 </a>
 
-                <div class="service-info">
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Louis Pasteur</span>
-                        </a>
-                    </div>
-
-                    <a href="#" class="service-link">
-                        <h3 class="service-item-title">Any website you want, I can make it using HTML and CSS</h3>
-                    </a>
-
-                    <div class="rating-info">
-                        <img src="../images/star-filled-black.png" alt="Star Rating" class="star-rating-image">
-                        <span class="rating">4.0</span>
-                        <span class="number-of-ratings">(15)</span>
-                   </div> 
-
-                   <span class="service-price">€180</span>
+                <div class="rating-info">
+                    <img src="../images/star-filled-black.png" alt="Star Rating" class="star-rating-image">
+                    <span class="rating"><?php echo number_format($service['avg_rating'], 1); ?></span>
                 </div>
+
+                <span class="service-price">€<?php echo htmlspecialchars($service['price_']); ?></span>
             </div>
-
-            <div class="service-item">
-                <a href="#" class="service-link">
-                    <div class="service-image-container">
-                        <img src="../images/featured-3.png" alt="Service 3 Image" class="service-image">
-                    </div>
-                </a>
-
-                <div class="service-info">
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Niels Bohr</span>
-                        </a>
-                    </div>
-
-                    <a href="#" class="service-link">
-                        <h3 class="service-item-title">Want to better your site's visibility? I can make it happen with my SEO services</h3>
-                    </a>
-
-                    <div class="rating-info">
-                        <img src="../images/star-filled-black.png" alt="Star Rating" class="star-rating-image">
-                        <span class="rating">4.5</span>
-                        <span class="number-of-ratings">(20)</span>
-                   </div> 
-
-                   <span class="service-price">€99</span>
-                </div>
-            </div>
-
-            <div class="service-item">
-                <a href="#" class="service-link">
-                    <div class="service-image-container">
-                        <img src="../images/featured-4.png" alt="Service 4 Image" class="service-image">
-                    </div>
-                </a>
-
-                <div class="service-info">
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Pitagoras</span>
-                        </a>
-                    </div>
-
-                    <a href="#" class="service-link">
-                        <h3 class="service-item-title">Tailored social media management just for you. Grow your audience now!</h3>
-                    </a>
-
-                    <div class="rating-info">
-                        <img src="../images/star-filled-black.png" alt="Star Rating" class="star-rating-image">
-                        <span class="rating">3.5</span>
-                        <span class="number-of-ratings">(54)</span>
-                   </div> 
-
-                   <span class="service-price">€93</span>
-                </div>
-            </div>
-
-            <div class="service-item">
-                <a href="#" class="service-link">
-                    <div class="service-image-container">
-                        <img src="../images/featured-5.png" alt="Service 5 Image" class="service-image">
-                    </div>
-                </a>
-
-                <div class="service-info">
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Max Planck</span>
-                        </a>
-                    </div>
-
-                    <a href="#" class="service-link">
-                        <h3 class="service-item-title">I will take away the boring part of making your own videos, just leave the editing to me</h3>
-                    </a>
-
-                    <div class="rating-info">
-                        <img src="../images/star-filled-black.png" alt="Star Rating" class="star-rating-image">
-                        <span class="rating">4.5</span>
-                        <span class="number-of-ratings">(15)</span>
-                   </div> 
-
-                   <span class="service-price">€30</span>
-                </div>
-            </div>
-
-            <div class="service-item">
-                <a href="#" class="service-link">
-                    <div class="service-image-container">
-                        <img src="../images/featured-6.png" alt="Service 6 Image" class="service-image">
-                    </div>
-                </a>
-
-                <div class="service-info">
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <a href="#" class="user-link">
-                            <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                            <span class="user-name">Dimitri Mendeleev</span>
-                        </a>
-                    </div>
-
-                    <a href="#" class="service-link">
-                        <h3 class="service-item-title">Helping new musicians is my passion, turn your sound into something legendary with my professional music production</h3>
-                    </a>
-
-                    <div class="rating-info">
-                        <img src="../images/star-filled-black.png" alt="Star Rating" class="star-rating-image">
-                        <span class="rating">3.5</span>
-                        <span class="number-of-ratings">(56)</span>
-                   </div> 
-
-                   <span class="service-price">€84</span>
-                </div>
-            </div>
+        </div>
+    <?php endforeach; ?>
 
         </section>
 

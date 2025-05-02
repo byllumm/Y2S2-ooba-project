@@ -97,16 +97,6 @@ $db = getDatabaseConnection();
 
             
             <div class="featured-container">
-            <?php
-                $stmt = $db->query
-                ('
-                    SELECT services.media_url, services.title_, users.name_ 
-                    FROM services 
-                    JOIN users ON services.user_id = users.id_ 
-                    WHERE services.is_featured = 1
-                ');
-                $featuredServices = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                foreach ($featuredServices as $service): ?>
                     <div class="featured-box">
                         <a href="#" class="featured-link">
                             <img src="<?php echo htmlspecialchars($service['media_url']); ?>" alt="Featured Image" class="featured-image">

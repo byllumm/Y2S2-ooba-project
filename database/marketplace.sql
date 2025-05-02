@@ -36,6 +36,7 @@ CREATE TABLE services (
     media_url TEXT NOT NULL,            -- for thumbnail
     is_featured INTEGER DEFAULT 0,      -- 0: normal, 1: featured
     featured_until DATETIME,
+    avg_rating REAL DEFAULT 0.0,
     FOREIGN KEY (user_id) REFERENCES users(id_),
     FOREIGN KEY (category_id) REFERENCES categories(id_)
 );
@@ -104,7 +105,6 @@ CREATE TABLE promotional_services (
     FOREIGN KEY (service_id) REFERENCES services(id_)
 );
 
-
 INSERT INTO categories (name_) VALUES ('Programming & Tech');
 INSERT INTO categories (name_) VALUES ('Graphics & Design');
 INSERT INTO categories (name_) VALUES ('Writing & Translation');
@@ -131,3 +131,59 @@ INSERT INTO services (user_id, category_id, title_, description_, price_, delive
 (4, 6, 'Social Media Management', 'Tailored social media management just for you. Grow your audience now!', 400.00, 10, '../images/featured-4.png', 1),
 (5, 4, 'Video Editing', 'I will take away the boring part of making your own videos, just leave the editing to me.', 200.00, 4, '../images/featured-5.png', 1),
 (6, 5, 'Music Production', 'Helping new musicians is my passion. Turn your sound into something legendary with my professional music production.', 350.00, 14, '../images/featured-6.png', 1);
+
+-- Trigger to update avg_rating after a new review is inserted
+CREATE TRIGGER update_avg_rating_after_insert
+AFTER INSERT ON reviews
+BEGIN
+    UPDATE services
+    SET avg_rating = (
+        SELECT AVG(rating_)
+        FROM reviews
+        WHERE service_request_id IN (
+            SELECT id_
+            FROM service_requests
+            WHERE service_requests.service_id = services.id_
+        )
+    )
+    WHERE id_ = (
+        SELECT service_id
+        FROM service_requests
+        WHERE id_ = NEW.service_request_id
+    );
+END;
+
+-- Trigger to update avg_rating after an existing review is updated
+CREATE TRIGGER update_avg_rating_after_update
+AFTER UPDATE ON reviews
+BEGIN
+    UPDATE services
+    SET avg_rating = (
+        SELECT AVG(rating_)
+        FROM reviews
+        WHERE service_request_id IN (
+            SELECT id_
+            FROM service_requests
+            WHERE service_requests.service_id = services.id_
+        )
+    )
+    WHERE id_ = (
+        SELECT service_id
+        FROM service_requests
+        WHERE id_ = NEW.service_request_id
+    );
+END;
+
+
+--Testing the trigger
+-- Insert a transaction
+INSERT INTO transactions (user_id, total_amount, tax_amount, final_amount, payment_status)
+VALUES (1, 500.00, 50.00, 550.00, 1);
+
+-- Insert a service request
+INSERT INTO service_requests (user_id, service_id, transaction_id, custom_description, status_, created_at)
+VALUES (1, 1, 1, 'Custom website request', 1, CURRENT_TIMESTAMP);
+
+-- Insert a review
+INSERT INTO reviews (service_request_id, reviewer_id, rating_, comment_, created_at)
+VALUES (1, 2, 5, 'Excellent service! Highly recommended.', CURRENT_TIMESTAMP);
