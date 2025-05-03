@@ -1,18 +1,636 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #303030;
+    font-family: "DM Sans", sans-serif;
+}
+
+header {
+    font-weight: 900;
+    font-style: normal;
+    padding: 0.5em 8em 0.5em 8em;
+    background-color: #444444;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    padding-left: 0.15em;
+    font-size: 4em;
+}
+
+.logo {
+    width: 5em;
+    height: auto;
+    padding-top: 1em; 
+
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+}
+
+header a {
+    text-decoration: none;
+    color: #FFFFFF;
+}
+
+header nav {
+    float: right;
+    justify-content: flex-end;
+    display: flex;
+    align-items: center;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 2em;
+    font-size: 1.2em;
+}
+
+header nav ul li a {
+    transition: color 0.2s ease;
+}
+
+header nav ul li a:hover {
+    color: #2A6FC3;
+}
+
+.signup-button {
+    background-color: #2A6FC3;
+    color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1em;
+    font-weight: 900;
+    border: none;
+    padding: 0.25em;
+    border-radius: 0.5em;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.signup-button:hover {
+    background-color: #34496B;
+    transform: scale(1.05);
+}
+
+.currency-dropdown {
+    position: relative;
+    background: none;
+    border: none;
+    z-index: 10;
+}
+
+.currency-button {
+    padding-top: 1em;
+    margin-right: 5em;
+    background-color: #444444;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+}
+
+.currency-button .currency-icon-default {
+    width: 3em;
+}
+
+.currency-button .currency-icon-hover {
+    display: none;
+}
+
+.currency-button:hover .currency-icon-default{
+    display: none;
+}
+
+.currency-button:hover .currency-icon-hover{
+    display: inline;
+    width: 3em;
+}
+
+.currency-dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #FFFFFF;
+    color: #303030;
+    font-size: 0.75em;
+    font-weight: 400;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 0;
+    list-style: none;
+}
+
+.currency-dropdown:hover .dropdown-menu {
+    display: inline-block;
+}
+
+.currency-dropdown .dropdown-menu li {
+    padding: 0.5em 1em 0.5em 1em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.currency-dropdown .dropdown-menu li:hover {
+    background-color: #D7D0D0;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 2em;
+    margin: 4em 8em 4em 8em;
+}
+
+.profile-section {
+    flex: 0 0 20%;
+    min-width: 7em;
+    background-color: #444444;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #FFFFFF;
+    border-radius: 0.5em;
+}
+
+.user-profile-pic {
+    width: 8em;
+    height: auto;
+    border-radius: 50%;
+}
+
+.user-name {
+    margin-top: 0.5em;
+    font-weight: 700;
+    font-size: 2em;
+    text-align: center;
+}
+
+.user-username {
+    font-weight: 600;
+    margin-top: 0em;
+    font-size: 1.2em;
+}
+
+.user-bio {
+    margin-top: 1em;
+    font-weight: 400;
+    font-size: 1em;
+}
+
+.edit-user-profile-button {
+    margin-top: 2em;
+    border: none;
+    background-color: #2A6FC3;
+    border-radius: 0.5em;
+    font-family: "DM Sans", sans-serif;
+    color: #FFFFFF;
+    padding: 0.5em 2em;
+    align-items: center;
+    display: flex;
+    gap: 0.5em;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edit-user-profile-button:hover {
+    background-color: #34496B;
+    box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.1);
+}
+
+.edit-user-profile-button span {
+    font-size: 3em;
+
+}
+
+.edit-user-profile-text {
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.right-side {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.user-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 1em 2em;
+    box-sizing: border-box;
+    background-color: #34496B;
+    border-radius: 0.5em;
+}
+
+
+.toolbar-exclusive-selector {
+    display: flex;
+    align-items: center;
+}
+
+.to-do-button,
+.to-receive-button {
+    border: none;
+    padding: 1em;
+    background-color: transparent;
+    color: white;
+    font-weight: 600;
+    font-size: 1.3em;
+    border: none;
+    cursor: pointer;
+    transition: text-decoration 0.2s ease;
+}
+
+button.to-do-button:hover,
+button.to-receive-button:hover {
+    text-decoration: underline;
+}
+
+.to-do-button::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 1.5em;
+    background-color: #FFFFFF;
+}
+
+.user-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 1em 2em;
+    box-sizing: border-box;
+    background-color: #34496B;
+    border-radius: 0.5em;
+}
+
+.toolbar-exclusive-selector {
+    display: flex;
+    align-items: center;
+}
+
+.my-services-button,
+.to-do-button,
+.to-receive-button {
+    border: none;
+    background-color: transparent;
+    color: white;
+    font-weight: 600;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: text-decoration 0.2s ease;
+}
+
+.my-services-button.active,
+.to-do-button.active,
+.to-receive-button.active {
+    text-decoration: underline;
+}
+
+.my-services-button:hover,
+.to-do-button:hover,
+.to-receive-button:hover {
+    text-decoration: underline;
+}
+
+.my-services-button {
+    position: relative;
+    padding-right: 1.5em;
+}
+
+.to-do-button {
+    position: relative;
+    padding: 0 1.5em;
+}
+
+.to-receive-button {
+    padding-left: 1.5em;
+}
+
+.my-services-button::after,
+.to-do-button::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 2em;
+    background-color: #FFFFFF;
+}
+
+.user-notifications {
+    display: flex;
+    align-items: center;
+}
+
+.notifications-button {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.notifications-button span {
+    font-size: 2em;
+}
+
+.notifications-button:hover {
+    color: #2A6FC3;
+}
+
+#myservices,
 #todo,
 #toreceive,
 #notifications {
     display: none;
 }
 
-#todo {
-    display: block; /* default visible */
+#myservices {
+    display: flex;
 }
 
-/* Hide active icon by default */
 #icon-active {
     display: none;
 }
 
 #icon-inactive {
     display: inline;
-} 
+}
+
+.my-services-container,
+.user-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 1em 0 5em 0;
+}
+
+.my-user-services {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1em;
+}
+
+.my-service-item,
+.service-item {
+    background-color: #D7D0D0;
+    border: 0.25em solid #716D6E;
+    border-radius: 2em;
+    width: 23.5em;
+    margin-top: 0.5em;
+}
+
+.my-service-item {
+    height: 24em;
+}
+
+.service-item {
+    height: 28em;
+}
+
+.my-service-link,
+.service-link {
+    text-decoration: none;
+    color: #303030;
+    width: 100%;
+    padding-bottom: 80%;
+    overflow: hidden;
+}
+
+.my-service-image-container,
+.service-image-container {
+    position: relative;
+    width: inherit;
+    padding-bottom: 56.25%;
+    margin-bottom: 0.5em;
+    overflow: hidden;
+}
+
+.my-service-image,
+.service-image {    
+    position: absolute;
+    border-radius: 1.7em 1.7em 0 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.my-service-info,
+.service-info {
+    padding: 1em;
+}
+
+.seller-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+}
+
+.seller-link {
+    text-decoration: none;
+    align-items: center;
+    display: flex;
+    gap: 0.5em;
+    color: #000000;
+}
+
+.seller-for {
+    font-weight: 400;
+    font-size: 1em;
+}
+
+.seller-profile-pic {
+    width: 2em;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.seller-name {
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.my-service-item-title,
+.service-item-title {
+    font-weight: 400;
+    font-size: 1.25em;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+    height: 3em;
+    margin-bottom: 1em;
+}
+
+.service-item-title {
+    padding: 1em 0;
+}
+
+.my-service-price,
+.service-price {
+    font-weight: 600;
+    font-size: 1.25em;
+    color: #000000;
+}
+
+.create-new-service-button {
+    background-color: #2A6FC3;
+    border: none;
+    color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 700;
+    font-size: 1.2em;
+    padding: 1em 2em;
+    border-radius: 0.5em;
+    width: 15em;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.create-new-service-button:hover {
+    background-color: #34496B;
+    box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.1);
+}
+
+.user-list-chats {
+    display: flex;
+    flex-direction: column;
+    margin-top: 1.5em;
+    gap: 1em;
+}
+
+.user-list-chats a {
+    text-decoration: none;
+    color: #FFFFFF;
+}
+
+.user-conversation {
+    display: flex;
+    align-items: center;
+    padding: 0 1em 1em 2em;
+    border-bottom: 1px solid #716D6E;
+}
+
+.talk-to-user-img {
+    width: 2em;
+    height: auto;
+    border-radius: 50%;
+}
+
+.talk-to-user-name {
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.user-conversation-info {
+    flex: 1;
+    margin-left: 1em;
+}
+
+.new-message-dot {
+    right: 1em;
+    font-size: 20px;
+    color: #2A6FC3;
+}
+
+footer {
+    background-color: #444444;
+    color: #FFFFFF;
+    font-weight: 400;
+    font-size: 1em;
+    padding: 2em 6em;
+    margin-top: 5em;
+}
+
+.custom-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Style the main custom select button */
+.custom-select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.select-value {
+    font-size: 14px;
+    color: #333;
+}
+
+.select-arrow {
+    font-size: 18px;
+    color: #333;
+}
+
+/* Hide the options by default */
+.custom-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    display: none;
+    z-index: 10;
+}
+
+.option {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background-color: #f0f0f0;
+}
+
+/* Show options when the custom select is clicked */
+.custom-select-wrapper.open .custom-options {
+    display: block;
+}
+
+
+@media (max-width: 1000px) {
+    main {
+        flex: 1;
+        flex-direction: column;
+        margin: 3em;
+    }
+
+    .user-toolbar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .toolbar-exclusive-selector {
+        align-items: center;
+    }
+}

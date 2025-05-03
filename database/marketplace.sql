@@ -16,6 +16,8 @@ CREATE TABLE users (
     name_ TEXT NOT NULL,
     email_ TEXT UNIQUE NOT NULL,
     password_ TEXT UNIQUE NOT NULL,
+    profile_picture TEXT,
+    description_ TEXT,
     is_admin INTEGER DEFAULT 0,         -- 0: Regular user, 1: Admin
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );

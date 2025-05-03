@@ -313,7 +313,7 @@ header nav ul li a:hover {
 
 .service-image-container {
     position: relative;
-    width: 24em;
+    width: inherit;
     padding-bottom: 56.25%;
     margin-bottom: 0.5em;
     overflow: hidden;
