@@ -481,6 +481,14 @@ header nav ul li a:hover {
     box-shadow: 0.5em 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.3);
 }
 
+footer {
+    background-color: #444444;
+    color: #FFFFFF;
+    font-weight: 400;
+    font-size: 1em;
+    padding: 2em 6em;
+}
+
 .signup-popup,
 .signin-popup {
     background-color: #D7D0D0;
@@ -490,6 +498,7 @@ header nav ul li a:hover {
     transform: translate(-50%, -50%);
     width: 30em;
     border-radius: 1em;
+    padding: 3em;
     opacity: 0;
     box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.1);
     transition: top 0s ease-in-out 0.2s, opacity 0.2s ease-in-out 0s;
@@ -497,12 +506,10 @@ header nav ul li a:hover {
 
 .signup-popup {
     height: 26em;
-    padding: 3em;
 }
 
 .signin-popup {
     height: 16em;
-    padding: 3em;
 }
 
 .signup-popup.active,
@@ -552,8 +559,14 @@ header nav ul li a:hover {
     font-size: 1em;
 }
 
+.signup-form-element input:focus {
+    outline: none;
+    border: 2px solid #716D6E;
+    box-shadow: 0 0 0.5em rgba(0, 0, 0, 0.1);
+}
+
 .finish-signup-btn,
-.finish-signin-btn{
+.finish-signin-btn {
     display: inline-block;
     box-sizing: border-box;
     border: none;
@@ -576,16 +589,29 @@ header nav ul li a:hover {
     box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.3);
 }
 
+.new-password-wrapper,
+.old-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.new-password-wrapper input,
+.old-password-wrapper input {
+    flex: 1;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0.5em;
+    cursor: pointer;
+    color: #716D6E;
+    font-size: 1.2em;
+    user-select: none;
+}
+
 .blur-background {
     filter: blur(5px);
     pointer-events: none;
     transition: filter 0.3s ease;
-}
-
-footer {
-    background-color: #444444;
-    color: #FFFFFF;
-    font-weight: 400;
-    font-size: 1em;
-    padding: 2em 6em;
 }

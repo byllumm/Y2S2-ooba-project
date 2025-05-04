@@ -1,4 +1,3 @@
-
 // Category slider
 const categoriesContainer = [...document.querySelectorAll('.categories-container')];
 const nextCategoryButton = [...document.querySelectorAll('.categories-forward-button')];
@@ -86,18 +85,37 @@ featuredContainer.forEach((item, i) => {
     item.addEventListener('scroll', updateFeaturedButtonStates);
 });
 
-// Overlay Sign Up
+// Hide/show password
+const togglePasswordBtn = document.querySelectorAll(".toggle-password");
+
+togglePasswordBtn.forEach(toggle => {
+    toggle.addEventListener("click", () => {
+    const input = toggle.previousElementSibling;
+      
+      if (input.type === "password") {
+        input.type = "text";
+        toggle.textContent = "visibility"; // open eye
+      }
+      
+      else {
+        input.type = "password";
+        toggle.textContent = "visibility_off"; // closed eye
+      }
+    });
+});
+
+// Sign Up PopUp
 const openSignUpBtn = document.getElementById("openSignUpBtn");
 const joinNowBtn = document.querySelector(".join-now-button");
 const closeSignUpBtn = document.querySelector(".close-signup-btn");
 const signUpPopup = document.querySelector(".signup-popup");
-const signUpForm = document.querySelectorAll(".signup-form-element input");
+const signUpForm = document.querySelector(".signup-form");
 const content = document.getElementById("homepage-content"); 
 
-function closePopup(popupElement, inputFields) {
+function closePopup(popupElement, form) {
     popupElement.classList.remove("active");
     content.classList.remove("blur-background");
-    inputFields.forEach(input => input.value = "");
+    form.reset();
 }
 
 openSignUpBtn.addEventListener("click", function() {
@@ -118,7 +136,7 @@ closeSignUpBtn.addEventListener("click", () => {
 const openSignInBtn = document.getElementById("openSignInBtn");
 const closeSignInBtn = document.querySelector(".close-signin-btn");
 const signInPopup = document.querySelector(".signin-popup");
-const signInForm = document.querySelectorAll(".signin-form-element input");
+const signInForm = document.querySelector(".signin-form");
 
 openSignInBtn.addEventListener("click", function() {
     signInPopup.classList.add("active");

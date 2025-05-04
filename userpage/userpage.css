@@ -195,7 +195,7 @@ main {
     border-radius: 0.5em;
     font-family: "DM Sans", sans-serif;
     color: #FFFFFF;
-    padding: 0.5em 2em;
+    padding: 1em 2em;
     align-items: center;
     display: flex;
     gap: 0.5em;
@@ -208,12 +208,11 @@ main {
 }
 
 .edit-user-profile-button span {
-    font-size: 3em;
-
+    font-size: 2em;
 }
 
 .edit-user-profile-text {
-    font-size: 1.5em;
+    font-size: 1.3em;
     font-weight: 600;
 }
 
@@ -243,7 +242,7 @@ main {
 .to-do-button,
 .to-receive-button {
     border: none;
-    padding: 1em;
+    padding: 1em 0;
     background-color: transparent;
     color: white;
     font-weight: 600;
@@ -374,39 +373,39 @@ button.to-receive-button:hover {
     display: inline;
 }
 
-.my-services-container,
-.user-services {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em;
-    margin: 1em 0 5em 0;
-}
-
 .my-user-services {
     display: flex;
     flex-direction: column;
+    gap: 0.5em;
+    margin-top: 1em;
+}
+
+.my-services-container,
+.to-do-user-services,
+.to-receive-user-services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+.to-do-user-services,
+.to-receive-user-services {
     margin-top: 1em;
 }
 
 .my-service-item,
-.service-item {
+.to-do-service-item,
+.to-receive-service-item {
     background-color: #D7D0D0;
     border: 0.25em solid #716D6E;
     border-radius: 2em;
     width: 23.5em;
-    margin-top: 0.5em;
-}
-
-.my-service-item {
-    height: 24em;
-}
-
-.service-item {
-    height: 28em;
+    height: 30em;
 }
 
 .my-service-link,
-.service-link {
+.to-do-service-link,
+.to-receive-service-link {
     text-decoration: none;
     color: #303030;
     width: 100%;
@@ -415,7 +414,8 @@ button.to-receive-button:hover {
 }
 
 .my-service-image-container,
-.service-image-container {
+.to-do-service-image-container,
+.to-receive-service-image-container {
     position: relative;
     width: inherit;
     padding-bottom: 56.25%;
@@ -424,7 +424,8 @@ button.to-receive-button:hover {
 }
 
 .my-service-image,
-.service-image {    
+.to-do-service-image,
+.to-receive-service-image {
     position: absolute;
     border-radius: 1.7em 1.7em 0 0;
     width: 100%;
@@ -433,16 +434,21 @@ button.to-receive-button:hover {
 }
 
 .my-service-info,
-.service-info {
+.to-do-service-info,
+.to-receive-service-info {
     padding: 1em;
 }
 
+.my-user-info,
+.client-info,
 .seller-info {
     display: flex;
     align-items: center;
     gap: 0.75em;
 }
 
+.my-user-link,
+.client-link,
 .seller-link {
     text-decoration: none;
     align-items: center;
@@ -451,28 +457,37 @@ button.to-receive-button:hover {
     color: #000000;
 }
 
-.seller-for {
+.my-user-by,
+.client-for,
+.seller-by {
     font-weight: 400;
     font-size: 1em;
 }
 
-.seller-profile-pic {
+.my-user-image,
+.client-image,
+.seller-image {
     width: 2em;
     height: auto;
     object-fit: cover;
     border-radius: 50%;
 }
 
+.my-user-name,
+.client-name,
 .seller-name {
     font-weight: 600;
     font-size: 1em;
 }
 
 .my-service-item-title,
-.service-item-title {
+.to-do-service-item-title,
+.to-receive-service-item-title {
     font-weight: 400;
     font-size: 1.25em;
+    align-items: center;
     line-height: 1.25;
+    padding: 1em 0;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     line-clamp: 3;
@@ -481,15 +496,94 @@ button.to-receive-button:hover {
     text-overflow: ellipsis;
     word-break: break-word;
     height: 3em;
-    margin-bottom: 1em;
 }
 
-.service-item-title {
-    padding: 1em 0;
+.my-rating-info,
+.to-receive-rating-info,
+.to-do-service-completed {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.my-rating-info,
+.to-receive-rating-info {
+    padding: 0.5em 0 1em 0;
+}
+
+.my-star-rating-image,
+.to-receive-star-rating-image {
+    width: 1.5em;
+    height: auto;
+}
+
+.my-rating,
+.to-receive-rating {
+    font-weight: 600;
+    font-weight: 1em;
+    color: #000000;
+}
+
+.my-number-of-ratings,
+.to-receive-number-of-ratings {
+    font-weight: 600;
+    font-size: 1em;
+    color: #716D6E;
+}
+
+.to-do-completed-checkbox {
+    display: flex;
+    align-items: center;
+    user-select: none;
+    position: relative;
+    gap: 0.5em;
+    padding-left: 10em;
+    padding: 0.5em 4em 1em 0;
+  }
+  
+.to-do-completed-checkbox input {
+    display: none;
+}
+
+.to-do-completed-checkbox .checkmark {
+    position: relative;
+    left: 0;
+    height: 1.1em;
+    width: 1.1em;
+    cursor: pointer;
+    background-color: #FFFFFF;
+    border: 2px solid #716D6E;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+  
+.to-do-completed-checkbox input:checked ~ .checkmark {
+    background-color: #2A6FC3;
+    border-color: #2A6FC3;
+}
+
+.to-do-completed-checkbox .checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+  
+.to-do-completed-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.to-do-completed-checkbox .checkmark:after {
+    left: 0.3em;
+    width: 0.35em;
+    height: 0.8em;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
 }
 
 .my-service-price,
-.service-price {
+.to-do-service-price,
+.to-receive-service-price {
     font-weight: 600;
     font-size: 1.25em;
     color: #000000;
@@ -563,60 +657,193 @@ footer {
     margin-top: 5em;
 }
 
-.custom-select-wrapper {
+.edit-profile-popup,
+.create-service-popup {
+    background-color: #D7D0D0;
+    position: fixed;
+    max-height: 90vh;
+    overflow-y: auto;
+    top: -150%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30em;
+    border-radius: 1em;
+    padding: 3em;
+    opacity: 0;
+    box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.1);
+    transition: top 0s ease-in-out 0.2s, opacity 0.2s ease-in-out 0s;
+}
+
+.edit-profile-popup.active,
+.create-service-popup.active {
+    top: 50%;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    transition: top 0s ease-in-out 0s, opacity 0.2s ease-in-out 0s;
+}
+
+.close-edit-profile-btn,
+.close-create-service-btn {
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+    width: 2em;
+    height: 2em;
+    font-size: 1.5em;
+    color: #303030;
+    font-weight: 700;
+    border: none;
+    background-color: transparent;
+}
+
+.edit-profile-form-element,
+.create-service-form-element {
+    display: flex;
+    flex-direction: column;
+    margin: 1em 0;
+}
+
+.edit-profile-form-element label,
+.create-service-form-element label {
+    font-weight: 900;
+    font-size: 1.2em;
+    color: #303030;
+    margin-bottom: 0.3em;
+}
+
+.edit-profile-form-element input[type="text"],
+.edit-profile-form-element input[type="password"],
+.create-service-form-element input[type="text"],
+.create-service-form-element input[type="number"] {
+    border: none;
+    color: #303030;
+    background-color: #FFFFFF;
+    padding: 0.5em;
+    border-radius: 0.5em;
+    font-size: 1em;
+}
+
+.edit-profile-form-element textarea,
+.create-service-form-element textarea {
+    min-height: 3em;
+    padding: 1em;
+    font-size: 1em;
+    background-color: #FFFFFF;
+    color: #303030;
+    font-family: "DM Sans", sans-serif;
+    border: none;
+    outline: none;
+    resize: none;
+    border-radius: 1em;
+}
+
+.edit-profile-form input:focus,
+.edit-profile-form textarea:focus,
+.create-service-form input:focus,
+.create-service-form textarea:focus {
+    outline: none;
+    border: 2px solid #716D6E;
+    box-shadow: 0 0 0.5em rgba(0, 0, 0, 0.1);
+}
+  
+.finish-edit-profile-btn,
+.finish-create-service-btn {
+    display: inline-block;
+    box-sizing: border-box;
+    border: none;
+    background-color: #2A6FC3;
+    color: #FFFFFF;
+    padding: 0.5em 1em;
+    border-radius: 0.5em;
+    margin-top: 1em;
+    font-size: 1.3em;
+    font-weight: 900;
+    width: 100%;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.finish-edit-profile-btn:hover,
+.finish-create-service-btn:hover {
+    background-color: #34496B;
+    transform: scale(1.02);
+    box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.3);
+}
+
+.change-password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.change-password-wrapper input {
+    flex: 1;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 0.5em;
+    cursor: pointer;
+    color: #716D6E;
+    font-size: 1.2em;
+    user-select: none;
+}
+
+.select-service-category-wrapper {
     position: relative;
     width: 100%;
 }
 
-/* Style the main custom select button */
-.custom-select {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    background-color: white;
+.select-category-box {
+    padding: 0.5em;
+    border-radius: 0.5em;
+    background-color: #FFFFFF;
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
 }
 
-.select-value {
-    font-size: 14px;
-    color: #333;
+.select-category-placeholder {
+    font-size: 1em;
+    color: #303030;
 }
 
-.select-arrow {
-    font-size: 18px;
-    color: #333;
-}
-
-/* Hide the options by default */
-.custom-options {
+.service-category-options {
     position: absolute;
     top: 100%;
     left: 0;
     width: 100%;
-    background-color: white;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    background-color: #FFFFFF;
+    border-radius: 0 0 0.5em 0.5em;
     display: none;
     z-index: 10;
 }
 
-.option {
-    padding: 10px;
+.category-option {
+    padding: 0.5em;
     cursor: pointer;
+    font-size: 1em;
+    color: #303030;
 }
 
-.option:hover {
-    background-color: #f0f0f0;
+.category-option:hover {
+    background-color: #CCCCCC;
 }
 
-/* Show options when the custom select is clicked */
-.custom-select-wrapper.open .custom-options {
+.select-service-category-wrapper.open .select-category-box {
+    border-radius: 0.5em 0.5em 0 0;
+}
+
+.select-service-category-wrapper.open .service-category-options {
     display: block;
 }
 
+.blur-background {
+    filter: blur(5px);
+    pointer-events: none;
+    transition: filter 0.3s ease;
+}
 
 @media (max-width: 1000px) {
     main {

@@ -66,20 +66,120 @@ notificationsBtn.addEventListener("click", () => {
     toReceiveBtn.classList.remove("active");
 });
 
-// Category dropdown create service
-// Toggle the dropdown on click
-document.querySelector('.custom-select').addEventListener('click', function() {
-    this.parentElement.classList.toggle('open');
+// Description auto-resizing
+function autoResizeTextareas() {
+    const textAreas = document.querySelectorAll(".description-resizable");
+  
+    textAreas.forEach(textArea => {
+      if (textArea.dataset.autoresizeAttached === "true") return;
+  
+      textArea.addEventListener("input", () => {
+        textArea.style.height = "auto";
+        textArea.style.height = textArea.scrollHeight + "px";
+      });
+  
+      // Initial height in case of prefilled content
+      textArea.style.height = "auto";
+      textArea.style.height = textArea.scrollHeight + "px";
+  
+      textArea.dataset.autoresizeAttached = "true";
+    });
+}
+
+// Hide/show password
+const togglePasswordBtn = document.querySelector(".toggle-password");
+
+togglePasswordBtn.addEventListener("click", () => {
+    const input = togglePasswordBtn.previousElementSibling;
+      
+    if (input.type === "password") {
+        input.type = "text";
+        togglePasswordBtn.textContent = "visibility"; // open eye
+    }
+      
+    else {
+        input.type = "password";
+        togglePasswordBtn.textContent = "visibility_off"; // closed eye
+    }
 });
 
-// Set the selected value when an option is clicked
-document.querySelectorAll('.option').forEach(function(option) {
-    option.addEventListener('click', function() {
+
+// Edit profile popup
+const openEditProfileBtn = document.getElementById("openEditProfileBtn");
+const closeEditProfileBtn = document.querySelector(".close-edit-profile-btn");
+const editProfilePopup = document.querySelector(".edit-profile-popup");
+const editProfileForm = document.querySelector(".edit-profile-form");
+const content = document.getElementById("userpage-content");
+
+function closePopup(popupElement, form) {
+    popupElement.classList.remove("active");
+    content.classList.remove("blur-background");
+    form.reset();
+
+    const textareas = form.querySelectorAll(".description-resizable");
+    textareas.forEach(textarea => {
+        textarea.style.height = "";
+    });
+}
+
+openEditProfileBtn.addEventListener("click", function() {
+    editProfilePopup.classList.add("active");
+    content.classList.add("blur-background");
+    autoResizeTextareas();
+});
+
+closeEditProfileBtn.addEventListener("click", () => {
+    closePopup(editProfilePopup, editProfileForm);
+});
+
+
+// Category dropdown create service
+const chooseCategoryWrapper = document.querySelector(".select-service-category-wrapper");
+const chooseCategoryBox = document.querySelector(".select-category-box");
+const categoryOption = document.querySelectorAll(".category-option");
+const categoryBoxPlaceholder = document.querySelector(".select-category-placeholder");
+const chosenCategory = document.getElementById("new-service-category");
+
+chooseCategoryBox.addEventListener("click", function() {
+    chooseCategoryWrapper.classList.toggle("open");
+});
+
+categoryOption.forEach( function(option) {
+
+    option.addEventListener("click", function() {
         const value = this.dataset.value;
-        document.querySelector('.select-value').textContent = this.textContent;
-        document.querySelector('#new-service-category').value = value;
-        document.querySelector('.custom-select-wrapper').classList.remove('open');
+        categoryBoxPlaceholder.textContent = this.textContent;
+        chosenCategory.value = value;
+        chooseCategoryWrapper.classList.remove("open");
     });
 });
 
+// Force price to have two decimals only
+const priceInput = document.getElementById("new-service-price");
 
+priceInput.addEventListener("blur", function() {
+    let value = parseFloat(priceInput.value);
+
+    if(!isNaN(value)) {
+        priceInput.value = value.toFixed(2);
+    }
+
+    else {
+        priceInput.value = "0.00";
+    }
+});
+
+const openCreateServiceBtn = document.getElementById("openCreateServiceBtn");
+const closeCreateServiceBtn = document.querySelector(".close-create-service-btn");
+const createServicePopup = document.querySelector(".create-service-popup");
+const createServiceForm = document.querySelector(".create-service-form");
+
+openCreateServiceBtn.addEventListener("click", function() {
+    createServicePopup.classList.add("active");
+    content.classList.add("blur-background");
+    autoResizeTextareas();
+});
+
+closeCreateServiceBtn.addEventListener("click", () => {
+    closePopup(createServicePopup, createServiceForm);
+});
