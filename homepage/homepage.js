@@ -1,4 +1,3 @@
-
 // Category slider
 const categoriesContainer = [...document.querySelectorAll('.categories-container')];
 const nextCategoryButton = [...document.querySelectorAll('.categories-forward-button')];
