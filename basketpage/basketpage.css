@@ -1,0 +1,372 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #303030;
+    font-family: "DM Sans", sans-serif;
+}
+
+header {
+    font-weight: 900;
+    font-style: normal;
+    padding: 0.5em 8em 0.5em 8em;
+    background-color: #444444;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    padding-left: 0.15em;
+    font-size: 4em;
+}
+
+.logo {
+    width: 5em;
+    height: auto;
+    padding-top: 1em; 
+
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+}
+
+header a {
+    text-decoration: none;
+    color: #FFFFFF;
+}
+
+header nav {
+    float: right;
+    justify-content: flex-end;
+    display: flex;
+    align-items: center;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 2em;
+    font-size: 1.2em;
+}
+
+header nav ul li a {
+    transition: color 0.2s ease;
+}
+
+header nav ul li a:hover {
+    color: #2A6FC3;
+}
+
+.signup-button {
+    background-color: #2A6FC3;
+    color: #FFFFFF;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1em;
+    font-weight: 900;
+    border: none;
+    padding: 0.25em;
+    border-radius: 0.5em;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.signup-button:hover {
+    background-color: #34496B;
+    transform: scale(1.05);
+}
+
+.currency-dropdown {
+    position: relative;
+    background: none;
+    border: none;
+    z-index: 10;
+}
+
+.currency-button {
+    padding-top: 1em;
+    margin-right: 5em;
+    background-color: #444444;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+}
+
+.currency-button .currency-icon-default {
+    width: 3em;
+}
+
+.currency-button .currency-icon-hover {
+    display: none;
+}
+
+.currency-button:hover .currency-icon-default{
+    display: none;
+}
+
+.currency-button:hover .currency-icon-hover{
+    display: inline;
+    width: 3em;
+}
+
+.currency-dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #FFFFFF;
+    color: #303030;
+    font-size: 0.75em;
+    font-weight: 400;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 0;
+    list-style: none;
+}
+
+.currency-dropdown:hover .dropdown-menu {
+    display: inline-block;
+}
+
+.currency-dropdown .dropdown-menu li {
+    padding: 0.5em 1em 0.5em 1em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.currency-dropdown .dropdown-menu li:hover {
+    background-color: #D7D0D0;
+}
+
+main {
+    margin: 6em 8em 0 8em;
+}
+
+.basket-header {
+    margin-bottom: 1.5em;
+    padding-bottom: 1em;
+    border-bottom: solid 0.1em #D7D0D0;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.basket-title {
+    font-size: 3em;
+    font-weight: 600;
+    color: #FFFFFF;
+    word-break: break-word;
+}
+
+.order-info {
+    display: flex;
+    gap: 2em;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.services {
+    flex: 3;
+}
+
+.service-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border: 0.25em solid #716D6E;
+    background-color: #D7D0D0;
+    flex-wrap: wrap;
+    border-radius: 1em;
+    margin-bottom: 1em;
+}
+
+.service-image {
+    height: 10em;
+    border-radius: 0.7em 0 0 0.7em;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.service-left-column {
+    display: flex;
+    gap: 1em;
+    flex: 1 1 250px;
+    min-width: 0;
+}
+
+.service-info {
+    margin: 1em;
+}
+
+.service-item-title {
+    color: #303030;
+    font-size: 1.25em;
+    font-weight: 400;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+    margin: 0;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: 1em;
+}
+
+.user-by {
+    font-weight: 400;
+    font-size: 1em;
+    color: #303030;
+}
+
+.user-image {
+    width: 2em;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.user-name {
+    color: #000000;
+    font-weight: 600;
+    font-size: 1em;
+}
+
+.service-price {
+    font-weight: 600;
+    font-size: 1.2em;
+    margin: 1em;
+}
+
+.order-summary-container {
+    flex: 1;
+    background-color: #444444;
+    padding: 1.5em;
+    border-radius: 1em;
+}
+
+.order-summary-title {
+    font-weight: 700;
+    font-size: 1.5em;
+    color: #FFFFFF;
+    margin-bottom: 0.5em;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5em 0;
+    font-size: 1.1em;
+}
+
+.summary-label,
+.summary-value {
+    color: #FFFFFF;
+}
+
+.summary-row.total {
+    font-weight: 600;
+    border-top: 1px solid #FFFFFF;
+    margin: 0.5em 0;
+}
+
+.payment-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1em;
+    padding: 0.75em 1.5em;
+    font-size: 1em;
+    margin: 0.5em 0;
+    border: none;
+    background-color: #2A6FC3;
+    color: #FFFFFF;
+    cursor: pointer;
+    border-radius: 1em;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.payment-text {
+    line-height: 1;
+}
+
+.payment-button .material-symbols-rounded {
+    font-size: 1.25em;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+}
+
+.payment-button:hover {
+    transform: scale(1.02);
+    background-color: #34496B;
+}
+
+
+footer {
+    background-color: #444444;
+    color: #FFFFFF;
+    font-weight: 400;
+    font-size: 1em;
+    padding: 2em 6em;
+    margin-top: 5em;
+}
+
+@media (max-width: 1000px) {
+    main {
+        margin-left: 3em;
+        margin-right: 3em;
+    }
+
+    .service-left-column {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .services {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1em;
+    }
+    
+    .service-item {
+        max-width: 23.5em;
+        height: auto;
+        gap: 1em;
+        margin-bottom: 0;
+    }
+    
+    .service-image {
+        border-radius: 0.7em 0.7em 0 0;
+        width: 100%;
+        height: auto;
+    }
+    
+    .service-price {
+        align-self: flex-end;
+        margin: 0 1em 1em;
+    }
+    
+    .order-info {
+        flex-direction: column;
+    }
+
+    .order-summary-container {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

@@ -189,6 +189,10 @@ header nav ul li a:hover {
     text-decoration: none;
 }
 
+.category-box a:hover {
+    text-decoration: underline;
+}
+
 .categories-backwards-button, 
 .categories-forward-button {
     border: none;
@@ -329,18 +333,26 @@ header nav ul li a:hover {
     gap: 1em;
 }
 
-.service-price {
+.service-price,
+.service-delivery-time {
     background-color: #444444;
     color: #FFFFFF;
     padding: 0.5em;
     font-weight: 900;
-    font-size: clamp(1.5em, 3vw, 2.5em);
     text-align: center;
     border-radius: 0.5em;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
     display: block;
+}
+
+.service-price {
+    font-size: clamp(1.5em, 3vw, 2.5em);
+}
+
+.service-delivery-time {
+    font-size: clamp(1em, 2vw, 1.5em);
 }
 
 .service-add-basket,
@@ -373,33 +385,6 @@ header nav ul li a:hover {
     background-color: #34496B;
 }
 
-
-@media(max-width: 1000px) {
-    .service-main-content {
-        flex-direction: column;
-    }
-
-    .service-side-panel {
-        width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 1em;
-        margin-top: 0;
-    }
-
-    .service-side-panel > .service-add-basket,
-    .service-side-panel > .service-contact-me {
-        flex: 1 1 0;
-        text-align: center;
-        white-space: nowrap;
-    }
-
-    .service-price {
-        flex: 1 1 100%;
-    }
-}
-
 .service-description {
     margin: 4em 8em 2em 8em;
     background-color: #444444;
@@ -409,7 +394,7 @@ header nav ul li a:hover {
 }
 
 .service-desc-title {
-    font-size: clamp(1em, 2vw, 2em);
+    font-size: clamp(1.5em, 2vw, 2em);
     font-weight: 900;
     margin-bottom: 0.5em;
 }
@@ -443,7 +428,7 @@ header nav ul li a:hover {
 
 .freelancer-title {
     font-weight: 900;
-    font-size: clamp(1em, 2vw, 2em);
+    font-size: clamp(1.5em, 2vw, 2em);
     margin-bottom: 1em;
 }
 
@@ -509,7 +494,7 @@ header nav ul li a:hover {
 
 .reviews-title {
     font-weight: 900;
-    font-size: clamp(1em, 2vw, 2em);
+    font-size: clamp(1.5em, 2vw, 2em);
     color: #FFFFFF;
 }
 
@@ -595,7 +580,9 @@ header nav ul li a:hover {
 
 .client-rating-container {
     display: flex;
+    justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     margin-bottom: 1em;
 }
 
@@ -617,7 +604,7 @@ header nav ul li a:hover {
 }
 
 .review-date {
-    margin-left: 5em;
+    font-size: 1em;
     color: #444444;
     font-weight: 400;
 }
@@ -651,4 +638,60 @@ footer {
     font-size: 1em;
     padding: 2em 6em;
     margin-top: 5em;
+}
+
+@media(max-width: 1000px) {
+    .categories-container {
+        margin: 0 3.5em;
+    }
+
+    .categories-backwards-button, 
+    .categories-forward-button {
+        margin: 0 3.5em;
+    }
+
+    .service-header-info {
+        margin-left: 3em;
+        margin-right: 3em;
+    }
+
+    .service-main-content {
+        flex-direction: column;
+    }
+
+    .service-side-panel {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1em;
+        margin-top: 0;
+    }
+
+    .service-side-panel > .service-add-basket,
+    .service-side-panel > .service-contact-me {
+        flex: 1 1 45%;
+        text-align: center;
+        white-space: normal;
+        padding: 0.75em 1em;
+    }
+
+    .service-price {
+        flex: 1 1 100%;
+    }
+
+    .service-description {
+        margin-left: 3em;
+        margin-right: 3em;
+    }
+
+    .freelancer-info {
+        margin-left: 3em;
+        margin-right: 3em;
+    }
+    
+    .reviews-section {
+        margin-left: 3em;
+        margin-right: 3em;
+    }
 }

@@ -93,6 +93,7 @@
                     
                     <div class="service-side-panel">
                         <span class="service-price">€65</span>
+                        <span class="service-delivery-time">2 days</span>
                         <button class="service-add-basket" type="button">Add to basket</button>
                         <button class="service-contact-me" type="button">Contact me</button>
                     </div>

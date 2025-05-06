@@ -189,6 +189,10 @@ header nav ul li a:hover {
     text-decoration: none;
 }
 
+.category-box a:hover {
+    text-decoration: underline;
+}
+
 .categories-backwards-button, 
 .categories-forward-button {
     border: none;
@@ -244,6 +248,7 @@ header nav ul li a:hover {
     font-weight: 900;
     color: #FFFFFF;
     background-color: #444444;
+    margin-top: 1em;
     font-size: 1em;
     border-radius: 1em;
     width: 8em;
@@ -261,7 +266,6 @@ header nav ul li a:hover {
 }
 
 #filter-price-dropdown {
-    margin-top: 0.5em;
     list-style: none;
     padding: 0.5em 0;
     border-radius: 0.75em;
@@ -298,7 +302,7 @@ header nav ul li a:hover {
     background-color: #D7D0D0;
     border: 0.25em solid #716D6E;
     border-radius: 2em;
-    width: 24em;
+    width: 23.5em;
     height: 30em;
     margin-top: 0.5em;
 }
