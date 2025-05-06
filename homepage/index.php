@@ -138,23 +138,23 @@ $db = getDatabaseConnection();
 
     <div class="signup-popup">
             <button class="close-signup-btn">&times;</button>
-            <form class ="signup-form">
+            <form class ="signup-form" action="../database/signup.php" method="POST">
                 <div class="signup-form-element">
                     <label for="new-username">Username</label>
-                    <input type="text" id="new-username">
+                    <input type="text" id="new-username" name="username" required>
                 </div>
                 <div class="signup-form-element">
                     <label for="new-name">Name</label>
-                    <input type="text" id="new-name">
+                    <input type="text" id="new-name" name="name" required>
                 </div>
                 <div class="signup-form-element">
                     <label for="new-email">Email</label>
-                    <input type="text" id="new-email">
+                    <input type="email" id="new-email" name="email" required>
                 </div>
                 <div class="signup-form-element">
                     <label for="new-password">Password</label>
                     <div class="new-password-wrapper">
-                        <input type="password" id="new-password">
+                        <input type="password" id="new-password" name="password" required>
                         <span class="toggle-password material-symbols-rounded">visibility_off</span>
                     </div>
                 </div>
