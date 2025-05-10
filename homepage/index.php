@@ -2,6 +2,8 @@
 require_once '../database/connectdb.php';
 require_once '../common.php';
 $db = getDatabaseConnection();
+// session_unset();     // Unset all session variables
+// session_destroy();
 ?>
 
 

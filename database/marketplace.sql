@@ -186,6 +186,15 @@ VALUES (1, 500.00, 50.00, 550.00, 1);
 INSERT INTO service_requests (user_id, service_id, transaction_id, custom_description, status_, created_at)
 VALUES (1, 1, 1, 'Custom website request', 1, CURRENT_TIMESTAMP);
 
+INSERT INTO service_requests (user_id, service_id, transaction_id, custom_description, status_, created_at)
+VALUES (1, 3, 1, 'Custom website request', 1, CURRENT_TIMESTAMP);
+
 -- Insert a review
 INSERT INTO reviews (service_request_id, reviewer_id, rating_, comment_, created_at)
 VALUES (1, 2, 5, 'Excellent service! Highly recommended.', CURRENT_TIMESTAMP);
+INSERT INTO reviews (service_request_id, reviewer_id, rating_, comment_, created_at)
+VALUES (1, 2, 2, 'Bad service...', CURRENT_TIMESTAMP);
+INSERT INTO reviews (service_request_id, reviewer_id, rating_, comment_, created_at)
+VALUES (1, 2, 4, 'Great service! Would recommended.', CURRENT_TIMESTAMP);
+INSERT INTO reviews (service_request_id, reviewer_id, rating_, comment_, created_at)
+VALUES (2, 2, 4, 'Excellent service! Recommended.', CURRENT_TIMESTAMP);

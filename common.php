@@ -44,7 +44,7 @@ function drawHeader() { ?>
 }
 
 function drawUserLoggedIn() { ?>
-    <li><a href="../userpage/userpage.html">My Profile</a></li>
+    <li><a href="../userpage/userpage.php">My Profile</a></li>
     <!-- <li class="basket-button">
         <a href="../userpage/userpage.html">
             <button class="basket-button" type="button">Sign Up</button>
