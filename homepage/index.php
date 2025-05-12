@@ -1,6 +1,9 @@
 <?php
 require_once '../database/connectdb.php';
+require_once '../common.php';
 $db = getDatabaseConnection();
+// session_unset();     // Unset all session variables
+// session_destroy();
 ?>
 
 
@@ -22,34 +25,7 @@ $db = getDatabaseConnection();
 
 <body>
     <div id="homepage-content">
-        <header>
-            <div class="branding">
-                <a href="index.php"><img src="../images/indicator.png" alt="logo" class="logo"></a>
-                <h1><a href="index.php">ooba</a></h1>
-            </div>
-
-            <nav>
-                <ul>
-                    <li><a href="index.php">home</a></li>
-                    <li><a href="../explorepage/explorepage.php">explore</a></li>
-                    <li><button id="openSignInBtn" type="button">sign in</button></li>
-                    <li><button id="openSignUpBtn" type="button">sign up</button></li>
-
-                    <li class="currency-dropdown">
-                        <button class="currency-button" type="button">
-                            <img src="../images/currency-icon.png" class="currency-icon-default">
-                            <img src="../images/currency-icon-hover.png" class="currency-icon-hover">
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li data-currency="USD">USD $</li>
-                            <li data-currency="EUR">EUR €</li>
-                            <li data-currency="GBP">GBP £</li>
-                        </ul>
-                    </li>
-                </ul>
-            </nav>
-        </header>
-
+        <?php drawHeader(); ?>
         <main>
             <section class="search-section">
                 <form class="search-wrapper">
@@ -137,52 +113,52 @@ $db = getDatabaseConnection();
 
 
     <div class="signup-popup">
-            <button class="close-signup-btn">&times;</button>
-            <form class ="signup-form" action="../database/signup.php" method="POST">
-                <div class="signup-form-element">
-                    <label for="new-username">Username</label>
-                    <input type="text" id="new-username" name="username" required>
+        <button class="close-signup-btn">&times;</button>
+        <form class="signup-form" action="../database/signup.php" method="POST">
+            <div class="signup-form-element">
+                <label for="new-username">Username</label>
+                <input type="text" id="new-username" name="username" required>
+            </div>
+            <div class="signup-form-element">
+                <label for="new-name">Name</label>
+                <input type="text" id="new-name" name="name" required>
+            </div>
+            <div class="signup-form-element">
+                <label for="new-email">Email</label>
+                <input type="email" id="new-email" name="email" required>
+            </div>
+            <div class="signup-form-element">
+                <label for="new-password">Password</label>
+                <div class="new-password-wrapper">
+                    <input type="password" id="new-password" name="password" required>
+                    <span class="toggle-password material-symbols-rounded">visibility_off</span>
                 </div>
-                <div class="signup-form-element">
-                    <label for="new-name">Name</label>
-                    <input type="text" id="new-name" name="name" required>
+            </div>
+            <div class="signup-form-element">
+                <button class="finish-signup-btn">Create an account</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="signin-popup">
+        <button class="close-signin-btn">&times;</button>
+        <form class="signin-form" action="../database/login.php" method="POST">
+            <div class="signin-form-element">
+                <label for="old-email">Email or Username</label>
+                <input type="text" id="old-email" name="email" required>
+            </div>
+            <div class="signin-form-element">
+                <label for="old-password">Password</label>
+                <div class="old-password-wrapper">
+                    <input type="password" id="old-password" name="password" required>
+                    <span class="toggle-password material-symbols-rounded">visibility_off</span>
                 </div>
-                <div class="signup-form-element">
-                    <label for="new-email">Email</label>
-                    <input type="email" id="new-email" name="email" required>
-                </div>
-                <div class="signup-form-element">
-                    <label for="new-password">Password</label>
-                    <div class="new-password-wrapper">
-                        <input type="password" id="new-password" name="password" required>
-                        <span class="toggle-password material-symbols-rounded">visibility_off</span>
-                    </div>
-                </div>
-                <div class="signup-form-element">
-                    <button class="finish-signup-btn">Create an account</button>
-                </div>
-            </form>
-        </div>
-        
-        <div class="signin-popup">
-            <button class="close-signin-btn">&times;</button>
-            <form class ="signin-form">
-                <div class="signin-form-element">
-                    <label for="old-email">Email</label>
-                    <input type="text" id="old-email">
-                </div>
-                <div class="signin-form-element">
-                    <label for="old-password">Password</label>
-                    <div class="old-password-wrapper">
-                        <input type="password" id="old-password">
-                        <span class="toggle-password material-symbols-rounded">visibility_off</span>
-                    </div>
-                </div>
-                <div class="signin-form-element">
-                    <button class="finish-signin-btn">Enter your account</button>
-                </div>
-            </form>
-        </div>
+            </div>
+            <div class="signin-form-element">
+                <button class="finish-signin-btn" type="submit">Enter your account</button>
+            </div>
+        </form>
+    </div>
 
     <script src="homepage.js"></script>
 </body>
