@@ -44,12 +44,13 @@ function drawHeader() { ?>
 }
 
 function drawUserLoggedIn() { ?>
-    <li><a href="../userpage/userpage.php">My Profile</a></li>
-    <!-- <li class="basket-button">
-        <a href="../userpage/userpage.html">
-            <button class="basket-button" type="button">Sign Up</button>
-        </a>
-    </li> -->
+    <li><a href="../userpage/userpage.php">my profile</a></li>
+    <li><a href="../basketpage/basket.php">basket</a></li>
+    <li>
+        <form action="logout.php" method="POST">
+            <button class="logout-button" type="button">basket</button>
+        </form>
+    </li>
 <?php
 }
 
