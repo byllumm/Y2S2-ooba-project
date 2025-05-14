@@ -76,134 +76,137 @@ session_start();
             </section>
 
             <div class="right-side">
-                <nav class="user-toolbar">
-                    <div class="toolbar-exclusive-selector">
-                        <button class="my-services-button active">My services</button>
-                        <button class="to-do-button">To do</button>
-                        <button class="to-receive-button">To receive</button>
-                    </div>
+                <div class="right-side-initial" id="rightSideInitial">
 
-                    <div class="user-notifications">
-                        <button class="notifications-button">
-                            <span id="icon-inactive" class="material-symbols-rounded">notifications</span>
-                            <span id="icon-active" class="material-symbols-rounded">notifications_active</span>
-                        </button>
-                    </div>
-                </nav>
-
-                <section class="my-user-services" id="myservices">
-                    <button class="create-new-service-button" id="openCreateServiceBtn">&plus; Create new service</button>
-                    <div class="my-services-container">
-                        <div class="my-service-item">
-                            <a href="#" class="my-service-link">
-                                <div class="my-service-image-container">
-                                    <img src="../images/featured-2.png" class="my-service-image">
+                    <nav class="user-toolbar">
+                        <div class="toolbar-exclusive-selector">
+                            <button class="my-services-button active">My services</button>
+                            <button class="to-do-button">To do</button>
+                            <button class="to-receive-button">To receive</button>
+                        </div>
+    
+                        <div class="user-notifications">
+                            <button class="notifications-button">
+                                <span id="icon-inactive" class="material-symbols-rounded">notifications</span>
+                                <span id="icon-active" class="material-symbols-rounded">notifications_active</span>
+                            </button>
+                        </div>
+                    </nav>
+    
+                    <section class="my-user-services" id="myservices">
+                        <button class="create-new-service-button" id="openCreateServiceBtn">&plus; Create new service</button>
+                        <div class="my-services-container">
+                            <div class="my-service-item">
+                                <a href="#" class="my-service-link">
+                                    <div class="my-service-image-container">
+                                        <img src="../images/featured-2.png" class="my-service-image">
+                                    </div>
+                                </a>
+    
+                                <div class="my-service-info">
+                                    <div class="my-user-info">
+                                        <span class="my-user-by">by</span>
+                                        <a href="#" class="my-user-link">
+                                            <img src="../images/default-user-image.png" class="my-user-image">
+                                            <span class="my-user-name">Louis Pasteur</span>
+                                        </a>
+                                    </div>
+    
+                                    <a href="#" class="my-service-link">
+                                        <h3 class="my-service-item-title">Any website you want uau lorem ipsum e não sei mais o quê é mais fácil ser eu a escrever alguma coisa ou talvez não, não sei, I can make it using HTML and CSS</h3>
+                                    </a>
+    
+                                    <div class="my-rating-info">
+                                        <img src="../images/star-filled-black.png" class="my-star-rating-image">
+                                        <span class="my-rating">4.0</span>
+                                        <span class="my-number-of-ratings">(15)</span>
+                                    </div>
+    
+                                    <span class="my-service-price">€180</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+    
+                    <section class="to-do-user-services" id="todo">
+                        <div class="to-do-service-item">
+                            <a href="#" class="to-do-service-link">
+                                <div class="to-do-service-image-container">
+                                    <img src="../images/featured-2.png" class="to-do-service-image">
                                 </div>
                             </a>
-
-                            <div class="my-service-info">
-                                <div class="my-user-info">
-                                    <span class="my-user-by">by</span>
-                                    <a href="#" class="my-user-link">
-                                        <img src="../images/default-user-image.png" class="my-user-image">
-                                        <span class="my-user-name">Louis Pasteur</span>
+    
+                            <div class="to-do-service-info">
+                                <div class="client-info">
+                                    <span class="client-for">for</span>
+                                    <a href="#" class="client-link">
+                                        <img src="../images/default-user-image.png" class="client-image">
+                                        <span class="client-name">Louis Pasteur</span>
                                     </a>
                                 </div>
-
-                                <a href="#" class="my-service-link">
-                                    <h3 class="my-service-item-title">Any website you want uau lorem ipsum e não sei mais o quê é mais fácil ser eu a escrever alguma coisa ou talvez não, não sei, I can make it using HTML and CSS</h3>
+    
+                                <a href="#" class="to-do-service-link">
+                                    <h3 class="to-do-service-item-title">Any website you want uau incredible amazing sheesh i want to die why do i have to do this haaaaaaaa, I can make it using HTML and CSS</h3>
                                 </a>
-
-                                <div class="my-rating-info">
-                                    <img src="../images/star-filled-black.png" class="my-star-rating-image">
-                                    <span class="my-rating">4.0</span>
-                                    <span class="my-number-of-ratings">(15)</span>
+    
+                                <div class="to-do-service-completed">
+                                    <label class="to-do-completed-checkbox">
+                                        <input type="checkbox" name="custom" value="1">
+                                        <span class="checkmark"></span>
+                                        Completed
+                                    </label>
                                 </div>
-
-                                <span class="my-service-price">€180</span>
+    
+                                <span class="to-do-service-price">€180</span>
                             </div>
                         </div>
-                    </div>
-                </section>
-
-                <section class="to-do-user-services" id="todo">
-                    <div class="to-do-service-item">
-                        <a href="#" class="to-do-service-link">
-                            <div class="to-do-service-image-container">
-                                <img src="../images/featured-2.png" class="to-do-service-image">
-                            </div>
-                        </a>
-
-                        <div class="to-do-service-info">
-                            <div class="client-info">
-                                <span class="client-for">for</span>
-                                <a href="#" class="client-link">
-                                    <img src="../images/default-user-image.png" class="client-image">
-                                    <span class="client-name">Louis Pasteur</span>
-                                </a>
-                            </div>
-
-                            <a href="#" class="to-do-service-link">
-                                <h3 class="to-do-service-item-title">Any website you want uau incredible amazing sheesh i want to die why do i have to do this haaaaaaaa, I can make it using HTML and CSS</h3>
-                            </a>
-
-                            <div class="to-do-service-completed">
-                                <label class="to-do-completed-checkbox">
-                                    <input type="checkbox" name="custom" value="1">
-                                    <span class="checkmark"></span>
-                                    Completed
-                                </label>
-                            </div>
-
-                            <span class="to-do-service-price">€180</span>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="to-receive-user-services" id="toreceive">
-                    <div class="to-receive-service-item">
-                        <a href="#" class="to-receive-service-link">
-                            <div class="to-receive-service-image-container">
-                                <img src="../images/featured-2.png" class="to-receive-service-image">
-                            </div>
-                        </a>
-
-                        <div class="to-receive-service-info">
-                            <div class="seller-info">
-                                <span class="seller-by">by</span>
-                                <a href="#" class="seller-link">
-                                    <img src="../images/default-user-image.png" class="seller-image">
-                                    <span class="seller-name">Louis Pasteur</span>
-                                </a>
-                            </div>
-
+                    </section>
+    
+                    <section class="to-receive-user-services" id="toreceive">
+                        <div class="to-receive-service-item">
                             <a href="#" class="to-receive-service-link">
-                                <h3 class="to-receive-service-item-title">Any website you want, I can make it using HTML and CSS</h3>
+                                <div class="to-receive-service-image-container">
+                                    <img src="../images/featured-2.png" class="to-receive-service-image">
+                                </div>
                             </a>
-
-                            <div class="to-receive-rating-info">
-                                <img src="../images/star-filled-black.png" class="to-receive-star-rating-image">
-                                <span class="to-receive-rating">4.0</span>
-                                <span class="to-receive-number-of-ratings">(15)</span>
+    
+                            <div class="to-receive-service-info">
+                                <div class="seller-info">
+                                    <span class="seller-by">by</span>
+                                    <a href="#" class="seller-link">
+                                        <img src="../images/default-user-image.png" class="seller-image">
+                                        <span class="seller-name">Louis Pasteur</span>
+                                    </a>
+                                </div>
+    
+                                <a href="#" class="to-receive-service-link">
+                                    <h3 class="to-receive-service-item-title">Any website you want, I can make it using HTML and CSS</h3>
+                                </a>
+    
+                                <div class="to-receive-rating-info">
+                                    <img src="../images/star-filled-black.png" class="to-receive-star-rating-image">
+                                    <span class="to-receive-rating">4.0</span>
+                                    <span class="to-receive-number-of-ratings">(15)</span>
+                                </div>
+    
+                                <span class="to-receive-service-price">€180</span>
                             </div>
-
-                            <span class="to-receive-service-price">€180</span>
                         </div>
-                    </div>
-                </section>
-
-                <section class="user-list-chats" id="notifications">
-                    <a href="#">
-                        <div class="user-conversation">
-                            <img src="../images/default-user-image.png" class="talk-to-user-img">
-                            <div class="user-conversation-info">
-                                <span class="talk-to-user-name">Max Planck</span>
-                                <p class="talk-to-user-last-message">This is a test message</p>
+                    </section>
+    
+                    <section class="user-list-chats" id="notifications">
+                        <a href="#">
+                            <div class="user-conversation">
+                                <img src="../images/default-user-image.png" class="talk-to-user-img">
+                                <div class="user-conversation-info">
+                                    <span class="talk-to-user-name">Max Planck</span>
+                                    <p class="talk-to-user-last-message">This is a test message</p>
+                                </div>
+                                <span class="new-message-dot">&#9679;</span>
                             </div>
-                            <span class="new-message-dot">&#9679;</span>
-                        </div>
-                    </a>
-                </section>
+                        </a>
+                    </section>
+                </div>
 
                 <section class="chat-screen" id="chatScreen">
                     <div class="chat-header">
@@ -218,32 +221,26 @@ session_start();
                     </div>
                     <div class="chat-messages" id="chatMessages">
                         <div class="chat-message">
-                            <div class="message-sender">User 1</div>
                             <div class="message-text">Hey, how's it going?</div>
                             <div class="message-time">12:00 PM</div>
                         </div>
                         <div class="chat-message received">
-                            <div class="message-sender">User 2</div>
                             <div class="message-text">Good! How about you?</div>
                             <div class="message-time">12:01 PM</div>
                         </div>
                         <div class="chat-message">
-                            <div class="message-sender">User 1</div>
                             <div class="message-text">I'm doing well! Just working on a project.</div>
                             <div class="message-time">12:02 PM</div>
                         </div>
                         <div class="chat-message received">
-                            <div class="message-sender">User 2</div>
                             <div class="message-text">Nice! What project are you working on?</div>
                             <div class="message-time">12:03 PM</div>
                         </div>
                         <div class="chat-message">
-                            <div class="message-sender">User 1</div>
                             <div class="message-text">It's a website for a client. I'm building it with HTML and CSS.</div>
                             <div class="message-time">12:04 PM</div>
                         </div>
                         <div class="chat-message received">
-                            <div class="message-sender">User 2</div>
                             <div class="message-text">That sounds awesome! I can't wait to see it when it's done.</div>
                             <div class="message-time">12:05 PM</div>
                         </div>

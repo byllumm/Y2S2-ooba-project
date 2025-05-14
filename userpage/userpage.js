@@ -66,6 +66,23 @@ notificationsBtn.addEventListener("click", () => {
     toReceiveBtn.classList.remove("active");
 });
 
+const userConversations = document.querySelectorAll(".user-conversation");
+const chatScreen = document.getElementById("chatScreen");
+const rightSideInitial = document.getElementById("rightSideInitial");
+const closeChatBtn = document.getElementById("closeChatBtn");
+
+userConversations.forEach(convo => {
+    convo.addEventListener("click", () => {
+        chatScreen.style.display = "block";
+        rightSideInitial.style.display = "none";
+    });
+});
+
+closeChatBtn.addEventListener("click", () => {
+    chatScreen.style.display = "none";
+    rightSideInitial.style.display = "block";
+});
+
 // Description auto-resizing
 function autoResizeTextareas() {
     const textAreas = document.querySelectorAll(".description-resizable");

@@ -2,6 +2,8 @@
 require_once '../database/connectdb.php';
 $db = getDatabaseConnection();
 
+header('Content-Type: application/json');
+
 $servicesPerPage = 12;
 $page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int) $_GET['page'] : 1;
 $offset = ($page - 1) * $servicesPerPage;
