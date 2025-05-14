@@ -5,13 +5,13 @@ session_start();
 function drawHeader() { ?>
     <header>
             <div class="branding">
-                <a href="index.php"><img src="../images/indicator.png" alt="logo" class="logo"></a>
-                <h1><a href="index.php">ooba</a></h1>
+                <a href="../homepage/index.php"><img src="../images/indicator.png" alt="logo" class="logo"></a>
+                <h1><a href="../homepage/index.php">ooba</a></h1>
             </div>
 
             <nav>
                 <ul>
-                    <li><a href="index.php">home</a></li>
+                    <li><a href="../homepage/index.php">home</a></li>
                     <li><a href="../explorepage/explorepage.php">explore</a></li>
                     <?php
                 if (isset($_SESSION['id']))
