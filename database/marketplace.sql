@@ -63,7 +63,7 @@ CREATE TABLE transactions (
     total_amount NUMERIC(10, 2) NOT NULL,
     tax_amount REAL DEFAULT 0.00,
     final_amount REAL NOT NULL,
-    payment_status INTEGER DEFAULT 0,   -- 0: oending, 1: completed
+    payment_status INTEGER DEFAULT 0,   -- 0: pending, 1: completed
     FOREIGN KEY (user_id) REFERENCES users(id_)
 );
 
@@ -71,11 +71,13 @@ CREATE TABLE transactions (
 CREATE TABLE messages (
     id_ INTEGER PRIMARY KEY AUTOINCREMENT,
     sender_id INTEGER NOT NULL,
-    service_request_id INTEGER NOT NULL,
+    receiver_id INTEGER NOT NULL,
+    service_id INTEGER NOT NULL,
     message_ TEXT NOT NULL,
     send_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (sender_id) REFERENCES users(id_),
-    FOREIGN KEY (service_request_id) REFERENCES service_requests(id_)
+    FOREIGN KEY (receiver_id) REFERENCES users(id_),
+    FOREIGN KEY (service_id) REFERENCES services(id_)
 );
 
 CREATE TABLE reviews (

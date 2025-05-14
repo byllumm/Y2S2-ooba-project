@@ -607,39 +607,42 @@ button.to-receive-button:hover {
     box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.1);
 }
 
-.user-list-chats {
+.user-notifications {
     display: flex;
     flex-direction: column;
     margin-top: 1.5em;
+    color: #FFFFFF;
     gap: 1em;
 }
 
-.user-list-chats a {
-    text-decoration: none;
-    color: #FFFFFF;
-}
-
-.user-conversation {
+.chatlist-preview {
     display: flex;
+    width: 100%;
     align-items: center;
-    padding: 0 1em 1em 2em;
     border-bottom: 1px solid #716D6E;
 }
 
-.talk-to-user-img {
-    width: 2em;
+.chatlist-preview-info {
+    flex: 1;
+    padding-bottom: 1em;
+    margin-left: 1em;
+}
+
+.other-user-img {
+    width: 3em;
     height: auto;
     border-radius: 50%;
+    margin-bottom: 1em;
 }
 
-.talk-to-user-name {
+.chatlist-service-title {
+    font-weight: 800;
+    font-size: 1.25em;
+}
+
+.other-user-name {
     font-weight: 600;
     font-size: 1em;
-}
-
-.user-conversation-info {
-    flex: 1;
-    margin-left: 1em;
 }
 
 .new-message-dot {

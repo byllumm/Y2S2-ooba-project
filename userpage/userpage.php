@@ -18,39 +18,10 @@ session_start();
     <title>ooba</title>
 </head>
 
-<body>
+<body data-user-id="<?= $_SESSION['id'] ?>">
     <div id="userpage-content">
 
-        <header>
-            <div class="branding">
-                <a href="../homepage/index.php"><img src="../images/indicator.png" alt="logo" class="logo"></a>
-                <h1><a href="../homepage/index.php">ooba</a></h1>
-            </div>
-
-            <nav>
-                <ul>
-                    <li><a href="../homepage/index.php">home</a></li>
-                    <li><a href="../explorepage/explorepage.php">explore</a></li>
-                    <li><a href="../signinpage/signinpage.php">sign in</a></li>
-                    <li class="signup-button">
-                        <a href="../signuppage/signuppage.php">
-                            <button class="signup-button" type="button">sign up</button>
-                        </a>
-                    </li>
-                    <li class="currency-dropdown">
-                        <button class="currency-button" type="button">
-                            <img src="../images/currency-icon.png" class="currency-icon-default">
-                            <img src="../images/currency-icon-hover.png" class="currency-icon-hover">
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li data-currency="USD">USD $</li>
-                            <li data-currency="EUR">EUR €</li>
-                            <li data-currency="GBP">GBP £</li>
-                        </ul>
-                    </li>
-                </ul>
-            </nav>
-        </header>
+        <?php drawHeader(); ?>
 
         <main>
             <section class="profile-section">
@@ -194,17 +165,8 @@ session_start();
                         </div>
                     </section>
     
-                    <section class="user-list-chats" id="notifications">
-                        <a href="#">
-                            <div class="user-conversation">
-                                <img src="../images/default-user-image.png" class="talk-to-user-img">
-                                <div class="user-conversation-info">
-                                    <span class="talk-to-user-name">Max Planck</span>
-                                    <p class="talk-to-user-last-message">This is a test message</p>
-                                </div>
-                                <span class="new-message-dot">&#9679;</span>
-                            </div>
-                        </a>
+                    <section class="user-notifications" id="notifications">
+                        <!-- Chats will be loaded here dynamically -->
                     </section>
                 </div>
 
@@ -220,30 +182,7 @@ session_start();
                         </div>
                     </div>
                     <div class="chat-messages" id="chatMessages">
-                        <div class="chat-message">
-                            <div class="message-text">Hey, how's it going?</div>
-                            <div class="message-time">12:00 PM</div>
-                        </div>
-                        <div class="chat-message received">
-                            <div class="message-text">Good! How about you?</div>
-                            <div class="message-time">12:01 PM</div>
-                        </div>
-                        <div class="chat-message">
-                            <div class="message-text">I'm doing well! Just working on a project.</div>
-                            <div class="message-time">12:02 PM</div>
-                        </div>
-                        <div class="chat-message received">
-                            <div class="message-text">Nice! What project are you working on?</div>
-                            <div class="message-time">12:03 PM</div>
-                        </div>
-                        <div class="chat-message">
-                            <div class="message-text">It's a website for a client. I'm building it with HTML and CSS.</div>
-                            <div class="message-time">12:04 PM</div>
-                        </div>
-                        <div class="chat-message received">
-                            <div class="message-text">That sounds awesome! I can't wait to see it when it's done.</div>
-                            <div class="message-time">12:05 PM</div>
-                        </div>
+                        <!-- The chat messages will be loaded dynamically here -->
                     </div>
                     <div class="chat-input">
                         <input type="text" id="messageInput" placeholder="Type a message...">
@@ -304,11 +243,18 @@ session_start();
                         <span class="select-category-placeholder">Select a category</span>
                         <span class="material-symbols-rounded">keyboard_arrow_down</span>
                     </div>
+
+                    <?php
+                    $categoriesStmt = $db->query('SELECT id_, name_ FROM categories');
+                    $categories = $categoriesStmt->fetchAll(PDO::FETCH_ASSOC);
+                    ?>
+
                     <div class="service-category-options">
-                        <div class="category-option" data-value="design">Design</div>
-                        <div class="category-option" data-value="writing">Writing</div>
-                        <div class="category-option" data-value="development">Development</div>
-                        <div class="category-option" data-value="marketing">Marketing</div>
+                        <?php foreach ($categories as $category): ?>
+                            <div class="category-option" data-value="<?php echo htmlspecialchars($category['id_']); ?>">
+                                <?php echo htmlspecialchars($category['name_']); ?>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
                 </div>
                 <input type="hidden" id="new-service-category">
