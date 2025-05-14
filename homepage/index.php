@@ -3,8 +3,6 @@ require_once '../database/connectdb.php';
 require_once '../common.php';
 $db = getDatabaseConnection();
 session_start();
-// session_unset();     // Unset all session variables
-// session_destroy();
 ?>
 
 
@@ -77,7 +75,7 @@ session_start();
                 <div class="featured-container">
                     <?php
                     $stmt = $db->query('
-                    SELECT services.media_url, services.description_, users.name_ 
+                    SELECT services.media_url, services.description_, users.name_, services.id_ AS service_id
                     FROM services 
                     JOIN users ON services.user_id = users.id_ 
                     WHERE services.is_featured = 1
@@ -85,7 +83,7 @@ session_start();
                     $featuredServices = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     foreach ($featuredServices as $service): ?>
                         <div class="featured-box">
-                            <a href="#" class="featured-link">
+                            <a href="../servicepage/servicepage.php?id=<?php echo htmlspecialchars($service['service_id']); ?>" class="featured-link">
                                 <img src="<?php echo htmlspecialchars($service['media_url']); ?>" alt="Featured Image" class="featured-image">
                                 <h3 class="featured-item-title"><?php echo htmlspecialchars($service['description_']); ?></h3>
                             </a>

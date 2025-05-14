@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
             serviceEl.className = 'service-item';
 
             const link = document.createElement('a');
-            link.href = '#';
+            link.href = `../servicepage/servicepage.php?id=${service.service_id}`;
             link.className = 'service-link';
 
             const imgContainer = document.createElement('div');
@@ -101,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
             userInfo.appendChild(userName);
 
             const serviceTitleLink = document.createElement('a');
-            serviceTitleLink.href = '#';
+            serviceTitleLink.href = `../servicepage/servicepage.php?id=${service.service_id}`;
             serviceTitleLink.className = 'service-link';
 
             const title = document.createElement('h3');

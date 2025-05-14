@@ -1,5 +1,8 @@
 <?php
 session_start();
+require_once '../database/connectdb.php';
+require_once '../common.php';
+$db = getDatabaseConnection();
 ?>
 
 <!DOCTYPE html>
@@ -55,7 +58,7 @@ session_start();
                             <button class="to-do-button">To do</button>
                             <button class="to-receive-button">To receive</button>
                         </div>
-    
+
                         <div class="user-notifications">
                             <button class="notifications-button">
                                 <span id="icon-inactive" class="material-symbols-rounded">notifications</span>
@@ -63,7 +66,7 @@ session_start();
                             </button>
                         </div>
                     </nav>
-    
+
                     <section class="my-user-services" id="myservices">
                         <button class="create-new-service-button" id="openCreateServiceBtn">&plus; Create new service</button>
                         <div class="my-services-container">
@@ -73,7 +76,7 @@ session_start();
                                         <img src="../images/featured-2.png" class="my-service-image">
                                     </div>
                                 </a>
-    
+
                                 <div class="my-service-info">
                                     <div class="my-user-info">
                                         <span class="my-user-by">by</span>
@@ -82,23 +85,23 @@ session_start();
                                             <span class="my-user-name">Louis Pasteur</span>
                                         </a>
                                     </div>
-    
+
                                     <a href="#" class="my-service-link">
                                         <h3 class="my-service-item-title">Any website you want uau lorem ipsum e não sei mais o quê é mais fácil ser eu a escrever alguma coisa ou talvez não, não sei, I can make it using HTML and CSS</h3>
                                     </a>
-    
+
                                     <div class="my-rating-info">
                                         <img src="../images/star-filled-black.png" class="my-star-rating-image">
                                         <span class="my-rating">4.0</span>
                                         <span class="my-number-of-ratings">(15)</span>
                                     </div>
-    
+
                                     <span class="my-service-price">€180</span>
                                 </div>
                             </div>
                         </div>
                     </section>
-    
+
                     <section class="to-do-user-services" id="todo">
                         <div class="to-do-service-item">
                             <a href="#" class="to-do-service-link">
@@ -106,7 +109,7 @@ session_start();
                                     <img src="../images/featured-2.png" class="to-do-service-image">
                                 </div>
                             </a>
-    
+
                             <div class="to-do-service-info">
                                 <div class="client-info">
                                     <span class="client-for">for</span>
@@ -115,11 +118,11 @@ session_start();
                                         <span class="client-name">Louis Pasteur</span>
                                     </a>
                                 </div>
-    
+
                                 <a href="#" class="to-do-service-link">
                                     <h3 class="to-do-service-item-title">Any website you want uau incredible amazing sheesh i want to die why do i have to do this haaaaaaaa, I can make it using HTML and CSS</h3>
                                 </a>
-    
+
                                 <div class="to-do-service-completed">
                                     <label class="to-do-completed-checkbox">
                                         <input type="checkbox" name="custom" value="1">
@@ -127,12 +130,12 @@ session_start();
                                         Completed
                                     </label>
                                 </div>
-    
+
                                 <span class="to-do-service-price">€180</span>
                             </div>
                         </div>
                     </section>
-    
+
                     <section class="to-receive-user-services" id="toreceive">
                         <div class="to-receive-service-item">
                             <a href="#" class="to-receive-service-link">
@@ -140,7 +143,7 @@ session_start();
                                     <img src="../images/featured-2.png" class="to-receive-service-image">
                                 </div>
                             </a>
-    
+
                             <div class="to-receive-service-info">
                                 <div class="seller-info">
                                     <span class="seller-by">by</span>
@@ -149,17 +152,17 @@ session_start();
                                         <span class="seller-name">Louis Pasteur</span>
                                     </a>
                                 </div>
-    
+
                                 <a href="#" class="to-receive-service-link">
                                     <h3 class="to-receive-service-item-title">Any website you want, I can make it using HTML and CSS</h3>
                                 </a>
-    
+
                                 <div class="to-receive-rating-info">
                                     <img src="../images/star-filled-black.png" class="to-receive-star-rating-image">
                                     <span class="to-receive-rating">4.0</span>
                                     <span class="to-receive-number-of-ratings">(15)</span>
                                 </div>
-    
+
                                 <span class="to-receive-service-price">€180</span>
                             </div>
                         </div>
@@ -200,42 +203,42 @@ session_start();
 
     </div>
 
-<div class="edit-profile-popup">
-    <button class="close-edit-profile-btn">&times;</button>
-    <form class="edit-profile-form" action="../database/update-profile.php" method="POST" enctype="multipart/form-data">
-        <div class="edit-profile-form-element">
-            <label for="change-username">New username</label>
-            <input type="text" id="change-username" name="username" value="<?php echo htmlspecialchars($_SESSION['username']); ?>">
-        </div>
-        <div class="edit-profile-form-element">
-            <label for="change-name">New name</label>
-            <input type="text" id="change-name" name="name" value="<?php echo htmlspecialchars($_SESSION['name']); ?>">
-        </div>
-        <div class="edit-profile-form-element">
-            <label for="change-password">New password</label>
-            <div class="change-password-wrapper">
-                <input type="password" id="change-password" name="password" placeholder="Leave blank to keep current password">
-                <span class="toggle-password material-symbols-rounded">visibility_off</span>
+    <div class="edit-profile-popup">
+        <button class="close-edit-profile-btn">&times;</button>
+        <form class="edit-profile-form" action="../database/update-profile.php" method="POST" enctype="multipart/form-data">
+            <div class="edit-profile-form-element">
+                <label for="change-username">New username</label>
+                <input type="text" id="change-username" name="username" value="<?php echo htmlspecialchars($_SESSION['username']); ?>">
             </div>
-        </div>
-        <div class="edit-profile-form-element">
-            <label for="change-description">New description</label>
-            <textarea class="description-resizable" id="change-description" name="description"><?php echo htmlspecialchars($_SESSION['description'] ?? ''); ?></textarea>
-        </div>
-        <div class="edit-profile-form-element">
-            <label for="change-profile-pic">New profile picture</label>
-            <input type="file" id="change-profile-pic" name="profile_picture" accept="image/*">
-        </div>
-        <div class="edit-profile-form-element">
-            <button class="finish-edit-profile-btn" type="submit">Save changes</button>
-        </div>
-    </form>
-</div>
+            <div class="edit-profile-form-element">
+                <label for="change-name">New name</label>
+                <input type="text" id="change-name" name="name" value="<?php echo htmlspecialchars($_SESSION['name']); ?>">
+            </div>
+            <div class="edit-profile-form-element">
+                <label for="change-password">New password</label>
+                <div class="change-password-wrapper">
+                    <input type="password" id="change-password" name="password" placeholder="Leave blank to keep current password">
+                    <span class="toggle-password material-symbols-rounded">visibility_off</span>
+                </div>
+            </div>
+            <div class="edit-profile-form-element">
+                <label for="change-description">New description</label>
+                <textarea class="description-resizable" id="change-description" name="description"><?php echo htmlspecialchars($_SESSION['description'] ?? ''); ?></textarea>
+            </div>
+            <div class="edit-profile-form-element">
+                <label for="change-profile-pic">New profile picture</label>
+                <input type="file" id="change-profile-pic" name="profile_picture" accept="image/*">
+            </div>
+            <div class="edit-profile-form-element">
+                <button class="finish-edit-profile-btn" type="submit">Save changes</button>
+            </div>
+        </form>
+    </div>
 
 
     <div class="create-service-popup">
         <button class="close-create-service-btn">&times;</button>
-        <form class="create-service-form">
+        <form class="create-service-form" action="../database/create-service.php" method="POST" enctype="multipart/form-data">
             <div class="create-service-form-element">
                 <label for="service-category">Category</label>
                 <div class="select-service-category-wrapper">
@@ -244,10 +247,12 @@ session_start();
                         <span class="material-symbols-rounded">keyboard_arrow_down</span>
                     </div>
 
+
                     <?php
                     $categoriesStmt = $db->query('SELECT id_, name_ FROM categories');
                     $categories = $categoriesStmt->fetchAll(PDO::FETCH_ASSOC);
                     ?>
+
 
                     <div class="service-category-options">
                         <?php foreach ($categories as $category): ?>
@@ -257,37 +262,37 @@ session_start();
                         <?php endforeach; ?>
                     </div>
                 </div>
-                <input type="hidden" id="new-service-category">
+                <input type="hidden" id="new-service-category" name ="category_id" required>
             </div>
 
             <div class="create-service-form-element">
                 <label for="new-service-title">Title</label>
-                <input type="text" id="new-service-title">
+                <input type="text" id="new-service-title" name="title" required>
             </div>
 
             <div class="create-service-form-element">
                 <label for="new-service-description">Description</label>
-                <textarea class="description-resizable"></textarea>
+                <textarea class="description-resizable" name="description" required></textarea>
             </div>
 
             <div class="create-service-form-element">
                 <label for="new-service-price">Price</label>
-                <input type="number" id="new-service-price" min="0" step="0.01">
+                <input type="number" id="new-service-price" min="0" step="0.01" name="price" required>
             </div>
 
             <div class="create-service-form-element">
                 <label for="new-service-delivery-time">Delivery time</label>
-                <input type="number" id="new-service-delivery-time" min="1" step="1">
+                <input type="number" id="new-service-delivery-time" name="delivery_time" min="1" step="1"required>
             </div>
 
             <div class="create-service-form-element">
                 <label for="new-service-thumbnail">Thumbnail</label>
-                <input type="file" id="new-service-thumbnail" accept="image/*">
+                <input type="file" id="new-service-thumbnail" accept="image/*" name="thumbnail" required>
             </div>
 
             <div class="create-service-form-element">
                 <label for="media-upload">Illustrative media</label>
-                <input type="file" id="new-service-media-upload" accept="image/*,video/*" class="file-input" multiple>
+                <input type="file" id="new-service-media-upload" name="media[]" accept="image/*,video/*" class="file-input" multiple required>
             </div>
 
             <div class="create-new-service-form-element">
