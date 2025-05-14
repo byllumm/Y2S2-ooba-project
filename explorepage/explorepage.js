@@ -64,28 +64,79 @@ document.addEventListener('DOMContentLoaded', () => {
             const serviceEl = document.createElement('div');
             serviceEl.className = 'service-item';
 
-            serviceEl.innerHTML = `
-                <a href="#" class="service-link">
-                    <div class="service-image-container">
-                        <img src="${service.media_url}" alt="Service Image" class="service-image">
-                    </div>
-                </a>
-                <div class="service-info">
-                    <div class="user-info">
-                        <span class="user-by">by</span>
-                        <img src="../images/default-user-image.png" alt="User" class="user-image">
-                        <span class="user-name">${service.name_}</span>
-                    </div>
-                    <a href="#" class="service-link">
-                        <h3 class="service-item-title">${service.title_}</h3>
-                    </a>
-                    <div class="rating-info">
-                        <img src="../images/star-filled-black.png" alt="Star Rating" class="star-rating-image">
-                        <span class="rating">${parseFloat(service.avg_rating).toFixed(1)}</span>
-                    </div>
-                    <span class="service-price">€${service.price_}</span>
-                </div>
-            `;
+            const link = document.createElement('a');
+            link.href = '#';
+            link.className = 'service-link';
+
+            const imgContainer = document.createElement('div');
+            imgContainer.className = 'service-image-container';
+
+            const img = document.createElement('img');
+            img.src = service.media_url;
+            img.className = 'service-image';
+
+            imgContainer.appendChild(img);
+            link.appendChild(imgContainer);
+
+            const serviceInfo = document.createElement('div');
+            serviceInfo.className = 'service-info';
+
+            const userInfo = document.createElement('div');
+            userInfo.className = 'user-info';
+
+            const userBy = document.createElement('span');
+            userBy.className = 'user-by';
+            userBy.textContent = 'by';
+
+            const userImg = document.createElement('img');
+            userImg.src = '../images/default-user-image.png';
+            userImg.className = 'user-image';
+
+            const userName = document.createElement('span');
+            userName.className = 'user-name';
+            userName.textContent = service.name_;
+
+            userInfo.appendChild(userBy);
+            userInfo.appendChild(userImg);
+            userInfo.appendChild(userName);
+
+            const serviceTitleLink = document.createElement('a');
+            serviceTitleLink.href = '#';
+            serviceTitleLink.className = 'service-link';
+
+            const title = document.createElement('h3');
+            title.className = 'service-item-title';
+            title.textContent = service.title_;
+
+            serviceTitleLink.appendChild(title);
+
+            const ratingInfo = document.createElement('div');
+            ratingInfo.className = 'rating-info';
+
+            const starImg = document.createElement('img');
+            starImg.src = '../images/star-filled-black.png';
+            starImg.alt = 'Star Rating';
+            starImg.className = 'star-rating-image';
+
+            const ratingSpan = document.createElement('span');
+            ratingSpan.className = 'rating';
+            ratingSpan.textContent = parseFloat(service.avg_rating).toFixed(1);
+
+            ratingInfo.appendChild(starImg);
+            ratingInfo.appendChild(ratingSpan);
+
+            const price = document.createElement('span');
+            price.className = 'service-price';
+            price.textContent = `€${service.price_}`;
+
+            serviceInfo.appendChild(userInfo);
+            serviceInfo.appendChild(serviceTitleLink);
+            serviceInfo.appendChild(ratingInfo);
+            serviceInfo.appendChild(price);
+
+            serviceEl.appendChild(link);
+            serviceEl.appendChild(serviceInfo);
+
             servicesContainer.appendChild(serviceEl);
         });
     }
