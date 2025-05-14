@@ -13,7 +13,7 @@ $totalServices = $totalStmt->fetchColumn();
 $totalPages = ceil($totalServices / $servicesPerPage);
 
 $stmt = $db->prepare('
-    SELECT services.title_, services.price_, services.media_url, services.avg_rating, users.name_, categories.name_ AS category_name
+    SELECT services.title_, services.price_, services.media_url, services.avg_rating, users.name_, categories.name_ AS category_name, services.id_ as service_id
     FROM services 
     JOIN users ON services.user_id = users.id_
     JOIN categories ON services.category_id = categories.id_
