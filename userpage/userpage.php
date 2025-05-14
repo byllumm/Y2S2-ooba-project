@@ -204,6 +204,57 @@ session_start();
                         </div>
                     </a>
                 </section>
+
+                <section class="chat-screen" id="chatScreen">
+                    <div class="chat-header">
+                        <button class="go-back-chatlist-btn" id="closeChatBtn">
+                            <span id="closeChatIcon" class="material-symbols-rounded">arrow_back_ios</span>
+                        </button>
+                        <img src="../images/default-user-image.png" class="other-user-chat-img">
+                        <div class="chat-header-info">
+                            <h3 class="chat-service-name">Website</h3>
+                            <p class="chat-user-name">Max Planck</p>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-message">
+                            <div class="message-sender">User 1</div>
+                            <div class="message-text">Hey, how's it going?</div>
+                            <div class="message-time">12:00 PM</div>
+                        </div>
+                        <div class="chat-message received">
+                            <div class="message-sender">User 2</div>
+                            <div class="message-text">Good! How about you?</div>
+                            <div class="message-time">12:01 PM</div>
+                        </div>
+                        <div class="chat-message">
+                            <div class="message-sender">User 1</div>
+                            <div class="message-text">I'm doing well! Just working on a project.</div>
+                            <div class="message-time">12:02 PM</div>
+                        </div>
+                        <div class="chat-message received">
+                            <div class="message-sender">User 2</div>
+                            <div class="message-text">Nice! What project are you working on?</div>
+                            <div class="message-time">12:03 PM</div>
+                        </div>
+                        <div class="chat-message">
+                            <div class="message-sender">User 1</div>
+                            <div class="message-text">It's a website for a client. I'm building it with HTML and CSS.</div>
+                            <div class="message-time">12:04 PM</div>
+                        </div>
+                        <div class="chat-message received">
+                            <div class="message-sender">User 2</div>
+                            <div class="message-text">That sounds awesome! I can't wait to see it when it's done.</div>
+                            <div class="message-time">12:05 PM</div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="Type a message...">
+                        <button id="sendMessageBtn">
+                            <span id="sendMessageIcon" class="material-symbols-rounded">send</span>
+                        </button>
+                    </div>
+                </section>
             </div>
         </main>
 

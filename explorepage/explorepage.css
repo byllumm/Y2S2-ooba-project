@@ -1,6 +1,7 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
@@ -291,8 +292,11 @@ header nav ul li a:hover {
     display: none;
 }
 
-.services {
+.explorepage-maincontent {
     margin: 0 8em;
+}
+
+.services {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5em;
@@ -410,6 +414,36 @@ header nav ul li a:hover {
     font-weight: 600;
     font-size: 1.25em;
     color: #000000;
+}
+
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    color: #FFFFFF;
+    gap: 1em;
+    margin: 2em 0;
+}
+
+.pagination-button {
+    padding: 0.5em 1em;
+    background-color: #2A6FC3;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1em;
+    font-weight: 600;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 0.5em;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.pagination-button:hover {
+    background-color: #34496B;
+}
+
+.current-page {
+    font-weight: bold;
 }
 
 footer {

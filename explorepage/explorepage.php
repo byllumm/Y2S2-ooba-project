@@ -92,54 +92,24 @@ $db = getDatabaseConnection();
             </div>
         </section>
 
-        <section class="services">
-            <?php
-            $stmt = $db->query('
-        SELECT services.title_, services.price_, services.media_url, services.avg_rating, users.name_, categories.name_ AS category_name
-        FROM services 
-        JOIN users ON services.user_id = users.id_
-        JOIN categories ON services.category_id = categories.id_
-    ');
-            $services = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-            foreach ($services as $service):
-            ?>
-                <div class="service-item" data-price="<?php echo htmlspecialchars($service['price_']); ?>" data-category="<?php echo htmlspecialchars($service['category_name']); ?>">
-                    <a href="#" class="service-link">
-                        <div class="service-image-container">
-                            <img src="<?php echo htmlspecialchars($service['media_url']); ?>" alt="Service Image" class="service-image">
-                        </div>
-                    </a>
-                    <div class="service-info">
-                        <div class="user-info">
-                            <span class="user-by">by</span>
-                            <a href="#" class="user-link">
-                                <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                                <span class="user-name"><?php echo htmlspecialchars($service['name_']); ?></span>
-                            </a>
-                        </div>
-
-                        <a href="#" class="service-link">
-                            <h3 class="service-item-title"><?php echo htmlspecialchars($service['title_']); ?></h3>
-                        </a>
-
-                        <div class="rating-info">
-                            <img src="../images/star-filled-black.png" alt="Star Rating" class="star-rating-image">
-                            <span class="rating"><?php echo number_format($service['avg_rating'], 1); ?></span>
-                        </div>
-
-                        <span class="service-price">€<?php echo htmlspecialchars($service['price_']); ?></span>
-                    </div>
-                </div>
-            <?php endforeach; ?>
-        </section>
+        <div class="explorepage-maincontent">
+            <section class="services" id="services-container">
+                <!-- Services will be loaded here dynamically -->
+            </section>
+            
+            <div class="pagination" id="pagination-container">
+                <!-- Pagination will be loaded here dynamically -->
+            </div>
+        </div>
     </main>
 
-        <script src="explorepage.js"></script>
 
-        <footer>
-            <p>&copy; ooba, 2025</p>
-        </footer>
+    <script src="explorepage.js"></script>
+
+    <footer>
+        <p>&copy; ooba, 2025</p>
+    </footer>
 </body>
 
 </html>
