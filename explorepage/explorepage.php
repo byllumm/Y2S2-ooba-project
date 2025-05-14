@@ -95,7 +95,7 @@ $db = getDatabaseConnection();
         <section class="services">
             <?php
             $stmt = $db->query('
-        SELECT services.title_, services.price_, services.media_url, services.avg_rating, users.name_, categories.name_ AS category_name
+        SELECT services.id_, services.title_, services.price_, services.media_url, services.avg_rating, users.name_, categories.name_ AS category_name
         FROM services 
         JOIN users ON services.user_id = users.id_
         JOIN categories ON services.category_id = categories.id_
@@ -105,7 +105,7 @@ $db = getDatabaseConnection();
             foreach ($services as $service):
             ?>
                 <div class="service-item" data-price="<?php echo htmlspecialchars($service['price_']); ?>" data-category="<?php echo htmlspecialchars($service['category_name']); ?>">
-                    <a href="#" class="service-link">
+                    <a href="../servicepage/servicepage.php?id=<?php echo htmlspecialchars($service['id_']);?>" class="service-link">
                         <div class="service-image-container">
                             <img src="<?php echo htmlspecialchars($service['media_url']); ?>" alt="Service Image" class="service-image">
                         </div>

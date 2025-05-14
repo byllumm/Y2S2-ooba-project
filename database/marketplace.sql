@@ -97,16 +97,6 @@ CREATE TABLE service_media (
     FOREIGN KEY (service_id) REFERENCES services(id_)
 );
 
--- for featured services on the main page
-CREATE TABLE promotional_services (
-    id_ INTEGER PRIMARY KEY AUTOINCREMENT,
-    service_id INTEGER NOT NULL,
-    amount_ NUMERIC(10, 2) NOT NULL,
-    paid_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-    featured_until DATETIME NOT NULL,
-    FOREIGN KEY (service_id) REFERENCES services(id_)
-);
-
 INSERT INTO categories (name_) VALUES ('Programming & Tech');
 INSERT INTO categories (name_) VALUES ('Graphics & Design');
 INSERT INTO categories (name_) VALUES ('Writing & Translation');
@@ -198,3 +188,9 @@ INSERT INTO reviews (service_request_id, reviewer_id, rating_, comment_, created
 VALUES (1, 2, 4, 'Great service! Would recommended.', CURRENT_TIMESTAMP);
 INSERT INTO reviews (service_request_id, reviewer_id, rating_, comment_, created_at)
 VALUES (2, 2, 4, 'Excellent service! Recommended.', CURRENT_TIMESTAMP);
+
+--SERVICE MEDIA
+INSERT INTO service_media (service_id, media_url) VALUES 
+(1, '../images/service-image-1.png'),
+(1, '../images/service-image-2.png'),
+(1, '../images/service-image-3.png');

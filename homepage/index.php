@@ -2,6 +2,7 @@
 require_once '../database/connectdb.php';
 require_once '../common.php';
 $db = getDatabaseConnection();
+session_start();
 // session_unset();     // Unset all session variables
 // session_destroy();
 ?>
@@ -33,7 +34,7 @@ $db = getDatabaseConnection();
                     <button type="submit" class="search-button">
                         <img src="../images/magnifying-glass.png" class="search-icon">
                     </button>
-                </form>
+                </form> 
             </section>
 
             <?php
