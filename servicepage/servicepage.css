@@ -338,6 +338,7 @@ header nav ul li a:hover {
     background-color: #444444;
     color: #FFFFFF;
     padding: 0.5em;
+    font-family: 'DM Sans', sans-serif;
     font-weight: 900;
     text-align: center;
     border-radius: 0.5em;
@@ -360,6 +361,7 @@ header nav ul li a:hover {
     color: #FFFFFF;
     border: none;
     padding: 0.75em 4em;
+    font-family: 'DM Sans', sans-serif;
     font-size: clamp(1em, 2vw, 1.5em);
     font-weight: 900;
     text-align: center;
@@ -535,12 +537,13 @@ header nav ul li a:hover {
 .submit-button {
     background-color: #2A6FC3;
     color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
     font-weight: 600;
     border: none;
     border-radius: 0.5em;
-    font-size: 0.75em;
+    font-size: 1em;
     width: 10em;
-    padding: 1em;
+    padding: 0.5em;
     cursor: pointer;
     white-space: nowrap;
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
@@ -621,14 +624,6 @@ header nav ul li a:hover {
 
 .review-text.expanded {
     max-height: none;
-}
-
-.read-more-button {
-    font-weight: 600;
-    font-size: 1em;
-    cursor: pointer;
-    display: inline-block;
-    text-decoration: underline;
 }
 
 footer {

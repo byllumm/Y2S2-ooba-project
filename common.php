@@ -47,8 +47,7 @@ function drawUserLoggedIn() { ?>
     <li><a href="../userpage/userpage.php">my profile</a></li>
     <li><a href="../basketpage/basket.php">basket</a></li>
     <li>
-        <form action="logout.php" method="POST">
-            <button class="logout-button" type="button">basket</button>
+        <form action="logout.php" method="POST">log out</button>
         </form>
     </li>
 <?php

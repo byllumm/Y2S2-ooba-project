@@ -1,4 +1,3 @@
-
 // Category slider
 const categoriesContainer = [...document.querySelectorAll('.categories-container')];
 const nextCategoryButton = [...document.querySelectorAll('.categories-forward-button')];
@@ -45,70 +44,135 @@ categoriesContainer.forEach((item, i) => {
     item.addEventListener('scroll', updateCategoryButtonStates);
 });
 
-// Price filter
-const filterToggle = document.getElementById("filter-toggle");
-const priceDropdown = document.getElementById("filter-price-dropdown");
-const services = document.querySelectorAll(".service-item");
+// Pagination
+document.addEventListener('DOMContentLoaded', () => {
+    const servicesContainer = document.getElementById('services-container');
+    const paginationContainer = document.getElementById('pagination-container');
 
-filterToggle.addEventListener("click", () => {
-    priceDropdown.classList.toggle("dropdown-hidden");
-    filterToggle.classList.toggle("active");
-});
-
-priceDropdown.addEventListener("click", (e) => {
-    if(e.target.tagName === "LI") {
-        const min = parseFloat(e.target.getAttribute("data-min"));
-        const max = parseFloat(e.target.getAttribute("data-max"));
-
-        filterByPrice(min, max);
-
-        filterToggle.innerHTML = 
-            max === Infinity
-            ? `€${min}+ <span class="material-symbols-rounded">keyboard_arrow_down</span>`
-            : `€${min} - €${max} <span class="material-symbols-rounded">keyboard_arrow_down</span>`
-
-        priceDropdown.classList.add("dropdown-hidden");
-        filterToggle.classList.remove("active");
+    function loadServices(page = 1) {
+        fetch(`get_services.php?page=${page}`)
+            .then(response => response.json())
+            .then(data => {
+                renderServices(data.services);
+                renderPagination(data.currentPage, data.totalPages);
+            });
     }
-});
 
-function filterByPrice(min, max) {
-    services.forEach((service) => {
-        const priceText = service.querySelector(".service-price").textContent.trim();
-        const priceValue = parseFloat(priceText.replace("€", ""));
-
-        if(priceValue >= min && priceValue <= max) {
-            service.style.display = "block";
-        }
-
-        else {
-            service.style.display = "none";
-        }
-    });
-}
-
-// Category filter
-const categoryButtons = document.querySelectorAll('.category-box');
-const exploreTitle = document.querySelector('.explore-title');
-
-categoryButtons.forEach(button => {
-    button.addEventListener("click", (e) => {
-        const categoryBox = e.target.closest('.category-box');
-        const category = categoryBox.getAttribute('data-category');
-        const categoryName = categoryBox.textContent.trim();
-
-        exploreTitle.textContent = categoryName;
-
+    function renderServices(services) {
+        servicesContainer.innerHTML = '';
         services.forEach(service => {
-            const serviceCategory = service.getAttribute('data-category');
+            const serviceEl = document.createElement('div');
+            serviceEl.className = 'service-item';
 
-            if(category === "all" || serviceCategory === category) {
-                service.style.display = "block";
-            }
+            const link = document.createElement('a');
+            link.href = '#';
+            link.className = 'service-link';
 
-            else {
-                service.style.display = "none";
-            }
+            const imgContainer = document.createElement('div');
+            imgContainer.className = 'service-image-container';
+
+            const img = document.createElement('img');
+            img.src = service.media_url;
+            img.className = 'service-image';
+
+            imgContainer.appendChild(img);
+            link.appendChild(imgContainer);
+
+            const serviceInfo = document.createElement('div');
+            serviceInfo.className = 'service-info';
+
+            const userInfo = document.createElement('div');
+            userInfo.className = 'user-info';
+
+            const userBy = document.createElement('span');
+            userBy.className = 'user-by';
+            userBy.textContent = 'by';
+
+            const userImg = document.createElement('img');
+            userImg.src = '../images/default-user-image.png';
+            userImg.className = 'user-image';
+
+            const userName = document.createElement('span');
+            userName.className = 'user-name';
+            userName.textContent = service.name_;
+
+            userInfo.appendChild(userBy);
+            userInfo.appendChild(userImg);
+            userInfo.appendChild(userName);
+
+            const serviceTitleLink = document.createElement('a');
+            serviceTitleLink.href = '#';
+            serviceTitleLink.className = 'service-link';
+
+            const title = document.createElement('h3');
+            title.className = 'service-item-title';
+            title.textContent = service.title_;
+
+            serviceTitleLink.appendChild(title);
+
+            const ratingInfo = document.createElement('div');
+            ratingInfo.className = 'rating-info';
+
+            const starImg = document.createElement('img');
+            starImg.src = '../images/star-filled-black.png';
+            starImg.alt = 'Star Rating';
+            starImg.className = 'star-rating-image';
+
+            const ratingSpan = document.createElement('span');
+            ratingSpan.className = 'rating';
+            ratingSpan.textContent = parseFloat(service.avg_rating).toFixed(1);
+
+            ratingInfo.appendChild(starImg);
+            ratingInfo.appendChild(ratingSpan);
+
+            const price = document.createElement('span');
+            price.className = 'service-price';
+            price.textContent = `€${service.price_}`;
+
+            serviceInfo.appendChild(userInfo);
+            serviceInfo.appendChild(serviceTitleLink);
+            serviceInfo.appendChild(ratingInfo);
+            serviceInfo.appendChild(price);
+
+            serviceEl.appendChild(link);
+            serviceEl.appendChild(serviceInfo);
+
+            servicesContainer.appendChild(serviceEl);
         });
-    });
+    }
+
+    function renderPagination(currentPage, totalPages) {
+        paginationContainer.innerHTML = '';
+
+        if (currentPage > 1) {
+            const prevBtn = document.createElement('a');
+            prevBtn.href = "#";
+            prevBtn.className = 'pagination-button';
+            prevBtn.textContent = 'prev';
+            prevBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                loadServices(currentPage - 1);
+            });
+            paginationContainer.appendChild(prevBtn);
+        }
+
+        const pageInfo = document.createElement('span');
+        pageInfo.className = 'current-page';
+        pageInfo.textContent = `page ${currentPage} of ${totalPages}`;
+        paginationContainer.appendChild(pageInfo);
+
+        if (currentPage < totalPages) {
+            const nextBtn = document.createElement('a');
+            nextBtn.href = "#";
+            nextBtn.className = 'pagination-button';
+            nextBtn.textContent = 'next';
+            nextBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                loadServices(currentPage + 1);
+            });
+            paginationContainer.appendChild(nextBtn);
+        }
+    }
+
+    loadServices();
 });
