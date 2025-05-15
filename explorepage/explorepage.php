@@ -43,8 +43,8 @@ $db = getDatabaseConnection();
                 ?>
                 <div class="categories-container">
                     <?php foreach ($categories as $category): ?>
-                        <div class="category-box">
-                            <a href="#"><?php echo htmlspecialchars($category['name_']) ?></a>
+                        <div class="category-box" data-category="<?php echo htmlspecialchars($category['name_']); ?>">
+                            <?php echo htmlspecialchars($category['name_']); ?>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -54,10 +54,10 @@ $db = getDatabaseConnection();
             <section class="explore-title-and-order">
                 <h2 class="explore-title">All Services</h2>
                 <div class="filter-price-container">
-                    <button id="filter-toggle">Price
+                    <button id="filterToggle">Price
                         <span class="material-symbols-rounded">keyboard_arrow_down</span>
                     </button>
-                    <ul id="filter-price-dropdown" class="dropdown-hidden">
+                    <ul id="filterPriceDropdown" class="dropdown-hidden">
                         <li data-min="0" data-max="50">€0 - €50</li>
                         <li data-min="50" data-max="100">€50 - €100</li>
                         <li data-min="100" data-max="150">€100 - €150</li>
