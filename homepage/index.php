@@ -27,6 +27,15 @@ session_start();
     <div id="mainContent">
         <?php drawHeader(); ?>
         <main>
+            <form class="search-wrapper" action="../explorepage/explorepage.php" method="GET">
+                <div class="search-container">
+                    <input type="text" placeholder="Discover new services..." class="search-bar" name="q" />
+                    <button type="submit" class="search-button">
+                        <img src="../images/magnifying-glass.png" class="search-icon" />
+                    </button>
+                </div>
+            </form>
+
             <?php
             $stmt = $db->query('SELECT name_ FROM categories');
             $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);

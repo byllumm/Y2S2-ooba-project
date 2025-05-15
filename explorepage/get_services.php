@@ -2,31 +2,62 @@
 require_once '../database/connectdb.php';
 $db = getDatabaseConnection();
 
-header('Content-Type: application/json');
+function getServices($db, $searchQuery, $page = 1, $servicesPerPage = 12) {
+    $offset = ($page - 1) * $servicesPerPage;
+    $searchTerm = '%' . $searchQuery . '%';
 
-$servicesPerPage = 12;
-$page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int) $_GET['page'] : 1;
-$offset = ($page - 1) * $servicesPerPage;
+    $whereClause = '';
+    $params = [];
 
-$totalStmt = $db->query('SELECT COUNT(*) FROM services');
-$totalServices = $totalStmt->fetchColumn();
-$totalPages = ceil($totalServices / $servicesPerPage);
+    if ($searchQuery !== '') {
+        $whereClause = ' WHERE services.title_ LIKE :search ';
+        $params[':search'] = $searchTerm;
+    }
 
-$stmt = $db->prepare('
-    SELECT services.title_, services.price_, services.media_url, services.avg_rating, users.name_, categories.name_ AS category_name, services.id_ as service_id
-    FROM services 
-    JOIN users ON services.user_id = users.id_
-    JOIN categories ON services.category_id = categories.id_
-    LIMIT :limit OFFSET :offset
-');
+    $countQuery = 'SELECT COUNT(*) FROM services' . $whereClause;
+    $countStmt = $db->prepare($countQuery);
+    $countStmt->execute($params);
+    $totalServices = $countStmt->fetchColumn();
+    $totalPages = ceil($totalServices / $servicesPerPage);
 
-$stmt->bindValue(':limit', $servicesPerPage, PDO::PARAM_INT);
-$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
-$stmt->execute();
-$services = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $sql = '
+        SELECT services.title_, services.price_, services.media_url, services.avg_rating,
+               users.name_, categories.name_ AS category_name, services.id_ as service_id
+        FROM services
+        JOIN users ON services.user_id = users.id_
+        JOIN categories ON services.category_id = categories.id_
+        ' . $whereClause . '
+        LIMIT :limit OFFSET :offset
+    ';
 
-echo json_encode([
-    'services' => $services,
+    $stmt = $db->prepare($sql);
+
+    if ($searchQuery !== '') {
+        $stmt->bindValue(':search', $searchTerm, PDO::PARAM_STR);
+    }
+    $stmt->bindValue(':limit', $servicesPerPage, PDO::PARAM_INT);
+    $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+    $stmt->execute();
+
+    return [
+    'services' => $stmt->fetchAll(PDO::FETCH_ASSOC),
     'totalPages' => $totalPages,
     'currentPage' => $page
-]);
+];
+}
+
+$page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int) $_GET['page'] : 1;
+$searchQuery = isset($_GET['q']) ? trim($_GET['q']) : '';
+
+try {
+    $result = getServices($db, $searchQuery, $page);
+
+    echo json_encode([
+        'services' => $result['services'],
+        'totalPages' => $result['totalPages'],
+        'currentPage' => $page
+    ]);
+} catch (Exception $e) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Server error: ' . $e->getMessage()]);
+}

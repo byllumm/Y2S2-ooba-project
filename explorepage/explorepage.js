@@ -49,12 +49,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const servicesContainer = document.getElementById('services-container');
     const paginationContainer = document.getElementById('pagination-container');
 
-    function loadServices(page = 1) {
-        fetch(`get_services.php?page=${page}`)
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentSearchQuery = urlParams.get('q') || '';
+
+
+    let currentPage = 1;
+
+    function loadServices(page = 1, query = '') {
+        currentPage = page;
+        let url = `get_services.php?page=${page}`;
+        if(query) {
+            url += `&q=${encodeURIComponent(query)}`
+        }
+
+        fetch(url)
             .then(response => response.json())
             .then(data => {
                 renderServices(data.services);
                 renderPagination(data.currentPage, data.totalPages);
+            })
+            .catch(() => {
+                servicesContainer.innerHTML = 'Error loading services.';
             });
     }
 
@@ -151,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
             prevBtn.textContent = 'prev';
             prevBtn.addEventListener('click', (e) => {
                 e.preventDefault();
-                loadServices(currentPage - 1);
+                loadServices(currentPage - 1, currentSearchQuery);
             });
             paginationContainer.appendChild(prevBtn);
         }
@@ -168,11 +183,11 @@ document.addEventListener('DOMContentLoaded', () => {
             nextBtn.textContent = 'next';
             nextBtn.addEventListener('click', (e) => {
                 e.preventDefault();
-                loadServices(currentPage + 1);
+                loadServices(currentPage + 1, currentSearchQuery);
             });
             paginationContainer.appendChild(nextBtn);
         }
     }
 
-    loadServices();
+    loadServices(1, currentSearchQuery);
 });
