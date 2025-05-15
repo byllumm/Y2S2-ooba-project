@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once '../database/connectdb.php';
 require_once '../common.php';
 $db = getDatabaseConnection();
