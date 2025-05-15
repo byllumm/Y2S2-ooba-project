@@ -13,6 +13,7 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="homepage.css">
+    <link rel="stylesheet" href="../common.css">
     <!-- Linking google icons-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
     <!-- Linking google fonts-->
@@ -23,18 +24,9 @@ session_start();
 </head>
 
 <body>
-    <div id="homepage-content">
+    <div id="mainContent">
         <?php drawHeader(); ?>
         <main>
-            <section class="search-section">
-                <form class="search-wrapper">
-                    <input type="text" placeholder="Discover new services..." class="search-bar">
-                    <button type="submit" class="search-button">
-                        <img src="../images/magnifying-glass.png" class="search-icon">
-                    </button>
-                </form> 
-            </section>
-
             <?php
             $stmt = $db->query('SELECT name_ FROM categories');
             $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -104,62 +96,16 @@ session_start();
                 <button class="join-now-button" type="button">Join now</button>
             </section>
         </main>
+        
+        <?php drawFooter(); ?>
     </div>
 
-    <footer>
-        <p>&copy; ooba, 2025</p>
-    </footer>
 
 
-    <div class="signup-popup">
-        <button class="close-signup-btn">&times;</button>
-        <form class="signup-form" action="../database/signup.php" method="POST">
-            <div class="signup-form-element">
-                <label for="new-username">Username</label>
-                <input type="text" id="new-username" name="username" required>
-            </div>
-            <div class="signup-form-element">
-                <label for="new-name">Name</label>
-                <input type="text" id="new-name" name="name" required>
-            </div>
-            <div class="signup-form-element">
-                <label for="new-email">Email</label>
-                <input type="email" id="new-email" name="email" required>
-            </div>
-            <div class="signup-form-element">
-                <label for="new-password">Password</label>
-                <div class="new-password-wrapper">
-                    <input type="password" id="new-password" name="password" required>
-                    <span class="toggle-password material-symbols-rounded">visibility_off</span>
-                </div>
-            </div>
-            <div class="signup-form-element">
-                <button class="finish-signup-btn">Create an account</button>
-            </div>
-        </form>
-    </div>
-
-    <div class="signin-popup">
-        <button class="close-signin-btn">&times;</button>
-        <form class="signin-form" action="../database/login.php" method="POST">
-            <div class="signin-form-element">
-                <label for="old-email">Email or Username</label>
-                <input type="text" id="old-email" name="email" required>
-            </div>
-            <div class="signin-form-element">
-                <label for="old-password">Password</label>
-                <div class="old-password-wrapper">
-                    <input type="password" id="old-password" name="password" required>
-                    <span class="toggle-password material-symbols-rounded">visibility_off</span>
-                </div>
-            </div>
-            <div class="signin-form-element">
-                <button class="finish-signin-btn" type="submit">Enter your account</button>
-            </div>
-        </form>
-    </div>
+    <?php drawSignInUpPopups(); ?>
 
     <script src="homepage.js"></script>
+    <script src="../common.js"></script>
 </body>
 
 </html>

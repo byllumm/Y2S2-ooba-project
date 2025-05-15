@@ -21,15 +21,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['name'] = $user['name_'];
             $_SESSION['is_admin'] = $user['is_admin'];
 
-            // Redirect to homepage
-            header('Location: ../homepage/index.php?success=Logged in successfully!');
+            echo json_encode(['success' => true, 'message' => 'Logged in successfully!']);
             exit();
-        } else {
-            header('Location: ../homepage/index.php?error=Invalid username/email or password.');
+        } 
+        
+        else {
+            echo json_encode(['success' => false, 'message' => 'Invalid username/email or password.']);
             exit();
         }
-    } catch (PDOException $e) {
-        header('Location: ../homepage/index.php?error=An error occurred. Please try again.');
+    } 
+    catch (PDOException $e) {
+        echo json_encode(['success' => false, 'message' => 'An error occured. Please try again.']);
         exit();
     }
 }

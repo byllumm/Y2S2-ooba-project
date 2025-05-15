@@ -1,149 +1,3 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background-color: #303030;
-    font-family: "DM Sans", sans-serif;
-}
-
-header {
-    font-weight: 900;
-    font-style: normal;
-    padding: 0.5em 8em 0.5em 8em;
-    background-color: #444444;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-}
-
-header h1 {
-    padding-left: 0.15em;
-    font-size: 4em;
-}
-
-.logo {
-    width: 5em;
-    height: auto;
-    padding-top: 1em; 
-
-}
-
-.branding {
-    display: flex;
-    align-items: center;
-    gap: 0.25em;
-}
-
-header a {
-    text-decoration: none;
-    color: #FFFFFF;
-}
-
-header nav {
-    float: right;
-    justify-content: flex-end;
-    display: flex;
-    align-items: center;
-}
-
-header nav ul {
-    display: flex;
-    list-style: none;
-    align-items: center;
-    gap: 2em;
-    font-size: 1.2em;
-}
-
-header nav ul li a {
-    transition: color 0.2s ease;
-}
-
-header nav ul li a:hover {
-    color: #2A6FC3;
-}
-
-.signup-button {
-    background-color: #2A6FC3;
-    color: #FFFFFF;
-    font-family: "DM Sans", sans-serif;
-    font-size: 1em;
-    font-weight: 900;
-    border: none;
-    padding: 0.25em;
-    border-radius: 0.5em;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.signup-button:hover {
-    background-color: #34496B;
-    transform: scale(1.05);
-}
-
-.currency-dropdown {
-    position: relative;
-    background: none;
-    border: none;
-    z-index: 10;
-}
-
-.currency-button {
-    padding-top: 1em;
-    margin-right: 5em;
-    background-color: #444444;
-    color: #FFFFFF;
-    border: none;
-    cursor: pointer;
-}
-
-.currency-button .currency-icon-default {
-    width: 3em;
-}
-
-.currency-button .currency-icon-hover {
-    display: none;
-}
-
-.currency-button:hover .currency-icon-default{
-    display: none;
-}
-
-.currency-button:hover .currency-icon-hover{
-    display: inline;
-    width: 3em;
-}
-
-.currency-dropdown .dropdown-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    background-color: #FFFFFF;
-    color: #303030;
-    font-size: 0.75em;
-    font-weight: 400;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    margin: 0;
-    list-style: none;
-}
-
-.currency-dropdown:hover .dropdown-menu {
-    display: inline-block;
-}
-
-.currency-dropdown .dropdown-menu li {
-    padding: 0.5em 1em 0.5em 1em;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.currency-dropdown .dropdown-menu li:hover {
-    background-color: #D7D0D0;
-}
-
 .categories-section {
     background-color: #34496B;
     display: flex;
@@ -229,7 +83,7 @@ header nav ul li a:hover {
 
 .explore-title-and-order {
     display: flex;
-    margin: 6em 8em 1.5em 8em;
+    margin: 6em 0 1.5em 0;
     padding-bottom: 1em;
     border-bottom: solid 0.1em #D7D0D0;
     align-items: baseline;
@@ -292,7 +146,7 @@ header nav ul li a:hover {
     display: none;
 }
 
-.explorepage-maincontent {
+.content-container {
     margin: 0 8em;
 }
 
@@ -383,7 +237,7 @@ header nav ul li a:hover {
     overflow: hidden;
     text-overflow: ellipsis;
     word-break: break-word;
-    height: 3em;
+    height: 5em;
 }
 
 .rating-info {
@@ -446,11 +300,17 @@ header nav ul li a:hover {
     font-weight: bold;
 }
 
-footer {
-    background-color: #444444;
-    color: #FFFFFF;
-    font-weight: 400;
-    font-size: 1em;
-    padding: 2em 6em;
-    margin-top: 5em;
+@media (max-width: 1000px) {
+    .categories-container {
+        margin: 0 3.5em;
+    }
+
+    .categories-backwards-button, 
+    .categories-forward-button {
+        margin: 0 3.5em;
+    }
+
+    .content-container {
+        margin: 0 3em;
+    }
 }

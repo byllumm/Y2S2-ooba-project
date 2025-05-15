@@ -1,9 +1,15 @@
+<?php
+require_once '../common.php';
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang = "en-US">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="basketpage.css">
+        <link rel="stylesheet" href="../common.css">
         <!-- Linking google icons-->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"/>
         <!-- Linking google fonts-->
@@ -14,37 +20,8 @@
     </head>
 
     <body>
-        <div id="basketpage-content">
-            <header>
-                <div class="branding">
-                    <a href="../homepage/homepage.html"><img src="../images/indicator.png" alt="logo" class="logo"></a>
-                    <h1><a href="../homepage/homepage.html">ooba</a></h1>
-                </div>
-    
-                <nav>
-                    <ul>
-                        <li><a href="../homepage/homepage.html">home</a></li>
-                        <li><a href="../explorepage/explorepage.html">explore</a></li>
-                        <li><a href="../signinpage/signinpage.html">sign in</a></li>
-                        <li class="signup-button">
-                            <a href="../signuppage/signuppage.html">
-                                <button class="signup-button" type="button">sign up</button>
-                            </a>
-                        </li>
-                        <li class="currency-dropdown">
-                            <button class="currency-button" type="button">
-                                <img src="../images/currency-icon.png" class="currency-icon-default">
-                                <img src="../images/currency-icon-hover.png" class="currency-icon-hover">
-                            </button>
-                            <ul class = "dropdown-menu">
-                                <li data-currency="USD">USD $</li>
-                                <li data-currency="EUR">EUR €</li>
-                                <li data-currency="GBP">GBP £</li>
-                            </ul>
-                        </li>
-                    </ul>
-                </nav>
-            </header>
+        <div id="mainContent">
+            <?php drawHeader(); ?>
     
             <main>
                 <section class="basket-header">
@@ -126,12 +103,14 @@
                 </div>
             </main>
     
-            <script src="basketpage.js"></script>
-    
-            <footer>
-                <p>&copy; ooba, 2025</p>
-              </footer>
+            
+            <?php drawFooter(); ?>
         </div>
-    </body>
 
+        <?php drawSignInUpPopups(); ?>
+
+        <script src="basketpage.js"></script>
+        <script src="../common.js"></script>
+
+    </body>
 </html>

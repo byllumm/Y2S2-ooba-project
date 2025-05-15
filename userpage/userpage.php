@@ -16,6 +16,7 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="userpage.css">
+    <link rel="stylesheet" href="../common.css">
     <!-- Linking google icons-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
     <!-- Linking google fonts-->
@@ -31,7 +32,7 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
     data-service-id="<?= $chatServiceId ?>" 
     data-freelancer-id="<?= $chatFreelancerId ?>"
     >
-    <div id="userpage-content">
+    <div id="mainContent">
 
         <?php drawHeader(); ?>
 
@@ -206,11 +207,11 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
             </div>
         </main>
 
-        <footer>
-            <p>&copy; ooba, 2025</p>
-        </footer>
+        <?php drawFooter(); ?>
 
     </div>
+
+   <?php drawSignInUpPopups(); ?> 
 
     <div class="edit-profile-popup">
         <button class="close-edit-profile-btn">&times;</button>
@@ -311,6 +312,7 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
     </div>
 
     <script src="userpage.js"></script>
+    <script src="../common.js"></script>
 </body>
 
 </html>

@@ -31,7 +31,11 @@ $stmt = $db->prepare("
             MAX(send_at) AS latest
         FROM messages
         WHERE sender_id = :uid OR receiver_id = :uid
-        GROUP BY service_id, other_user_id
+        GROUP BY service_id, 
+                CASE 
+                    WHEN sender_id = :uid THEN receiver_id 
+                    ELSE sender_id
+                END
     ) latest_msg 
         ON m.service_id = latest_msg.service_id 
         AND m.send_at = latest_msg.latest

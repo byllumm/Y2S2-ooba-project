@@ -76,9 +76,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const sendMessageBtn = document.getElementById('sendMessageBtn');
     const messageInput = document.getElementById('messageInput');
     const CURRENT_USER_ID = parseInt(document.body.dataset.userId);
+    const OPEN_CHAT = document.body.dataset.openChat === '1';
+    const INITIAL_SERVICE_ID = document.body.dataset.serviceId;
+    const INITIAL_FREELANCER_ID = document.body.dataset.freelancerId;
     let pollingInterval = null;
     
-    loadChats();
+    if (OPEN_CHAT && INITIAL_SERVICE_ID && INITIAL_FREELANCER_ID) {
+        fetch('get_chats.php')
+            .then(res => res.json())
+            .then(chats => {
+                const existingChat = chats.find(chat =>
+                    chat.service_id === INITIAL_SERVICE_ID &&
+                    chat.other_user_id === INITIAL_FREELANCER_ID
+                );
+
+                if (existingChat) {
+                    showChatScreen(
+                        existingChat.service_id,
+                        existingChat.other_user_id,
+                        existingChat.service_title,
+                        existingChat.other_user_name,
+                        existingChat.profile_picture
+                    );
+                    loadMessages(existingChat.service_id, existingChat.other_user_id);
+                    startPolling(existingChat.service_id, existingChat.other_user_id);
+                } else {
+                    showChatScreen(
+                        INITIAL_SERVICE_ID,
+                        INITIAL_FREELANCER_ID,
+                        'New Chat',
+                        'Freelancer',
+                        null
+                    );
+                    startPolling(INITIAL_SERVICE_ID, INITIAL_FREELANCER_ID);
+                }
+            })
+            .catch(err => {
+                console.error('Error fetching chats:', err);
+            });
+    } 
+    
+    else {
+        loadChats();
+    }
     
     chatList.addEventListener('click', handleChatClick);
     
@@ -262,6 +302,8 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(data => {
             if (data.success) {
                 appendMessage(message, new Date(), true);
+                const container = document.getElementById('chatMessages');
+                container.scrollTop = container.scrollHeight;
             } else {
                 alert('Failed to send message.');
             }
@@ -341,23 +383,27 @@ document.addEventListener('DOMContentLoaded', () => {
             clearInterval(pollingInterval);
         }
 
+        const poll = () => {
         fetch(`get_messages.php?service_id=${serviceId}&other_user_id=${otherUserId}`)
             .then(res => res.json())
             .then(data => {
                 const container = document.getElementById('chatMessages');
-                while (container.firstChild){
-                    container.removeChild(container.firstChild);
-                }
+                clearElement(container);
                 data.forEach(msg => appendMessage(msg.message_, msg.send_at, msg.sender_id === CURRENT_USER_ID));
                 container.scrollTop = container.scrollHeight;
             })
             .catch(err => console.error('Polling error:', err));
+        };
+
+        poll();
+        pollingInterval = setInterval(poll, 5000);
     }
 
     function stopPolling() {
         clearInterval(pollingInterval);
         pollingInterval = null;
     }
+
 });
 
 // Description auto-resizing

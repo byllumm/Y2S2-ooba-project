@@ -1,6 +1,5 @@
 <?php
 declare(strict_types = 1);
-session_start();
 
 function drawHeader() { ?>
     <header>
@@ -26,17 +25,6 @@ function drawHeader() { ?>
                     drawUserLoggedOut();
                 }
                 ?>
-                    <li class="currency-dropdown">
-                        <button class="currency-button" type="button">
-                            <img src="../images/currency-icon.png" class="currency-icon-default">
-                            <img src="../images/currency-icon-hover.png" class="currency-icon-hover">
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li data-currency="USD">USD $</li>
-                            <li data-currency="EUR">EUR €</li>
-                            <li data-currency="GBP">GBP £</li>
-                        </ul>
-                    </li>
                 </ul>
             </nav>
         </header>
@@ -48,7 +36,7 @@ function drawUserLoggedIn() { ?>
     <li><a href="../basketpage/basket.php">basket</a></li>
     <li>
         <form action="../database/logout.php" method="POST">
-            <button type="submit">log out</button>
+            <button id="logOutBtn" type="submit">log out</button>
         </form>
     </li>
 <?php
@@ -64,6 +52,57 @@ function drawFooter() { ?>
         <footer>
             <p>&copy; ooba, 2025</p>
           </footer>
-    </body>
-</html> <?php
+<?php
 }
+
+function drawSignInUpPopups() { ?>
+    <!-- Signup Popup -->
+    <div class="signup-popup">
+        <button class="close-signup-btn">&times;</button>
+        <form class="signup-form" action="../database/signup.php" method="POST">
+            <div class="signup-form-element">
+                <label for="new-username">Username</label>
+                <input type="text" id="new-username" name="username" required>
+            </div>
+            <div class="signup-form-element">
+                <label for="new-name">Name</label>
+                <input type="text" id="new-name" name="name" required>
+            </div>
+            <div class="signup-form-element">
+                <label for="new-email">Email</label>
+                <input type="email" id="new-email" name="email" required>
+            </div>
+            <div class="signup-form-element">
+                <label for="new-password">Password</label>
+                <div class="new-password-wrapper">
+                    <input type="password" id="new-password" name="password" required>
+                    <span class="toggle-password material-symbols-rounded">visibility_off</span>
+                </div>
+            </div>
+            <div class="signup-form-element">
+                <button class="finish-signup-btn">Create an account</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Signin Popup -->
+    <div class="signin-popup">
+        <button class="close-signin-btn">&times;</button>
+        <form class="signin-form" action="../database/login.php" method="POST">
+            <div class="signin-form-element">
+                <label for="old-email">Email or Username</label>
+                <input type="text" id="old-email" name="email" required>
+            </div>
+            <div class="signin-form-element">
+                <label for="old-password">Password</label>
+                <div class="old-password-wrapper">
+                    <input type="password" id="old-password" name="password" required>
+                    <span class="toggle-password material-symbols-rounded">visibility_off</span>
+                </div>
+            </div>
+            <div class="signin-form-element">
+                <button class="finish-signin-btn" type="submit">Enter your account</button>
+            </div>
+        </form>
+    </div>
+<?php }

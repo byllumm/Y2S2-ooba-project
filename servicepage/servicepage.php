@@ -73,6 +73,7 @@ else {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="servicepage.css">
+    <link rel="stylesheet" href="../common.css">
     <!-- Linking google icons-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
     <!-- Linking google fonts-->
@@ -83,148 +84,151 @@ else {
 </head>
 
 <body>
+    <div id="mainContent">
 
-    <?php drawHeader(); ?>
-    <main>
-
-        <section class="categories-section">
-            <button class="categories-backwards-button" type="button">
-                <span class="material-symbols-rounded">arrow_back_ios</span>
-            </button>
-            <button class="categories-forward-button" type="button">
-                <span class="material-symbols-rounded">arrow_forward_ios</span>
-            </button>
-
-            <?php
-            $stmt = $db->query('SELECT name_ FROM categories');
-            $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
-            ?>
-            <div class="categories-container">
-                <?php foreach ($categories as $category): ?>
-                    <div class="category-box">
-                        <a href="#"><?php echo htmlspecialchars($category['name_']) ?></a>
+        <?php drawHeader(); ?>
+        <main>
+            <section class="categories-section">
+                <button class="categories-backwards-button" type="button">
+                    <span class="material-symbols-rounded">arrow_back_ios</span>
+                </button>
+                <button class="categories-forward-button" type="button">
+                    <span class="material-symbols-rounded">arrow_forward_ios</span>
+                </button>
+    
+                <?php
+                $stmt = $db->query('SELECT name_ FROM categories');
+                $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
+                ?>
+                <div class="categories-container">
+                    <?php foreach ($categories as $category): ?>
+                        <div class="category-box">
+                            <a href="#"><?php echo htmlspecialchars($category['name_']) ?></a>
+                        </div>
+                    <?php endforeach; ?>
+            </section>
+    
+            <section class="service-header-info">
+                <h3 class="service-category"><?php echo htmlspecialchars($service['category_name']); ?></h3>
+                <h2 class="service-title"><?php echo htmlspecialchars($service['title_']); ?></h2>
+    
+                <div class="service-main-content">
+                    <div class="service-gallery">
+                        <button class="gallery-backwards-button" type="button">
+                            <span class="material-symbols-rounded">arrow_back_ios</span>
+                        </button>
+                        <button class="gallery-forward-button" type="button">
+                            <span class="material-symbols-rounded">arrow_forward_ios</span>
+                        </button>
+    
+                        <div class="service-media-container">
+                            <?php foreach ($serviceMedia as $index => $media): ?>
+                                <?php if (preg_match('/\.(jpg|jpeg|png|gif)$/i', $media['media_url'])): ?>
+                                    <img src="<?php echo htmlspecialchars($media['media_url']); ?>"
+                                        alt="Service Image <?php echo $index + 1; ?>"
+                                        class="service-image <?php echo $index === 0 ? 'active' : ''; ?>">
+                                <?php elseif (preg_match('/\.(mp4|webm|ogg)$/i', $media['media_url'])): ?>
+                                    <video class="service-video" controls>
+                                        <source src="<?php echo htmlspecialchars($media['media_url']); ?>" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
-                <?php endforeach; ?>
-        </section>
-
-        <section class="service-header-info">
-            <h3 class="service-category"><?php echo htmlspecialchars($service['category_name']); ?></h3>
-            <h2 class="service-title"><?php echo htmlspecialchars($service['title_']); ?></h2>
-
-            <div class="service-main-content">
-                <div class="service-gallery">
-                    <button class="gallery-backwards-button" type="button">
-                        <span class="material-symbols-rounded">arrow_back_ios</span>
-                    </button>
-                    <button class="gallery-forward-button" type="button">
-                        <span class="material-symbols-rounded">arrow_forward_ios</span>
-                    </button>
-
-                    <div class="service-media-container">
-                        <?php foreach ($serviceMedia as $index => $media): ?>
-                            <?php if (preg_match('/\.(jpg|jpeg|png|gif)$/i', $media['media_url'])): ?>
-                                <img src="<?php echo htmlspecialchars($media['media_url']); ?>"
-                                    alt="Service Image <?php echo $index + 1; ?>"
-                                    class="service-image <?php echo $index === 0 ? 'active' : ''; ?>">
-                            <?php elseif (preg_match('/\.(mp4|webm|ogg)$/i', $media['media_url'])): ?>
-                                <video class="service-video" controls>
-                                    <source src="<?php echo htmlspecialchars($media['media_url']); ?>" type="video/mp4">
-                                    Your browser does not support the video tag.
-                                </video>
-                            <?php endif; ?>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-
-                <div class="service-side-panel">
-                    <span class="service-price"><?php echo htmlspecialchars($service['price_']); ?>€</span>
-                    <span class="service-delivery-time"><?php echo htmlspecialchars($service['delivery_time']); ?> days</span>
-                    <button class="service-add-basket" type="button">Add to basket</button>
-                    <form action="../userpage/userpage.php" method="GET" style="display:inline;">
-                        <input type="hidden" name="service_id" value="<?= htmlspecialchars($serviceId) ?>">
-                        <input type="hidden" name="freelancer_id" value="<?= htmlspecialchars($freelancerId) ?>">
-                        <input type="hidden" name="open_chat" value="1">
-                        <button class="service-contact-me" type="submit">Contact me</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <section class="service-description">
-            <h3 class="service-desc-title">About this service</h3>
-            <div class="service-text collapsed">
-                <?php echo htmlspecialchars($service['description_']); ?>
-            </div>
-            <span class="read-more-button">Read more</span>
-        </section>
-
-        <section class="freelancer-info">
-            <h3 class="freelancer-title">Get to know the freelancer</h3>
-            <div class="freelancer-header">
-                <img src="<?php echo htmlspecialchars($service['freelancer_image'] ?? '../images/default-user-image.png'); ?>" alt="Freelancer Profile Picture" class="freelancer-image">
-                <div class="freelancer-main-charac">
-                    <span class="freelancer-name"><?php echo htmlspecialchars($service['freelancer_name']); ?></span>
-                    <div class="personal-rating-info">
-                        <img src="../images/star-filled-lightest-grey.png" alt="Star Rating" class="star-rating-image">
-                        <span class="rating">4.7</span>
+    
+                    <div class="service-side-panel">
+                        <span class="service-price"><?php echo htmlspecialchars($service['price_']); ?>€</span>
+                        <span class="service-delivery-time"><?php echo htmlspecialchars($service['delivery_time']); ?> days</span>
+                        <button class="service-add-basket" type="button">Add to basket</button>
+                        <form action="../userpage/userpage.php" method="GET" style="display:inline;">
+                            <input type="hidden" name="service_id" value="<?= htmlspecialchars($serviceId) ?>">
+                            <input type="hidden" name="freelancer_id" value="<?= htmlspecialchars($freelancerId) ?>">
+                            <input type="hidden" name="open_chat" value="1">
+                            <button class="service-contact-me" type="submit">Contact me</button>
+                        </form>
                     </div>
                 </div>
-            </div>
-            <div class="freelancer-bio collapsed">
-                <?php echo htmlspecialchars($service['freelancer_bio']); ?>
-            </div>
-            <span class="read-more-button">Read more</span>
-        </section>
-
-        <section class="reviews-section">
-            <h3 class="reviews-title">Reviews</h3>
-
-            <div class="review-add-yours">
-                <div id="star-rating" class="review-stars">
-                    <span class="your-star" data-value="1"><img src="../images/star-filled-light-grey.png"></span>
-                    <span class="your-star" data-value="2"><img src="../images/star-filled-light-grey.png"></span>
-                    <span class="your-star" data-value="3"><img src="../images/star-filled-light-grey.png"></span>
-                    <span class="your-star" data-value="4"><img src="../images/star-filled-light-grey.png"></span>
-                    <span class="your-star" data-value="5"><img src="../images/star-filled-light-grey.png"></span>
-                </div>
-
-                <textarea id="reviewInput" class="review-input" placeholder="Write your review..."></textarea>
-                <button id="submitReviewButton" class="submit-button">Send Review</button>
-            </div>
-
-
-            <?php foreach ($reviews as $review): ?>
-            <div class="review-box">
-                <div class="client-info">
-                    <img src="<?php echo htmlspecialchars($review['reviewer_image'] ?? '../images/default-user-image.png'); ?>" alt="Client Profile Picture" class="client-image">
-                    <h3 class="client-name"><?php echo htmlspecialchars($review['reviewer_name']); ?></h3>
-                </div>
-
-                <div class="client-rating-container">
-                    <div class="client-rating-stars">
-                        <?php for ($i = 1; $i <= 5; $i++): ?>
-                        <img src="../images/<?php echo $i <= $review['rating'] ? 'star-filled-black.png' : 'star-filled-light-grey.png'; ?>" 
-                             alt="Star <?php echo $i; ?>" class="client-stars">
-                    <?php endfor; ?>
-                        <span class="number-of-stars"><?php echo htmlspecialchars($review['rating']); ?></span>
-                    </div>
-                    <p class="review-date"><?php echo htmlspecialchars(date('d-m-Y', strtotime($review['review_date']))); ?></p>
-                </div>
-
-                <div class="review-text collapsed">
-                   <?php echo htmlspecialchars($review['comment']); ?>
+            </section>
+    
+            <section class="service-description">
+                <h3 class="service-desc-title">About this service</h3>
+                <div class="service-text collapsed">
+                    <?php echo htmlspecialchars($service['description_']); ?>
                 </div>
                 <span class="read-more-button">Read more</span>
-            </div>
-            <?php endforeach?>
-        </section>
-    </main>
+            </section>
+    
+            <section class="freelancer-info">
+                <h3 class="freelancer-title">Get to know the freelancer</h3>
+                <div class="freelancer-header">
+                    <img src="<?php echo htmlspecialchars($service['freelancer_image'] ?? '../images/default-user-image.png'); ?>" alt="Freelancer Profile Picture" class="freelancer-image">
+                    <div class="freelancer-main-charac">
+                        <span class="freelancer-name"><?php echo htmlspecialchars($service['freelancer_name']); ?></span>
+                        <div class="personal-rating-info">
+                            <img src="../images/star-filled-lightest-grey.png" alt="Star Rating" class="star-rating-image">
+                            <span class="rating">4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="freelancer-bio collapsed">
+                    <?php echo htmlspecialchars($service['freelancer_bio']); ?>
+                </div>
+                <span class="read-more-button">Read more</span>
+            </section>
+    
+            <section class="reviews-section">
+                <h3 class="reviews-title">Reviews</h3>
+    
+                <div class="review-add-yours">
+                    <div id="star-rating" class="review-stars">
+                        <span class="your-star" data-value="1"><img src="../images/star-filled-light-grey.png"></span>
+                        <span class="your-star" data-value="2"><img src="../images/star-filled-light-grey.png"></span>
+                        <span class="your-star" data-value="3"><img src="../images/star-filled-light-grey.png"></span>
+                        <span class="your-star" data-value="4"><img src="../images/star-filled-light-grey.png"></span>
+                        <span class="your-star" data-value="5"><img src="../images/star-filled-light-grey.png"></span>
+                    </div>
+    
+                    <textarea id="reviewInput" class="review-input" placeholder="Write your review..."></textarea>
+                    <button id="submitReviewButton" class="submit-button">Send Review</button>
+                </div>
+    
+    
+                <?php foreach ($reviews as $review): ?>
+                <div class="review-box">
+                    <div class="client-info">
+                        <img src="<?php echo htmlspecialchars($review['reviewer_image'] ?? '../images/default-user-image.png'); ?>" alt="Client Profile Picture" class="client-image">
+                        <h3 class="client-name"><?php echo htmlspecialchars($review['reviewer_name']); ?></h3>
+                    </div>
+    
+                    <div class="client-rating-container">
+                        <div class="client-rating-stars">
+                            <?php for ($i = 1; $i <= 5; $i++): ?>
+                            <img src="../images/<?php echo $i <= $review['rating'] ? 'star-filled-black.png' : 'star-filled-light-grey.png'; ?>" 
+                                alt="Star <?php echo $i; ?>" class="client-stars">
+                        <?php endfor; ?>
+                            <span class="number-of-stars"><?php echo htmlspecialchars($review['rating']); ?></span>
+                        </div>
+                        <p class="review-date"><?php echo htmlspecialchars(date('d-m-Y', strtotime($review['review_date']))); ?></p>
+                    </div>
+    
+                    <div class="review-text collapsed">
+                    <?php echo htmlspecialchars($review['comment']); ?>
+                    </div>
+                    <span class="read-more-button">Read more</span>
+                </div>
+                <?php endforeach?>
+            </section>
+        </main>
+
+        <?php drawFooter(); ?>
+    </div>
+
+    <?php drawSignInUpPopups(); ?>
 
     <script src="servicepage.js"></script>
+    <script src="../common.js"></script>
 
-    <footer>
-        <p>&copy; ooba, 2025</p>
-    </footer>
 </body>
 
 </html>
