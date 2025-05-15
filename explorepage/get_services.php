@@ -47,7 +47,7 @@ function getServices($db, $searchQuery, $page = 1, $servicesPerPage = 12) {
 }
 
 $page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int) $_GET['page'] : 1;
-$searchQuery = isset($_GET['q']) ? trim($_GET['q']) : '';
+$searchQuery = isset($_GET['search']) ? trim($_GET['search']) : '';
 
 try {
     $result = getServices($db, $searchQuery, $page);

@@ -1,0 +1,78 @@
+body {
+    font-family: 'DM-Sans', sans-serif;
+    background: #303030;
+    margin: 4em 8em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.checkout-container {
+    width: 100%;
+    max-width: 50em;
+    background: #444444;
+    padding: 2em;
+    border-radius: 0.5em;
+    box-shadow: 0 0.5em 0.5em rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    text-align: center;
+    color: #FFFFFF;
+    margin-bottom: 2em;
+}
+
+#checkoutForm {
+    margin-bottom: 1em;
+}
+
+label {
+    display: block;
+    color: #FFFFFF;
+    margin-bottom: 0.5em;
+    font-weight: 700;
+}
+
+.input-checkout-element {
+    width: 100%;
+    margin-bottom: 2em;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 0.5em;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.input-checkout-element:focus {
+    border: 3px solid #2A6FC3;
+}
+
+.pay-button {
+    display: block;
+    width: 100%;
+    background: #2A6FC3;
+    margin-top: 1em;
+    color: #FFFFFF;
+    border: none;
+    font-family: 'DM-Sans', sans-serif;
+    font-size: 1.2em;
+    font-weight: 700;
+    padding: 1em;
+    border-radius: 0.5em;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pay-button:hover {
+    background-color: #34496B;
+    transform: scale(1.02);
+    box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.1);
+}
+
+.success-message {
+    display: none;
+    color: green;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+}

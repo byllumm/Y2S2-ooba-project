@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const paginationContainer = document.getElementById('pagination-container');
 
     const urlParams = new URLSearchParams(window.location.search);
-    const currentSearchQuery = urlParams.get('q') || '';
+    const currentSearchQuery = urlParams.get('search') || '';
 
 
     let currentPage = 1;
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         currentPage = page;
         let url = `get_services.php?page=${page}`;
         if(query) {
-            url += `&q=${encodeURIComponent(query)}`
+            url += `&search=${encodeURIComponent(query)}`
         }
 
         fetch(url)

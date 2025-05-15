@@ -29,7 +29,7 @@ session_start();
         <main>
             <form class="search-wrapper" action="../explorepage/explorepage.php" method="GET">
                 <div class="search-container">
-                    <input type="text" placeholder="Discover new services..." class="search-bar" name="q" />
+                    <input type="text" placeholder="Discover new services..." class="search-bar" name="search" />
                     <button type="submit" class="search-button">
                         <img src="../images/magnifying-glass.png" class="search-icon" />
                     </button>
