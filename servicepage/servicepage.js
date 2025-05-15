@@ -193,3 +193,27 @@ textArea.addEventListener("input", () => {
     textArea.style.height = "auto";
     textArea.style.height = textArea.scrollHeight + "px";
 });
+
+// Add to basket functionality
+document.addEventListener("DOMContentLoaded", () => {
+    const addToBasketBtn = document.getElementById("addToBasketBtn");
+    if (addToBasketBtn) {
+        addToBasketBtn.addEventListener("click", function() {
+            const serviceId = this.getAttribute("data-service-id");
+            fetch("../database/add_to_basket.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "service_id=" + encodeURIComponent(serviceId)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Added to basket!");
+                } else {
+                    alert(data.error || "Error adding to basket.");
+                }
+            })
+            .catch(() => alert("Error adding to basket."));
+        });
+    }
+});

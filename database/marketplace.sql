@@ -99,6 +99,16 @@ CREATE TABLE service_media (
     FOREIGN KEY (service_id) REFERENCES services(id_)
 );
 
+CREATE TABLE basket (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    service_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL DEFAULT 1,
+    added_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id_),
+    FOREIGN KEY (service_id) REFERENCES services(id_)
+);
+
 INSERT INTO categories (name_) VALUES ('Programming & Tech');
 INSERT INTO categories (name_) VALUES ('Graphics & Design');
 INSERT INTO categories (name_) VALUES ('Writing & Translation');
