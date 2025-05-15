@@ -15,6 +15,7 @@ if ($serviceId) {
             services.description_, 
             services.price_, 
             services.delivery_time,
+            users.id_ AS freelancer_id,
             users.name_ AS freelancer_name,
             users.profile_picture AS freelancer_image,
             users.description_ AS freelancer_bio
@@ -31,6 +32,8 @@ if ($serviceId) {
         die('Erro no id');
     }
 
+    $freelancerId = $service['freelancer_id'];
+
 
     // Fetch service media
     $mediaStmt = $db->prepare('SELECT media_url FROM service_media WHERE service_id = :id');
@@ -40,23 +43,24 @@ if ($serviceId) {
 
 
     //Fetch reviews
-$reviewsStmt = $db->prepare('
-    SELECT 
-        reviews.rating_ AS rating, 
-        reviews.comment_ AS comment, 
-        reviews.created_at AS review_date, 
-        users.name_ AS reviewer_name, 
-        users.profile_picture AS reviewer_image
-    FROM reviews
-    JOIN service_requests ON reviews.service_request_id = service_requests.id_
-    JOIN users ON reviews.reviewer_id = users.id_
-    WHERE service_requests.service_id = :service_id
-');
-$reviewsStmt->bindParam(':service_id', $serviceId, PDO::PARAM_INT);
-$reviewsStmt->execute();
-$reviews = $reviewsStmt->fetchAll(PDO::FETCH_ASSOC);
+    $reviewsStmt = $db->prepare('
+        SELECT 
+            reviews.rating_ AS rating, 
+            reviews.comment_ AS comment, 
+            reviews.created_at AS review_date, 
+            users.name_ AS reviewer_name, 
+            users.profile_picture AS reviewer_image
+        FROM reviews
+        JOIN service_requests ON reviews.service_request_id = service_requests.id_
+        JOIN users ON reviews.reviewer_id = users.id_
+        WHERE service_requests.service_id = :service_id
+    ');
+    $reviewsStmt->bindParam(':service_id', $serviceId, PDO::PARAM_INT);
+    $reviewsStmt->execute();
+    $reviews = $reviewsStmt->fetchAll(PDO::FETCH_ASSOC);
 
-} else {
+} 
+else {
     die('How did we get here');
 }
 
@@ -136,7 +140,12 @@ $reviews = $reviewsStmt->fetchAll(PDO::FETCH_ASSOC);
                     <span class="service-price"><?php echo htmlspecialchars($service['price_']); ?>€</span>
                     <span class="service-delivery-time"><?php echo htmlspecialchars($service['delivery_time']); ?> days</span>
                     <button class="service-add-basket" type="button">Add to basket</button>
-                    <button class="service-contact-me" type="button">Contact me</button>
+                    <form action="../userpage/userpage.php" method="GET" style="display:inline;">
+                        <input type="hidden" name="service_id" value="<?= htmlspecialchars($serviceId) ?>">
+                        <input type="hidden" name="freelancer_id" value="<?= htmlspecialchars($freelancerId) ?>">
+                        <input type="hidden" name="open_chat" value="1">
+                        <button class="service-contact-me" type="submit">Contact me</button>
+                    </form>
                 </div>
             </div>
         </section>

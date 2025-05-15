@@ -3,6 +3,10 @@ session_start();
 require_once '../database/connectdb.php';
 require_once '../common.php';
 $db = getDatabaseConnection();
+
+$openChat = isset($_GET['open_chat']) && $_GET['open_chat'] == '1';
+$chatServiceId = $_GET['service_id'] ?? null;
+$chatFreelancerId = $_GET['freelancer_id'] ?? null;
 ?>
 
 <!DOCTYPE html>
@@ -21,7 +25,12 @@ $db = getDatabaseConnection();
     <title>ooba</title>
 </head>
 
-<body data-user-id="<?= $_SESSION['id'] ?>">
+<body 
+    data-user-id="<?= $_SESSION['id'] ?>"
+    data-open-chat="<?= $openChat ? '1' : '0' ?>" 
+    data-service-id="<?= $chatServiceId ?>" 
+    data-freelancer-id="<?= $chatFreelancerId ?>"
+    >
     <div id="userpage-content">
 
         <?php drawHeader(); ?>
@@ -168,7 +177,7 @@ $db = getDatabaseConnection();
                         </div>
                     </section>
     
-                    <section class="user-notifications" id="notifications">
+                    <section class="user-notifications" id="notifications" aria-live="polite">
                         <!-- Chats will be loaded here dynamically -->
                     </section>
                 </div>
