@@ -28,7 +28,7 @@ $subtotal = 0.0;
 foreach ($basketItems as $item) {
     $subtotal += $item['price_'] * $item['quantity'];
 }
-$tax = 10.00;
+$tax = $subtotal*0.23;
 $total = $subtotal + $tax;
 ?>
 
