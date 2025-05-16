@@ -59,9 +59,7 @@ if ($serviceId) {
     $reviewsStmt->bindParam(':service_id', $serviceId, PDO::PARAM_INT);
     $reviewsStmt->execute();
     $reviews = $reviewsStmt->fetchAll(PDO::FETCH_ASSOC);
-
-} 
-else {
+} else {
     die('How did we get here');
 }
 
@@ -96,7 +94,7 @@ else {
                 <button class="categories-forward-button" type="button">
                     <span class="material-symbols-rounded">arrow_forward_ios</span>
                 </button>
-    
+
                 <?php
                 $stmt = $db->query('SELECT name_ FROM categories');
                 $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -108,11 +106,11 @@ else {
                         </div>
                     <?php endforeach; ?>
             </section>
-    
+
             <section class="service-header-info">
                 <h3 class="service-category"><?php echo htmlspecialchars($service['category_name']); ?></h3>
                 <h2 class="service-title"><?php echo htmlspecialchars($service['title_']); ?></h2>
-    
+
                 <div class="service-main-content">
                     <div class="service-gallery">
                         <button class="gallery-backwards-button" type="button">
@@ -121,7 +119,7 @@ else {
                         <button class="gallery-forward-button" type="button">
                             <span class="material-symbols-rounded">arrow_forward_ios</span>
                         </button>
-    
+
                         <div class="service-media-container">
                             <?php foreach ($serviceMedia as $index => $media): ?>
                                 <?php if (preg_match('/\.(jpg|jpeg|png|gif)$/i', $media['media_url'])): ?>
@@ -137,7 +135,7 @@ else {
                             <?php endforeach; ?>
                         </div>
                     </div>
-    
+
                     <div class="service-side-panel">
                         <span class="service-price"><?php echo htmlspecialchars($service['price_']); ?>€</span>
                         <span class="service-delivery-time"><?php echo htmlspecialchars($service['delivery_time']); ?> days</span>
@@ -147,10 +145,11 @@ else {
                         <?php else: ?>
                             <a href="#" class="service-contact-me-button" onclick="alert('You must be logged in to contact freelancers.')">Contact me</a>
                         <?php endif; ?>
+                        <button class="service-add-basket" id="addToBasketBtn" type="button" data-service-id="<?= htmlspecialchars($serviceId) ?>">Add to basket</button>
                     </div>
                 </div>
             </section>
-    
+
             <section class="service-description">
                 <h3 class="service-desc-title">About this service</h3>
                 <div class="service-text collapsed">
@@ -158,7 +157,7 @@ else {
                 </div>
                 <span class="read-more-button">Read more</span>
             </section>
-    
+
             <section class="freelancer-info">
                 <h3 class="freelancer-title">Get to know the freelancer</h3>
                 <div class="freelancer-header">
@@ -176,10 +175,10 @@ else {
                 </div>
                 <span class="read-more-button">Read more</span>
             </section>
-    
+
             <section class="reviews-section">
                 <h3 class="reviews-title">Reviews</h3>
-    
+
                 <div class="review-add-yours">
                     <div id="star-rating" class="review-stars">
                         <span class="your-star" data-value="1"><img src="../images/star-filled-light-grey.png"></span>
@@ -188,36 +187,36 @@ else {
                         <span class="your-star" data-value="4"><img src="../images/star-filled-light-grey.png"></span>
                         <span class="your-star" data-value="5"><img src="../images/star-filled-light-grey.png"></span>
                     </div>
-    
+
                     <textarea id="reviewInput" class="review-input" placeholder="Write your review..."></textarea>
                     <button id="submitReviewButton" class="submit-button">Send Review</button>
                 </div>
-    
-    
+
+
                 <?php foreach ($reviews as $review): ?>
-                <div class="review-box">
-                    <div class="client-info">
-                        <img src="<?php echo htmlspecialchars($review['reviewer_image'] ?? '../images/default-user-image.png'); ?>" alt="Client Profile Picture" class="client-image">
-                        <h3 class="client-name"><?php echo htmlspecialchars($review['reviewer_name']); ?></h3>
-                    </div>
-    
-                    <div class="client-rating-container">
-                        <div class="client-rating-stars">
-                            <?php for ($i = 1; $i <= 5; $i++): ?>
-                            <img src="../images/<?php echo $i <= $review['rating'] ? 'star-filled-black.png' : 'star-filled-light-grey.png'; ?>" 
-                                alt="Star <?php echo $i; ?>" class="client-stars">
-                        <?php endfor; ?>
-                            <span class="number-of-stars"><?php echo htmlspecialchars($review['rating']); ?></span>
+                    <div class="review-box">
+                        <div class="client-info">
+                            <img src="<?php echo htmlspecialchars($review['reviewer_image'] ?? '../images/default-user-image.png'); ?>" alt="Client Profile Picture" class="client-image">
+                            <h3 class="client-name"><?php echo htmlspecialchars($review['reviewer_name']); ?></h3>
                         </div>
-                        <p class="review-date"><?php echo htmlspecialchars(date('d-m-Y', strtotime($review['review_date']))); ?></p>
+
+                        <div class="client-rating-container">
+                            <div class="client-rating-stars">
+                                <?php for ($i = 1; $i <= 5; $i++): ?>
+                                    <img src="../images/<?php echo $i <= $review['rating'] ? 'star-filled-black.png' : 'star-filled-light-grey.png'; ?>"
+                                        alt="Star <?php echo $i; ?>" class="client-stars">
+                                <?php endfor; ?>
+                                <span class="number-of-stars"><?php echo htmlspecialchars($review['rating']); ?></span>
+                            </div>
+                            <p class="review-date"><?php echo htmlspecialchars(date('d-m-Y', strtotime($review['review_date']))); ?></p>
+                        </div>
+
+                        <div class="review-text collapsed">
+                            <?php echo htmlspecialchars($review['comment']); ?>
+                        </div>
+                        <span class="read-more-button">Read more</span>
                     </div>
-    
-                    <div class="review-text collapsed">
-                    <?php echo htmlspecialchars($review['comment']); ?>
-                    </div>
-                    <span class="read-more-button">Read more</span>
-                </div>
-                <?php endforeach?>
+                <?php endforeach ?>
             </section>
         </main>
 

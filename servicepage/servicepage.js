@@ -194,24 +194,27 @@ textArea.addEventListener("input", () => {
     textArea.style.height = textArea.scrollHeight + "px";
 });
 
-document.getElementById('contactMeBtn').addEventListener('click', (e) => {
-    if (!IS_AUTHENTICATED || CURRENT_USER_ID === null) {
-        alert('You must be logged in to chat with freelancers.');
-        return;
+
+// Add to basket functionality
+document.addEventListener("DOMContentLoaded", () => {
+    const addToBasketBtn = document.getElementById("addToBasketBtn");
+    if (addToBasketBtn) {
+        addToBasketBtn.addEventListener("click", function() {
+            const serviceId = this.getAttribute("data-service-id");
+            fetch("../database/add_to_basket.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "service_id=" + encodeURIComponent(serviceId)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Added to basket!");
+                } else {
+                    alert(data.error || "Error adding to basket.");
+                }
+            })
+            .catch(() => alert("Error adding to basket."));
+        });
     }
-
-    const form = document.createElement('form');
-    form.action = '../userpage/userpage.php';
-    form.method = 'GET';
-    form.style.display = 'none';
-
-    form.innerHTML = `
-        <input type="hidden" name="service_id" value="${encodeURIComponent(serviceId)}">
-        <input type="hidden" name="freelancer_id" value="${encodeURIComponent(freelancerId)}">
-        <input type="hidden" name="current_user_id" value="${CURRENT_USER_ID}">
-        <input type="hidden" name="open_chat" value="1">
-    `;
-
-    document.body.appendChild(form);
-    form.submit();
 });

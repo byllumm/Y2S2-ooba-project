@@ -33,7 +33,7 @@ function drawHeader() { ?>
 
 function drawUserLoggedIn() { ?>
     <li><a href="../userpage/userpage.php">my profile</a></li>
-    <li><a href="../basketpage/basket.php">basket</a></li>
+    <li><a href="../basketpage/basketpage.php">basket</a></li>
     <li>
         <form action="../database/logout.php" method="POST">
             <button id="logOutBtn" type="submit">log out</button>
