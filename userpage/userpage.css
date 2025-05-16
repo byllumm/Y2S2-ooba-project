@@ -43,7 +43,9 @@ main {
     font-size: 1em;
 }
 
-.edit-user-profile-button {
+.edit-user-profile-button,
+.elevate-user-button,
+.create-category-button {
     margin-top: 2em;
     border: none;
     background-color: #2A6FC3;
@@ -57,16 +59,22 @@ main {
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.edit-user-profile-button:hover {
+.edit-user-profile-button:hover,
+.elevate-user-button:hover,
+.create-category-button:hover {
     background-color: #34496B;
     box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.1);
 }
 
-.edit-user-profile-button span {
+.edit-user-profile-button span,
+.elevate-user-button span,
+.create-category-button span {
     font-size: 2em;
 }
 
-.edit-user-profile-text {
+.edit-user-profile-text,
+.elevate-user-text,
+.create-category-text {
     font-size: 1.3em;
     font-weight: 600;
 }
@@ -647,7 +655,9 @@ button.to-receive-button:hover {
 }
 
 .edit-profile-popup,
-.create-service-popup {
+.create-service-popup,
+.elevate-user-popup,
+.create-category-popup {
     background-color: #D7D0D0;
     position: fixed;
     max-height: 90vh;
@@ -664,7 +674,9 @@ button.to-receive-button:hover {
 }
 
 .edit-profile-popup.active,
-.create-service-popup.active {
+.create-service-popup.active,
+.elevate-user-popup.active,
+.create-category-popup.active {
     top: 50%;
     opacity: 1;
     transform: translate(-50%, -50%);
@@ -672,7 +684,9 @@ button.to-receive-button:hover {
 }
 
 .close-edit-profile-btn,
-.close-create-service-btn {
+.close-create-service-btn,
+.close-elevate-user-btn,
+.close-create-category-btn {
     position: absolute;
     top: 0.5em;
     right: 0.5em;
@@ -686,14 +700,18 @@ button.to-receive-button:hover {
 }
 
 .edit-profile-form-element,
-.create-service-form-element {
+.create-service-form-element,
+.elevate-user-form-element ,
+.create-category-form-element {
     display: flex;
     flex-direction: column;
     margin: 1em 0;
 }
 
 .edit-profile-form-element label,
-.create-service-form-element label {
+.create-service-form-element label,
+.elevate-user-form-element label,
+.create-category-form-element label {
     font-weight: 900;
     font-size: 1.2em;
     color: #303030;
@@ -703,7 +721,9 @@ button.to-receive-button:hover {
 .edit-profile-form-element input[type="text"],
 .edit-profile-form-element input[type="password"],
 .create-service-form-element input[type="text"],
-.create-service-form-element input[type="number"] {
+.create-service-form-element input[type="number"],
+.elevate-user-form-element input[type="text"],
+.create-category-form-element input[type="text"] {
     border: none;
     color: #303030;
     background-color: #FFFFFF;
@@ -729,14 +749,18 @@ button.to-receive-button:hover {
 .edit-profile-form input:focus,
 .edit-profile-form textarea:focus,
 .create-service-form input:focus,
-.create-service-form textarea:focus {
+.create-service-form textarea:focus,
+.elevate-user-form input:focus,
+.create-category-form input:focus {
     outline: none;
     border: 2px solid #716D6E;
     box-shadow: 0 0 0.5em rgba(0, 0, 0, 0.1);
 }
   
 .finish-edit-profile-btn,
-.finish-create-service-btn {
+.finish-create-service-btn,
+.finish-elevate-user-btn,
+.finish-create-category-btn {
     display: inline-block;
     box-sizing: border-box;
     border: none;
@@ -753,7 +777,9 @@ button.to-receive-button:hover {
 }
 
 .finish-edit-profile-btn:hover,
-.finish-create-service-btn:hover {
+.finish-create-service-btn:hover,
+.finish-elevate-user-btn:hover,
+.finish-create-category-btn:hover {
     background-color: #34496B;
     transform: scale(1.02);
     box-shadow: 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.3);

@@ -139,13 +139,12 @@ if ($serviceId) {
                     <div class="service-side-panel">
                         <span class="service-price"><?php echo htmlspecialchars($service['price_']); ?>€</span>
                         <span class="service-delivery-time"><?php echo htmlspecialchars($service['delivery_time']); ?> days</span>
-                        <button class="service-add-basket" type="button">Add to basket</button>
+                        <button class="service-add-basket" id="addToBasketBtn" type="button" data-service-id="<?= htmlspecialchars($serviceId) ?>">Add to basket</button>
                         <?php if (isset($_SESSION['id'])): ?>
                             <a href="../userpage/userpage.php?open_chat=1&service_id=<?= $serviceId ?>&freelancer_id=<?= $freelancerId ?>&current_user_id=<?= $_SESSION['id'] ?>" class="service-contact-me-button">Contact me</a>
                         <?php else: ?>
                             <a href="#" class="service-contact-me-button" onclick="alert('You must be logged in to contact freelancers.')">Contact me</a>
                         <?php endif; ?>
-                        <button class="service-add-basket" id="addToBasketBtn" type="button" data-service-id="<?= htmlspecialchars($serviceId) ?>">Add to basket</button>
                     </div>
                 </div>
             </section>

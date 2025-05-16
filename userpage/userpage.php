@@ -52,6 +52,16 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
                     <span class="material-symbols-rounded">stylus</span>
                     <p class="edit-user-profile-text">Edit profile</p>
                 </button>
+
+                <button class="elevate-user-button" id="openElevateUserBtn">
+                    <span class="material-symbols-rounded">person</span>
+                    <p class="elevate-user-text">Elevate User Status</p>
+                </button>
+
+                <button class="create-category-button" id="openCreateCategoryBtn">
+                    <span class="material-symbols-rounded">view_list</span>
+                    <p class="create-category-text">Create category</p>
+                </button>
             </section>
 
             <div class="right-side">
@@ -302,6 +312,32 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
 
             <div class="create-new-service-form-element">
                 <button class="finish-create-service-btn">Create service</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="elevate-user-popup">
+        <button class="close-elevate-user-btn">&times;</button>
+        <form class="elevate-user-form">
+            <div class="elevate-user-form-element">
+                <label for="elevate-user-username">Username of new admin</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="elevate-user-form-element">
+                <button class="finish-elevate-user-btn" type="submit">Elevate user to admin</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="create-category-popup">
+        <button class="close-create-category-btn">&times;</button>
+        <form class="create-category-form">
+            <div class="create-category-form-element">
+                <label for="create-category-name">New category name</label>
+                <input type="text" name="name" required>
+            </div>
+            <div class="create-category-form-element">
+                <button class="finish-create-category-btn" type="submit">Elevate user to admin</button>
             </div>
         </form>
     </div>

@@ -252,9 +252,22 @@ function renderChatPreviews(notifications) {
     });
 }
 
-function formatTime(timestamp) {
-    const date = new Date(timestamp);
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+function formatTime(time) {
+    const now = new Date();
+    const msgTime = new Date(time).getTime();
+    const diff = now - msgTime;
+    
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const msgDay = new Date(msgTime.getFullYear(), msgTime.getMonth(), msgTime.getDate());
+    
+    if (diff < 60000) return 'Just now';
+    if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
+    if (msgDay.getTime() === today.getTime()) {
+        return msgTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+    if (diff < 604800000) return msgTime.toLocaleDateString([], { weekday: 'short' });
+    
+    return msgTime.toLocaleDateString([], { day: '2-digit', month: '2-digit' });
 }
 
 
@@ -327,7 +340,7 @@ const openEditProfileBtn = document.getElementById("openEditProfileBtn");
 const closeEditProfileBtn = document.querySelector(".close-edit-profile-btn");
 const editProfilePopup = document.querySelector(".edit-profile-popup");
 const editProfileForm = document.querySelector(".edit-profile-form");
-const content = document.getElementById("userpage-content");
+const content = document.getElementById("mainContent");
 
 function closePopup(popupElement, form) {
     popupElement.classList.remove("active");
@@ -387,6 +400,8 @@ priceInput.addEventListener("blur", function() {
     }
 });
 
+
+// Create service popup
 const openCreateServiceBtn = document.getElementById("openCreateServiceBtn");
 const closeCreateServiceBtn = document.querySelector(".close-create-service-btn");
 const createServicePopup = document.querySelector(".create-service-popup");
@@ -401,3 +416,33 @@ openCreateServiceBtn.addEventListener("click", function() {
 closeCreateServiceBtn.addEventListener("click", () => {
     closePopup(createServicePopup, createServiceForm);
 });
+
+// Elevate user popup
+const openElevateUserBtn = document.getElementById("openElevateUserBtn");
+const closeElevateUserBtn = document.querySelector(".close-elevate-user-btn")
+const elevateUserPopup = document.querySelector(".elevate-user-popup");
+const elevateUserForm = document.querySelector(".elevate-user-form");
+
+openElevateUserBtn.addEventListener("click", function() {
+    elevateUserPopup.classList.add("active");
+    content.classList.add("blur-background");
+});
+
+closeElevateUserBtn.addEventListener("click", () => {
+    closePopup(elevateUserPopup, elevateUserForm);
+});
+
+// Create category popup
+const openCreateCategoryBtn = document.getElementById("openCreateCategoryBtn");
+const closeCreateCategoryBtn = document.querySelector(".close-create-category-btn");
+const createCategoryPopup = document.querySelector(".create-category-popup");
+const createCategoryForm = document.querySelector(".create-category-form");
+
+openCreateCategoryBtn.addEventListener("click", function() {
+    createCategoryPopup.classList.add("active");
+    content.classList.add("blur-background");
+});
+
+closeCreateCategoryBtn.addEventListener("click", () => {
+    closePopup(createCategoryPopup, createCategoryForm);
+})
