@@ -191,7 +191,7 @@ function renderMessage(container, text, time, isSender) {
 
 document.querySelector('.notifications-button').addEventListener('click', async () => {
     try {
-        const response = await fetch('path/to/load_notifications.php', {
+        const response = await fetch('load_notifications.php', {
             credentials: 'include'
         });
         const data = await response.json();
@@ -281,24 +281,6 @@ document.getElementById('closeChatBtn').addEventListener('click', function () {
     url.searchParams.delete('current_user_id');
 
     history.replaceState(null, '', url.toString());
-});
-
-document.querySelector('.notifications-button').addEventListener('click', async () => {
-    try {
-        const response = await fetch('load_notifications.php', {
-            credentials: 'include'
-        });
-        const data = await response.json();
-
-        if (data.error) {
-            alert('Error: ' + data.error);
-            return;
-        }
-
-        renderChatPreviews(data);
-    } catch (error) {
-        console.error('Failed to load notifications:', error);
-    }
 });
 
 
