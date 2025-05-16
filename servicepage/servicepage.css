@@ -518,11 +518,6 @@
         padding: 0.75em 1em;
     }
 
-    .service-side-panel form {
-        flex: 1 1 45%;
-    }
-
-
     .service-price {
         flex: 1 1 100%;
     }

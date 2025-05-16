@@ -67,344 +67,240 @@ notificationsBtn.addEventListener("click", () => {
 });
 
 
+window.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
 
-// Loading chats dynamically
-document.addEventListener('DOMContentLoaded', () => {
-    const chatList = document.getElementById('notifications');
-    const chatScreen = document.getElementById('chatScreen');
-    const rightSideInitial = document.getElementById('rightSideInitial');
-    const sendMessageBtn = document.getElementById('sendMessageBtn');
-    const messageInput = document.getElementById('messageInput');
-    const CURRENT_USER_ID = parseInt(document.body.dataset.userId);
-    const OPEN_CHAT = document.body.dataset.openChat === '1';
-    const INITIAL_SERVICE_ID = document.body.dataset.serviceId;
-    const INITIAL_FREELANCER_ID = document.body.dataset.freelancerId;
-    let pollingInterval = null;
-    
-    if (OPEN_CHAT && INITIAL_SERVICE_ID && INITIAL_FREELANCER_ID) {
-        fetch('get_chats.php')
-            .then(res => res.json())
-            .then(chats => {
-                const existingChat = chats.find(chat =>
-                    chat.service_id === INITIAL_SERVICE_ID &&
-                    chat.other_user_id === INITIAL_FREELANCER_ID
-                );
+    const openChat = urlParams.get('open_chat') === '1';
+    const serviceId = parseInt(urlParams.get('service_id'), 10);
+    const freelancerId = parseInt(urlParams.get('freelancer_id'), 10);
+    const currentUserId = parseInt(urlParams.get('current_user_id'), 10);
 
-                if (existingChat) {
-                    showChatScreen(
-                        existingChat.service_id,
-                        existingChat.other_user_id,
-                        existingChat.service_title,
-                        existingChat.other_user_name,
-                        existingChat.profile_picture
-                    );
-                    loadMessages(existingChat.service_id, existingChat.other_user_id);
-                    startPolling(existingChat.service_id, existingChat.other_user_id);
-                } else {
-                    showChatScreen(
-                        INITIAL_SERVICE_ID,
-                        INITIAL_FREELANCER_ID,
-                        'New Chat',
-                        'Freelancer',
-                        null
-                    );
-                    startPolling(INITIAL_SERVICE_ID, INITIAL_FREELANCER_ID);
-                }
-            })
-            .catch(err => {
-                console.error('Error fetching chats:', err);
-            });
-    } 
-    
-    else {
-        loadChats();
+    if (openChat && serviceId && freelancerId && currentUserId) {
+        openChatWithFreelancer(serviceId, freelancerId, currentUserId);
     }
-    
-    chatList.addEventListener('click', handleChatClick);
-    
-    sendMessageBtn.addEventListener('click', handleSendMessage);
-    
-    messageInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            sendMessageBtn.click();
-        }
-    });
-    
-    function loadChats() {
-        showLoading(chatList);
-        fetch('get_chats.php')
-        .then(res => {
-            if (!res.ok) throw new Error('Failed to fetch chats');
-            return res.json();
-        })
-        .then(data => {
-            if (data.error) {
-                showError(chatList, data.error);
-                return;
-            }
-            
-            clearElement(chatList);
-            data.forEach(renderChatPreview);
-        })
-        .catch(err => {
-            console.error(err);
-            showError(chatList, err.message);
+
+    const sendBtn = document.getElementById('sendMessageBtn');
+    if (sendBtn) {
+        sendBtn.addEventListener('click', () => {
+        const messageInput = document.getElementById('messageInput');
+        const message = messageInput.value.trim();
+        if (!message) return alert('Please type a message.');
+
+        sendMessage(serviceId, freelancerId, message);
         });
     }
+});
+
+function openChatWithFreelancer(serviceId, freelancerId, currentUserId) {
+    document.getElementById('chatScreen').style.display = 'block';
+    const rightSideInitial = document.getElementById('rightSideInitial');
+    if (rightSideInitial) rightSideInitial.style.display = 'none';
     
-    function renderChatPreview(chat) {
+
+    fetch(`load_chat.php?service_id=${serviceId}&freelancer_id=${freelancerId}&current_user_id=${currentUserId}`)
+        .then(res => res.json())
+        .then(data => {
+        if (data.error) {
+            console.error('Error loading chat:', data.error);
+            return;
+        }
+
+        const freelancerPicEl = document.getElementById('freelancerProfilePic');
+        const freelancerNameEl = document.getElementById('freelancerName');
+        const serviceTitleEl = document.getElementById('chatServiceTitle');
+
+        if(data.freelancer && data.freelancer.profile_picture) {
+            freelancerPicEl.src = data.freelancer.profile_picture;
+        } else {
+            freelancerPicEl.src = '../images/default-user-image.png';
+        }
+
+        freelancerNameEl.textContent = data.freelancer?.name || 'Freelancer Name';
+        serviceTitleEl.textContent = data.service?.title || 'Service Title';
+
+        const chatMessagesDiv = document.getElementById('chatMessages');
+            chatMessagesDiv.innerHTML = '';
+
+            data.messages.forEach(msg => {
+                renderMessage(
+                    chatMessagesDiv,
+                    msg.message_,
+                    msg.send_at,
+                    msg.sender_id === currentUserId
+                );
+            });
+
+            scrollToBottom(chatMessagesDiv);
+        })
+        .catch(err => {
+            console.error('Fetch error:', err);
+        });
+}
+
+function sendMessage(serviceId, otherUserId, message) {
+  fetch('/userpage/send_message.php', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      service_id: serviceId,
+      other_user_id: otherUserId,
+      message: message,
+    }),
+    credentials: 'include'
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+        const chatMessagesDiv = document.getElementById('chatMessages');
+        renderMessage(chatMessagesDiv, message, new Date(), true);
+        const messageInput = document.getElementById('messageInput');
+        messageInput.value = '';
+        messageInput.focus();
+    } 
+    else {
+      alert(data.error || 'Could not send a message, please try again later.');
+    }
+  })
+  .catch(err => {
+    console.error('Error sending message:', err);
+    alert('Could not send a message, please try again later.');
+  });
+}
+
+function renderMessage(container, text, time, isSender) {
+    const messageEl = document.createElement('div');
+    messageEl.classList.add('chat-message');
+    if (!isSender) {
+        messageEl.classList.add('received');
+    }
+
+    const textEl = document.createElement('div');
+    textEl.className = 'message-text';
+    textEl.textContent = text;
+
+    const timeEl = document.createElement('div');
+    timeEl.className = 'message-time';
+    timeEl.textContent = formatTime(time);
+
+    messageEl.append(textEl, timeEl);
+    container.appendChild(messageEl);
+    container.scrollTop = container.scrollHeight;
+}
+
+document.querySelector('.notifications-button').addEventListener('click', async () => {
+    try {
+        const response = await fetch('path/to/load_notifications.php', {
+            credentials: 'include'
+        });
+        const data = await response.json();
+
+        if (data.error) {
+            alert('Error: ' + data.error);
+            return;
+        }
+
+        renderChatPreviews(data);
+    } catch (error) {
+        console.error('Failed to load notifications:', error);
+    }
+});
+
+function renderChatPreviews(notifications) {
+    const container = document.getElementById('notifications');
+    container.innerHTML = '';
+
+    if (!notifications.length) {
+        container.innerHTML = '<p>No notifications</p>';
+        return;
+    }
+
+    notifications.forEach(item => {
         const chatPreview = document.createElement('div');
         chatPreview.className = 'chatlist-preview';
-        chatPreview.dataset.serviceId = chat.service_id;
-        chatPreview.dataset.otherUserId = chat.other_user_id;
-        
-        const chatImg = document.createElement('img');
-        chatImg.src = chat.profile_picture || '../images/default-user-image.png';
-        chatImg.className = 'other-user-img';
-        
-        const chatPreviewInfo = document.createElement('div');
-        chatPreviewInfo.className = 'chatlist-preview-info';
-        
-        const chatServiceTitle = document.createElement('p');
-        chatServiceTitle.className = 'chatlist-service-title';
-        chatServiceTitle.textContent = chat.service_title;
-        
-        const otherUserName = document.createElement('span');
-        otherUserName.className = 'other-user-name';
-        otherUserName.textContent = chat.other_user_name;
-        
-        const lastMsg = document.createElement('p');
-        lastMsg.className = 'other-last-message';
-        lastMsg.textContent = chat.last_message;
-        
-        const newMsgDot = document.createElement('span');
-        newMsgDot.className = 'new-message-dot';
-        newMsgDot.innerHTML = '&#9679;';
-        
-        chatPreviewInfo.append(chatServiceTitle, otherUserName, lastMsg);
-        chatPreview.append(newMsgDot, chatImg, chatPreviewInfo);
-        chatList.appendChild(chatPreview);
-    }
-    
-    function handleChatClick(event) {
-        const chatPreview = event.target.closest('.chatlist-preview');
-        if (!chatPreview) return;
-        
-        const serviceId = chatPreview.dataset.serviceId;
-        const otherUserId = chatPreview.dataset.otherUserId;
-        const otherUserImg = chatPreview.querySelector('.other-user-img')?.src;
-        const serviceTitle = chatPreview.querySelector('.chatlist-service-title')?.textContent;
-        const otherUserName = chatPreview.querySelector('.other-user-name')?.textContent;
-        
-        showChatScreen(serviceId, otherUserId, serviceTitle, otherUserName, otherUserImg);
-        loadMessages(serviceId, otherUserId);
-        startPolling(serviceId, otherUserId);
-    }
-    
-    function showChatScreen(serviceId, otherUserId, serviceTitle, userName, userImg) {
-        clearElement(chatScreen);
-        chatScreen.style.display = 'block';
-        rightSideInitial.style.display = 'none';
-        
-        chatScreen.dataset.serviceId = serviceId;
-        chatScreen.dataset.otherUserId = otherUserId;
-        
-        const chatHeader = document.createElement('div');
-        chatHeader.className = 'chat-header';
-        
-        const backBtn = document.createElement('button');
-        backBtn.className = 'go-back-chatlist-btn';
-        
-        const icon = document.createElement('span');
-        icon.className = 'material-symbols-rounded';
-        icon.textContent = 'arrow_back_ios';
-        
-        backBtn.appendChild(icon);
-        backBtn.addEventListener('click', () => {
-            chatScreen.style.display = 'none';
-            rightSideInitial.style.display = 'block';
-            stopPolling();
+
+        chatPreview.innerHTML = `
+            <img src="${item.profile_picture || '../images/default-user-image.png'}" alt="${item.freelancer_name}" class="other-user-img" />
+            <div class="chatlist-preview-info">
+                <p class='chatlist-service-title'>${item.service_title}</p>
+                <span class='other-user-name'>${item.freelancer_name}</span>
+                <p class='other-last-message'>${item.last_message}</p>
+            </div>
+        `;
+
+        chatPreview.dataset.serviceId = item.service_id;
+        chatPreview.dataset.freelancerId = item.freelancer_id;
+
+        chatPreview.addEventListener('click', () => {
+            const serviceId = parseInt(item.service_id, 10);
+            const freelancerId = parseInt(item.freelancer_id, 10);
+
+            const currentUserId = window.currentUserId || parseInt(document.body.dataset.currentUserId, 10);
+            
+            const url = new URL(window.location);
+            url.searchParams.set('open_chat', '1');
+            url.searchParams.set('service_id', serviceId);
+            url.searchParams.set('freelancer_id', freelancerId);
+            url.searchParams.set('current_user_id', currentUserId);
+            history.replaceState(null, '', url.toString());
+
+            openChatWithFreelancer(serviceId, freelancerId, currentUserId);
         });
-        
-        const userImage = document.createElement('img');
-        userImage.className = 'other-user-chat-image';
-        userImage.src = userImg || '../images/default-user-image.png';
-        
-        const chatHeaderInfo = document.createElement('div');
-        chatHeaderInfo.className = 'chat-header-info';
-        
-        const serviceName = document.createElement('h3');
-        serviceName.className = 'chat-service-name';
-        serviceName.textContent = serviceTitle;
-        
-        const name = document.createElement('p');
-        name.className = 'chat-user-name';
-        name.textContent = userName;
-        
-        chatHeaderInfo.append(serviceName, name);
-        chatHeader.append(backBtn, userImage, chatHeaderInfo);
-        
-        const chatMessages = document.createElement('div');
-        chatMessages.className = 'chat-messages';
-        chatMessages.id = 'chatMessages';
-        
-        chatScreen.append(chatHeader, chatMessages);
-    }
+
+        container.appendChild(chatPreview);
+    });
+}
+
+function formatTime(timestamp) {
+    const date = new Date(timestamp);
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+
+function scrollToBottom(element) {
+  element.scrollTop = element.scrollHeight;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+document.getElementById('closeChatBtn').addEventListener('click', function () {
+    document.getElementById('chatScreen').style.display = 'none';
     
-    function loadMessages(serviceId, otherUserId) {
-        const container = document.getElementById('chatMessages');
-        showLoading(container);
-        
-        fetch(`get_messages.php?service_id=${serviceId}&other_user_id=${otherUserId}`)
-        .then(res => {
-            if (!res.ok) throw new Error('Failed to fetch messages');
-            return res.json();
-        })
-        .then(data => {
-            if (data.error) {
-                showError(container, data.error);
-                return;
-            }
+    const rightSideInitial = document.getElementById('rightSideInitial');
+    if (rightSideInitial) rightSideInitial.style.display = 'block';
 
-            clearElement(container);
+    const url = new URL(window.location);
+    url.searchParams.delete('open_chat');
+    url.searchParams.delete('service_id');
+    url.searchParams.delete('freelancer_id');
+    url.searchParams.delete('current_user_id');
 
-            data.forEach(msg => appendMessage(msg.message_, msg.send_at, msg.sender_id === CURRENT_USER_ID));
-            container.scrollTop = container.scrollHeight;
-        })
-        .catch(err => {
-            console.error(err);
-            showError(container, err.message);
-        });
-    }
-    
-    function handleSendMessage() {
-        const message = messageInput.value.trim();
-        if (!message) return;
-        
-        const serviceId = chatScreen.dataset.serviceId;
-        const otherUserId = chatScreen.dataset.otherUserId;
-        
-        sendMessage(serviceId, otherUserId, message);
-        messageInput.value = '';
-    }
-    
-    function sendMessage(serviceId, otherUserId, message) {
-        fetch('send_message.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ service_id: serviceId, other_user_id: otherUserId, message })
-        })
-        .then(res => {
-            if (!res.ok) throw new Error('Failed to send message');
-            return res.json();
-        })
-        .then(data => {
-            if (data.success) {
-                appendMessage(message, new Date(), true);
-                const container = document.getElementById('chatMessages');
-                container.scrollTop = container.scrollHeight;
-            } else {
-                alert('Failed to send message.');
-            }
-        })
-        .catch(err => {
-            console.error(err);
-            alert('Error sending message: ' + err.message);
-        });
-    }
-    
-    function appendMessage(text, time, isSender) {
-        const container = document.getElementById('chatMessages');
-        const messageEl = document.createElement('div');
-        messageEl.classList.add('chat-message');
-        if (!isSender) messageEl.classList.add('received');
-        
-        const textEl = document.createElement('div');
-        textEl.className = 'message-text';
-        textEl.textContent = text;
-        
-        const timeEl = document.createElement('div');
-        timeEl.className = 'message-time';
-        timeEl.textContent = formatTime(time);
-        
-        messageEl.append(textEl, timeEl);
-        container.appendChild(messageEl);
-        container.scrollTop = container.scrollHeight;
-    }
-    
-    function formatTime(time) {
-        const now = new Date();
-        const msgTime = new Date(time).getTime();
-        const diff = now - msgTime;
-        
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const msgDay = new Date(msgTime.getFullYear(), msgTime.getMonth(), msgTime.getDate());
-        
-        if (diff < 60000) return 'Just now';
-        if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
-        if (msgDay.getTime() === today.getTime()) {
-            return msgTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        }
-        if (diff < 604800000) return msgTime.toLocaleDateString([], { weekday: 'short' });
-        
-        return msgTime.toLocaleDateString([], { day: '2-digit', month: '2-digit' });
-    }
-
-    function showLoading(el) {
-        while(el.firstChild) {
-            el.removeChild(el.firstChild);
-        }
-
-        const p = document.createElement('p');
-        p.textContent = 'Loading...';
-        el.appendChild(p);
-    }
-
-    function showError(el, message) {
-        while(el.firstChild) {
-            el.removeChild(el.firstChild);
-        }
-
-        const p = document.createElement('p');
-        p.textContent = message;
-        p.style.color = 'red';
-        el.appendChild(p);
-    }
-    
-    function clearElement(el) {
-        while(el.firstChild) {
-            el.removeChild(el.firstChild);
-        }
-    }
-
-    function startPolling(serviceId, otherUserId) {
-        if(pollingInterval) {
-            clearInterval(pollingInterval);
-        }
-
-        const poll = () => {
-        fetch(`get_messages.php?service_id=${serviceId}&other_user_id=${otherUserId}`)
-            .then(res => res.json())
-            .then(data => {
-                const container = document.getElementById('chatMessages');
-                clearElement(container);
-                data.forEach(msg => appendMessage(msg.message_, msg.send_at, msg.sender_id === CURRENT_USER_ID));
-                container.scrollTop = container.scrollHeight;
-            })
-            .catch(err => console.error('Polling error:', err));
-        };
-
-        poll();
-        pollingInterval = setInterval(poll, 5000);
-    }
-
-    function stopPolling() {
-        clearInterval(pollingInterval);
-        pollingInterval = null;
-    }
-
+    history.replaceState(null, '', url.toString());
 });
+
+document.querySelector('.notifications-button').addEventListener('click', async () => {
+    try {
+        const response = await fetch('load_notifications.php', {
+            credentials: 'include'
+        });
+        const data = await response.json();
+
+        if (data.error) {
+            alert('Error: ' + data.error);
+            return;
+        }
+
+        renderChatPreviews(data);
+    } catch (error) {
+        console.error('Failed to load notifications:', error);
+    }
+});
+
 
 // Description auto-resizing
 function autoResizeTextareas() {

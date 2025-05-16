@@ -5,6 +5,7 @@ $db = getDatabaseConnection();
 session_start();
 
 $serviceId = isset($_GET['id']) ? intval($_GET['id']) : null;
+$currentUserId = isset($_SESSION['id']) ? intval($_SESSION['id']) : null;
 
 if ($serviceId) {
     $stmt = $db->prepare(
@@ -141,12 +142,11 @@ else {
                         <span class="service-price"><?php echo htmlspecialchars($service['price_']); ?>€</span>
                         <span class="service-delivery-time"><?php echo htmlspecialchars($service['delivery_time']); ?> days</span>
                         <button class="service-add-basket" type="button">Add to basket</button>
-                        <form action="../userpage/userpage.php" method="GET" style="display:inline;">
-                            <input type="hidden" name="service_id" value="<?= htmlspecialchars($serviceId) ?>">
-                            <input type="hidden" name="freelancer_id" value="<?= htmlspecialchars($freelancerId) ?>">
-                            <input type="hidden" name="open_chat" value="1">
-                            <button class="service-contact-me" type="submit">Contact me</button>
-                        </form>
+                        <?php if (isset($_SESSION['id'])): ?>
+                            <a href="../userpage/userpage.php?open_chat=1&service_id=<?= $serviceId ?>&freelancer_id=<?= $freelancerId ?>&current_user_id=<?= $_SESSION['id'] ?>" class="service-contact-me-button">Contact me</a>
+                        <?php else: ?>
+                            <a href="#" class="service-contact-me-button" onclick="alert('You must be logged in to contact freelancers.')">Contact me</a>
+                        <?php endif; ?>
                     </div>
                 </div>
             </section>
@@ -225,6 +225,7 @@ else {
     </div>
 
     <?php drawSignInUpPopups(); ?>
+
 
     <script src="servicepage.js"></script>
     <script src="../common.js"></script>

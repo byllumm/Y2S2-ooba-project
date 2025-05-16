@@ -11,15 +11,15 @@ if(!isset($_SESSION['id'])) {
 
 $currentUserId = $_SESSION['id'];
 
-$data = json_decode(file_get_contents('php://input'), true);
-if(!isset($data['service_id'], $data['other_user_id'], $data['message'])) {
-    json_encode(['error' => 'Missing message parameters']);
+$input = json_decode(file_get_contents('php://input'), true);
+if(!isset($input['service_id'], $input['other_user_id'], $input['message'])) {
+    echo json_encode(['error' => 'Missing message parameters']);
     exit;
 }
 
-$serviceId = intval($data['service_id']);
-$otherUserId = intval($data['other_user_id']);
-$message = htmlspecialchars($data['message']);
+$serviceId = intval($input['service_id']);
+$otherUserId = intval($input['other_user_id']);
+$message = htmlspecialchars($input['message']);
 
 $db = getDatabaseConnection();
 
@@ -28,12 +28,16 @@ $stmt = $db->prepare("
     VALUES (:service_id, :sender_id, :receiver_id, :message)
 ");
 
-$stmt->execute([
-    'service_id' => $serviceId,
-    'sender_id' => $currentUserId,
-    'receiver_id' => $otherUserId,
-    'message' => $message
-]);
-
-echo json_encode(['success' => true]);
+try {
+    $stmt->execute([
+        'service_id' => $serviceId,
+        'sender_id' => $currentUserId,
+        'receiver_id' => $otherUserId,
+        'message' => $message
+    ]);
+    echo json_encode(['success' => true]);
+} catch (PDOException $e) {
+    http_response_code(500);
+    echo json_encode(['error' => 'Database error: ' . $e->getMessage()]);
+}
 ?>

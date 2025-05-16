@@ -26,12 +26,7 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
     <title>ooba</title>
 </head>
 
-<body 
-    data-user-id="<?= $_SESSION['id'] ?>"
-    data-open-chat="<?= $openChat ? '1' : '0' ?>" 
-    data-service-id="<?= $chatServiceId ?>" 
-    data-freelancer-id="<?= $chatFreelancerId ?>"
-    >
+<body data-current-user-id="<?php echo $_SESSION['id']; ?>">
     <div id="mainContent">
 
         <?php drawHeader(); ?>
@@ -188,10 +183,10 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
                         <button class="go-back-chatlist-btn" id="closeChatBtn">
                             <span id="closeChatIcon" class="material-symbols-rounded">arrow_back_ios</span>
                         </button>
-                        <img src="../images/default-user-image.png" class="other-user-chat-img">
+                        <img src="../images/default-user-image.png" class="other-user-chat-img" id="freelancerProfilePic">
                         <div class="chat-header-info">
-                            <h3 class="chat-service-name">Website</h3>
-                            <p class="chat-user-name">Max Planck</p>
+                            <h3 class="chat-service-name" id="chatServiceTitle">Service Title</h3>
+                            <p class="chat-user-name" id="freelancerName">Freelancer Name</p>
                         </div>
                     </div>
                     <div class="chat-messages" id="chatMessages">

@@ -193,3 +193,25 @@ textArea.addEventListener("input", () => {
     textArea.style.height = "auto";
     textArea.style.height = textArea.scrollHeight + "px";
 });
+
+document.getElementById('contactMeBtn').addEventListener('click', (e) => {
+    if (!IS_AUTHENTICATED || CURRENT_USER_ID === null) {
+        alert('You must be logged in to chat with freelancers.');
+        return;
+    }
+
+    const form = document.createElement('form');
+    form.action = '../userpage/userpage.php';
+    form.method = 'GET';
+    form.style.display = 'none';
+
+    form.innerHTML = `
+        <input type="hidden" name="service_id" value="${encodeURIComponent(serviceId)}">
+        <input type="hidden" name="freelancer_id" value="${encodeURIComponent(freelancerId)}">
+        <input type="hidden" name="current_user_id" value="${CURRENT_USER_ID}">
+        <input type="hidden" name="open_chat" value="1">
+    `;
+
+    document.body.appendChild(form);
+    form.submit();
+});
