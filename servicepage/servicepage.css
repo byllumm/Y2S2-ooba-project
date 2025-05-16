@@ -213,7 +213,7 @@
 }
 
 .service-add-basket,
-.service-contact-me {
+.service-contact-me-button {
     color: #FFFFFF;
     border: none;
     padding: 0.75em 4em;
@@ -229,7 +229,7 @@
 }
 
 .service-add-basket:hover,
-.service-contact-me:hover {
+.service-contact-me-button:hover {
     transform: scale(1.03);
     box-shadow: 0.2em 0.2em 0.5em rgba(0, 0, 0, 0.2);
     cursor: pointer;
@@ -239,8 +239,9 @@
     background-color: #2A6FC3;
 }
 
-.service-contact-me {
+.service-contact-me-button {
     background-color: #34496B;
+    text-decoration: none;
 }
 
 .service-description {
@@ -511,7 +512,7 @@
     }
 
     .service-side-panel .service-add-basket,
-    .service-side-panel .service-contact-me {
+    .service-side-panel .service-contact-me-button {
         flex: 1 1 45%;
         text-align: center;
         white-space: normal;
