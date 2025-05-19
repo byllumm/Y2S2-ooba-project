@@ -27,6 +27,19 @@ try {
     $stmt->execute([$userId, $total_amount, $tax_amount, $final_amount]);
     $transactionId = $db->lastInsertId();
 
+    // Fetch all basket items for the user
+    $basketStmt = $db->prepare('SELECT service_id, quantity FROM basket WHERE user_id = ?');
+    $basketStmt->execute([$userId]);
+    $basketItems = $basketStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // Insert a service_request for each basket item (repeat for quantity)
+    $requestStmt = $db->prepare('INSERT INTO service_requests (user_id, service_id, transaction_id, custom_description) VALUES (?, ?, ?, NULL)');
+    foreach ($basketItems as $item) {
+        for ($i = 0; $i < $item['quantity']; $i++) {
+            $requestStmt->execute([$userId, $item['service_id'], $transactionId]);
+        }
+    }
+
     // Clear the user's basket
     $clearBasket = $db->prepare('DELETE FROM basket WHERE user_id = ?');
     $clearBasket->execute([$userId]);
