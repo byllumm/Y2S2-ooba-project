@@ -22,8 +22,28 @@ $query = "
     FROM messages m
     JOIN services s ON s.id_ = m.service_id
     JOIN users u ON u.id_ = s.user_id
-    GROUP BY service_id
-    ORDER BY m.send_at DESC;
+    WHERE 
+        (
+            u.id_ = :current_user_id OR 
+            :current_user_id IN (m.sender_id, m.receiver_id)
+        )
+        AND 
+        (
+            m.sender_id = u.id_ OR 
+            m.receiver_id = u.id_ OR
+            m.sender_id = :current_user_id OR 
+            m.receiver_id = :current_user_id
+        )
+    GROUP BY 
+        s.id_,
+        s.title_,
+        u.id_,
+        u.name_,
+        u.profile_picture,
+        m.message_
+    ORDER BY 
+        last_timestamp DESC;
+
 ";
 
 $stmt = $db->prepare($query);
