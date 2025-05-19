@@ -1,5 +1,14 @@
+<?php
+require_once '../common.php';
+session_start();
+$total = isset($_GET['total']) ? $_GET['total'] : '';
+$tax = isset($_GET['tax']) ? $_GET['tax'] : '';
+$final = isset($_GET['final']) ? $_GET['final'] : '';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +28,12 @@
         <h2>Checkout</h2>
 
         <form id="checkoutForm">
-            <div class="checkout-form-element">
+
+            <input type="hidden" id="total_amount" value="<?php echo htmlspecialchars($total); ?>">
+            <input type="hidden" id="tax_amount" value="<?php echo htmlspecialchars($tax); ?>">
+            <input type="hidden" id="final_amount" value="<?php echo htmlspecialchars($final); ?>">
+
+            <!-- <div class="checkout-form-element">
                 <label for="name">Full Name</label>
                 <input type="text" id="name" class="input-checkout-element" required />
             </div>
@@ -27,7 +41,7 @@
             <div class="checkout-form-element">
                 <label for="email">Email Address</label>
                 <input type="email" id="email" class="input-checkout-element" required />
-            </div>
+            </div> -->
 
             <div class="checkout-form-element">
                 <label for="card">Card Number</label>
@@ -52,4 +66,5 @@
 
     <script src='paymentpage.js'></script>
 </body>
+
 </html>
