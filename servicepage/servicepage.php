@@ -178,18 +178,46 @@ if ($serviceId) {
             <section class="reviews-section">
                 <h3 class="reviews-title">Reviews</h3>
 
-                <div class="review-add-yours">
-                    <div id="star-rating" class="review-stars">
-                        <span class="your-star" data-value="1"><img src="../images/star-filled-light-grey.png"></span>
-                        <span class="your-star" data-value="2"><img src="../images/star-filled-light-grey.png"></span>
-                        <span class="your-star" data-value="3"><img src="../images/star-filled-light-grey.png"></span>
-                        <span class="your-star" data-value="4"><img src="../images/star-filled-light-grey.png"></span>
-                        <span class="your-star" data-value="5"><img src="../images/star-filled-light-grey.png"></span>
-                    </div>
 
-                    <textarea id="reviewInput" class="review-input" placeholder="Write your review..."></textarea>
-                    <button id="submitReviewButton" class="submit-button">Send Review</button>
-                </div>
+                <?php
+                //AND status_ = 2 talvez use isto na query depende se conseguir
+                $canReview = false;
+                if ($currentUserId) {
+                    $reviewCheckStmt = $db->prepare('
+                    SELECT id_ FROM service_requests
+                    WHERE user_id = :user_id AND service_id = :service_id
+                    LIMIT 1');
+
+                    $reviewCheckStmt->execute([
+                        ':user_id' => $currentUserId,
+                        ':service_id' => $serviceId
+                    ]);
+                    $canReview = $reviewCheckStmt->fetch() !== false;
+                }
+                ?>
+
+
+
+
+                <?php if ($canReview): ?>
+                    <form class="review-add-yours" method="post" action="submit_review.php">
+                        <input type="hidden" name="service_id" value="<?php echo htmlspecialchars($serviceId); ?>">
+                        <div id="star-rating" class="review-stars">
+                            <?php for ($i = 1; $i <= 5; $i++): ?>
+                                <label class="your-star">
+                                    <input type="radio" name="review_rating" value="<?php echo $i; ?>" style="display:none;">
+                                    <img src="../images/star-filled-light-grey.png" style="cursor:pointer;">
+                                </label>
+                            <?php endfor; ?>
+                        </div>
+                        <textarea name="review_text" class="review-input" placeholder="Write your review..."></textarea>
+                        <button type="submit" class="submit-button">Send Review</button>
+                    </form>
+                <?php else: ?>
+                    <div class="review-add-yours">
+                        <p>You can only review after purchasing</p>
+                    </div>
+                <?php endif; ?>
 
 
                 <?php foreach ($reviews as $review): ?>

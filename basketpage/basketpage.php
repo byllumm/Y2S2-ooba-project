@@ -104,8 +104,8 @@ $total = $subtotal + $tax;
                     <button class="payment-button"
                     data-total="<?php echo number_format($subtotal, 2, '.', ''); ?>"
                     data-tax="<?php echo number_format($tax, 2, '.', ''); ?>"
-                    data-final="<?php echo number_format($total, 2, '.', ''); ?>"> >
-                        <span class="payment-text">Continue with payment</span>
+                    data-final="<?php echo number_format($total, 2, '.', ''); ?>">
+                        <span class="payment-text"> Continue with payment</span>
                         <span class="payment-arrow material-symbols-rounded">arrow_forward_ios</span>
                     </button>
                 </section>

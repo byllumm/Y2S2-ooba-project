@@ -49,7 +49,7 @@ CREATE TABLE service_requests (
     service_id INTEGER NOT NULL,
     transaction_id INTEGER NOT NULL,
     custom_description TEXT,        -- client specific instructions
-    status_ INTEGER DEFAULT 0,      -- 0: pending, 1: in_progress, 2: completed, 3: removed
+    status_ INTEGER DEFAULT 0,      -- 0: pending, 1: in_progress, 2: completed
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id_),
     FOREIGN KEY (service_id) REFERENCES services(id_),
