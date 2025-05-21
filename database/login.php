@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['username'] = $user['username_'];
             $_SESSION['name'] = $user['name_'];
             $_SESSION['is_admin'] = $user['is_admin'];
+             $_SESSION['profile_picture'] = $user['profile_picture'];
 
             echo json_encode(['success' => true, 'message' => 'Logged in successfully!']);
             exit();

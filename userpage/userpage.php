@@ -7,6 +7,66 @@ $db = getDatabaseConnection();
 $openChat = isset($_GET['open_chat']) && $_GET['open_chat'] == '1';
 $chatServiceId = $_GET['service_id'] ?? null;
 $chatFreelancerId = $_GET['freelancer_id'] ?? null;
+
+$userId = $_SESSION['id'];
+
+//My Services
+$myServicesStmt = $db->prepare('
+    SELECT 
+        s.*, 
+        COALESCE(AVG(r.rating_), 0) AS avg_rating, 
+        COUNT(r.id_) AS review_count
+    FROM services s
+    LEFT JOIN service_requests sr ON sr.service_id = s.id_
+    LEFT JOIN reviews r ON r.service_request_id = sr.id_
+    WHERE s.user_id = ?
+    GROUP BY s.id_
+');
+$myServicesStmt->execute([$userId]);
+$myServices = $myServicesStmt->fetchAll(PDO::FETCH_ASSOC);
+
+//To Do (status = 0)
+$toDoStmt = $db->prepare('
+    SELECT sr.*, s.title_, s.description_, s.media_url, s.price_, u.name_ AS client_name, u.profile_picture AS client_image
+    FROM service_requests AS sr
+    JOIN services AS s ON sr.service_id = s.id_
+    JOIN users u ON sr.user_id = u.id_
+    WHERE s.user_id = ? AND sr.status_ = 0
+');
+$toDoStmt->execute([$userId]);
+$toDoServices = $toDoStmt->fetchAll(PDO::FETCH_ASSOC);
+
+//To Receive
+$toReceiveStmt = $db->prepare('
+    SELECT 
+        sr.*, 
+        s.title_, 
+        s.description_, 
+        s.media_url, 
+        s.price_, 
+        u.name_ AS freelancer_name, 
+        u.profile_picture AS freelancer_image,
+        COALESCE(AVG(r.rating_), 0) AS avg_rating,
+        COUNT(r.id_) AS review_count
+    FROM service_requests AS sr
+    JOIN services AS s ON sr.service_id = s.id_
+    JOIN users u ON s.user_id = u.id_
+    LEFT JOIN service_requests sr2 ON sr2.service_id = s.id_
+    LEFT JOIN reviews r ON r.service_request_id = sr2.id_
+    WHERE sr.user_id = ?
+    GROUP BY sr.id_
+');
+$toReceiveStmt->execute([$userId]);
+$toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
+$toReceiveStmt->execute([$userId]);
+$toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
+
+
+
+
+
+
+
 ?>
 
 <!DOCTYPE html>
@@ -85,104 +145,98 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
                     <section class="my-user-services" id="myservices">
                         <button class="create-new-service-button" id="openCreateServiceBtn">&plus; Create new service</button>
                         <div class="my-services-container">
-                            <div class="my-service-item">
-                                <a href="#" class="my-service-link">
-                                    <div class="my-service-image-container">
-                                        <img src="../images/featured-2.png" class="my-service-image">
-                                    </div>
-                                </a>
-
-                                <div class="my-service-info">
-                                    <div class="my-user-info">
-                                        <span class="my-user-by">by</span>
-                                        <a href="#" class="my-user-link">
-                                            <img src="../images/default-user-image.png" class="my-user-image">
-                                            <span class="my-user-name">Louis Pasteur</span>
-                                        </a>
-                                    </div>
-
-                                    <a href="#" class="my-service-link">
-                                        <h3 class="my-service-item-title">Any website you want uau lorem ipsum e não sei mais o quê é mais fácil ser eu a escrever alguma coisa ou talvez não, não sei, I can make it using HTML and CSS</h3>
+                            <?php foreach ($myServices as $service): ?>
+                                <div class="my-service-item">
+                                    <a href="../servicepage/servicepage.php?id=<?php echo $service['id_']; ?>" class="my-service-link">
+                                        <div class="my-service-image-container">
+                                            <img src="<?php echo htmlspecialchars($service['media_url'] ?? '../images/default-user-image.png'); ?>" class="my-service-image">
+                                        </div>
                                     </a>
-
-                                    <div class="my-rating-info">
-                                        <img src="../images/star-filled-black.png" class="my-star-rating-image">
-                                        <span class="my-rating">4.0</span>
-                                        <span class="my-number-of-ratings">(15)</span>
+                                    <div class="my-service-info">
+                                        <div class="my-user-info">
+                                            <span class="my-user-by">by</span>
+                                            <a href="#" class="my-user-link">
+                                                <img src="<?php echo htmlspecialchars($_SESSION['profile_picture'] ?? '../images/default-user-image.png'); ?>" class="my-user-image">
+                                                <span class="my-user-name"><?php echo htmlspecialchars($_SESSION['name']); ?></span>
+                                            </a>
+                                        </div>
+                                        <a href="../servicepage/servicepage.php?id=<?php echo $service['id_']; ?>" class="my-service-link">
+                                            <h3 class="my-service-item-title"><?php echo htmlspecialchars($service['title_']); ?></h3>
+                                        </a>
+                                        <div class="my-rating-info">
+                                            <img src="../images/star-filled-black.png" class="my-star-rating-image">
+                                            <span class="my-rating"><?php echo round($service['avg_rating'], 2); ?></span>
+                                            <span class="my-number-of-ratings">(<?php echo $service['review_count']; ?>)</span>
+                                        </div>
+                                        <span class="my-service-price">€<?php echo htmlspecialchars($service['price_']); ?></span>
                                     </div>
-
-                                    <span class="my-service-price">€180</span>
                                 </div>
-                            </div>
+                            <?php endforeach; ?>
                         </div>
                     </section>
 
                     <section class="to-do-user-services" id="todo">
-                        <div class="to-do-service-item">
-                            <a href="#" class="to-do-service-link">
-                                <div class="to-do-service-image-container">
-                                    <img src="../images/featured-2.png" class="to-do-service-image">
-                                </div>
-                            </a>
-
-                            <div class="to-do-service-info">
-                                <div class="client-info">
-                                    <span class="client-for">for</span>
-                                    <a href="#" class="client-link">
-                                        <img src="../images/default-user-image.png" class="client-image">
-                                        <span class="client-name">Louis Pasteur</span>
-                                    </a>
-                                </div>
-
-                                <a href="#" class="to-do-service-link">
-                                    <h3 class="to-do-service-item-title">Any website you want uau incredible amazing sheesh i want to die why do i have to do this haaaaaaaa, I can make it using HTML and CSS</h3>
+                        <?php foreach ($toDoServices as $request): ?>
+                            <div class="to-do-service-item">
+                                <a href="../servicepage/servicepage.php?id=<?php echo $request['service_id']; ?>" class="to-do-service-link">
+                                    <div class="to-do-service-image-container">
+                                        <img src="<?php echo htmlspecialchars($request['media_url'] ?? '../images/default-user-image.png'); ?>" class="to-do-service-image">
+                                    </div>
                                 </a>
-
-                                <div class="to-do-service-completed">
-                                    <label class="to-do-completed-checkbox">
-                                        <input type="checkbox" name="custom" value="1">
-                                        <span class="checkmark"></span>
-                                        Completed
-                                    </label>
+                                <div class="to-do-service-info">
+                                    <div class="client-info">
+                                        <span class="client-for">for</span>
+                                        <a href="#" class="client-link">
+                                            <img src="<?php echo htmlspecialchars($request['client_image'] ?? '../images/default-user-image.png'); ?>" class="client-image">
+                                            <span class="client-name"><?php echo htmlspecialchars($request['client_name']); ?></span>
+                                        </a>
+                                    </div>
+                                    <a href="../servicepage/servicepage.php?id=<?php echo $request['service_id']; ?>" class="to-do-service-link">
+                                        <h3 class="to-do-service-item-title"><?php echo htmlspecialchars($request['title_']); ?></h3>
+                                    </a>
+                                    <div class="to-do-service-completed">
+                                        <label class="to-do-completed-checkbox">
+                                            <input type="checkbox" name="custom" value="1">
+                                            <span class="checkmark"></span>
+                                            Completed
+                                        </label>
+                                    </div>
+                                    <span class="to-do-service-price">€<?php echo htmlspecialchars($request['price_'] ?? ''); ?></span>
                                 </div>
-
-                                <span class="to-do-service-price">€180</span>
                             </div>
-                        </div>
+                        <?php endforeach; ?>
                     </section>
 
                     <section class="to-receive-user-services" id="toreceive">
-                        <div class="to-receive-service-item">
-                            <a href="#" class="to-receive-service-link">
-                                <div class="to-receive-service-image-container">
-                                    <img src="../images/featured-2.png" class="to-receive-service-image">
-                                </div>
-                            </a>
-
-                            <div class="to-receive-service-info">
-                                <div class="seller-info">
-                                    <span class="seller-by">by</span>
-                                    <a href="#" class="seller-link">
-                                        <img src="../images/default-user-image.png" class="seller-image">
-                                        <span class="seller-name">Louis Pasteur</span>
-                                    </a>
-                                </div>
-
-                                <a href="#" class="to-receive-service-link">
-                                    <h3 class="to-receive-service-item-title">Any website you want, I can make it using HTML and CSS</h3>
+                        <?php foreach ($toReceiveServices as $request): ?>
+                            <div class="to-receive-service-item">
+                                <a href="../servicepage/servicepage.php?id=<?php echo $request['service_id']; ?>" class="to-receive-service-link">
+                                    <div class="to-receive-service-image-container">
+                                        <img src="<?php echo htmlspecialchars($request['media_url'] ?? '../images/default-user-image.png'); ?>" class="to-receive-service-image">
+                                    </div>
                                 </a>
-
-                                <div class="to-receive-rating-info">
-                                    <img src="../images/star-filled-black.png" class="to-receive-star-rating-image">
-                                    <span class="to-receive-rating">4.0</span>
-                                    <span class="to-receive-number-of-ratings">(15)</span>
+                                <div class="to-receive-service-info">
+                                    <div class="seller-info">
+                                        <span class="seller-by">by</span>
+                                        <a href="#" class="seller-link">
+                                            <img src="<?php echo htmlspecialchars($request['freelancer_image'] ?? '../images/default-user-image.png'); ?>" class="seller-image">
+                                            <span class="seller-name"><?php echo htmlspecialchars($request['freelancer_name']); ?></span>
+                                        </a>
+                                    </div>
+                                    <a href="../servicepage/servicepage.php?id=<?php echo $request['service_id']; ?>" class="to-receive-service-link">
+                                        <h3 class="to-receive-service-item-title"><?php echo htmlspecialchars($request['title_']); ?></h3>
+                                    </a>
+                                    <div class="to-receive-rating-info">
+                                        <img src="../images/star-filled-black.png" class="to-receive-star-rating-image">
+                                        <span class="to-receive-rating"><?php echo round($request['avg_rating'], 2); ?></span>
+                                        <span class="to-receive-number-of-ratings">(<?php echo $request['review_count']; ?>)</span>
+                                    </div>
+                                    <span class="to-receive-service-price">€<?php echo htmlspecialchars($request['price_'] ?? ''); ?></span>
                                 </div>
-
-                                <span class="to-receive-service-price">€180</span>
                             </div>
-                        </div>
+                        <?php endforeach; ?>
                     </section>
-    
+
                     <section class="user-notifications" id="notifications" aria-live="polite">
                         <!-- Chats will be loaded here dynamically -->
                     </section>
@@ -216,7 +270,7 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
 
     </div>
 
-   <?php drawSignInUpPopups(); ?> 
+    <?php drawSignInUpPopups(); ?>
 
     <div class="edit-profile-popup">
         <button class="close-edit-profile-btn">&times;</button>
@@ -277,7 +331,7 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
                         <?php endforeach; ?>
                     </div>
                 </div>
-                <input type="hidden" id="new-service-category" name ="category_id" required>
+                <input type="hidden" id="new-service-category" name="category_id" required>
             </div>
 
             <div class="create-service-form-element">
@@ -297,7 +351,7 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
 
             <div class="create-service-form-element">
                 <label for="new-service-delivery-time">Delivery time</label>
-                <input type="number" id="new-service-delivery-time" name="delivery_time" min="1" step="1"required>
+                <input type="number" id="new-service-delivery-time" name="delivery_time" min="1" step="1" required>
             </div>
 
             <div class="create-service-form-element">
@@ -337,7 +391,7 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
                 <input type="text" name="name" required>
             </div>
             <div class="create-category-form-element">
-                <button class="finish-create-category-btn" type="submit">Elevate user to admin</button>
+                <button class="finish-create-category-btn" type="submit">Create Category</button>
             </div>
         </form>
     </div>
