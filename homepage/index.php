@@ -90,12 +90,9 @@ session_start();
                             </a>
                             <div class="user-info">
                                 <span class="user-by">by</span>
-                                <a href="#" class="user-link">
-                                    <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                                    <span class="user-name"><?php echo htmlspecialchars($service['name_']); ?></span>
-                                </a>
+                                <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
+                                <span class="user-name"><?php echo htmlspecialchars($service['name_']); ?></span>                            </div>
                             </div>
-                        </div>
                     <?php endforeach; ?>
                 </div>
             </section>

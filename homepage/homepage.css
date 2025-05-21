@@ -1,7 +1,12 @@
+main {
+    margin: 0 8em;
+    padding: 0;
+}
+
 .search-wrapper {
     display: flex;
     justify-content: center;
-    padding: 4em 8em;
+    padding: 4em 0;
     width: 100%;
     max-width: 100%;
 }
@@ -9,7 +14,6 @@
 .search-container {
     position: relative;
     width: 100%;
-    max-width: calc(100vw - 16em);
 }
 
 .search-bar {
@@ -51,14 +55,13 @@
 .categories-title {
     font-size: 3em;
     font-weight: 600;
-    padding: 0 2.5em;
     color: #FFFFFF;
 }
 
 .categories-slider {
     background-color: #444444;
     padding: 2em 3em 5em 3em;
-    margin: 1em 6em;
+    margin-top: 1.5em;
     border-radius: 1em;
     position: relative;
 }
@@ -149,13 +152,12 @@
 .featured-title{
     font-size: 3em;
     font-weight: 600;
-    padding: 0 2.5em;
     margin-top: 3em;
     color: #FFFFFF;
 }
 
 .featured-container {
-    margin: 1em 6em;
+    margin: 1em 3em 1em 2.5em;
     border-radius: 1em;
     display: flex;
     gap: 1.5em;
@@ -173,8 +175,8 @@
     background-color: #d9d9d9;
     border-radius: 1em;
     padding: 1.5em;
-    width: 25em;
-    height: 34em;
+    min-width: 24em;
+    height: 32em;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -182,9 +184,9 @@
 }
 
 .featured-image {
-    width: 20em;
+    width: 100%;
     height: 15em;
-    overflow: hidden;
+    object-fit: cover;
     border-radius: 1em;
 }
 
@@ -198,7 +200,6 @@
     font-size: 1.5em;
     font-weight: 400;
     margin-top: 1em;
-    margin-bottom: 2em;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     line-clamp: 2;
@@ -216,10 +217,8 @@
 .user-info {
     display: flex;
     margin-top: auto;
-}
-
-.user-link {
-    text-decoration: none;
+    align-items: center;
+    gap: 0.5em;
 }
 
 .user-by {
@@ -242,19 +241,14 @@
     font-weight: 700;
     color: #000000;
     display: inline-block;
-    transform: translateY(-0.5em);
     transition: text-decoration 0.2s ease;
-}
-
-.user-name:hover {
-    text-decoration: underline;
 }
 
 .featured-arrows {
     position: absolute;
     top: 60%;
-    left: 3em;
-    right: 2em;
+    left: 0em;
+    right: 0em;
     display: flex;
     justify-content: space-between;
     padding: 0 0.5em;
@@ -289,7 +283,7 @@
 }
 
 .join-invite-section {
-    margin: 3em 2em 3em 2em;
+    margin: 3em 0;
     padding: 2em;
     text-align: center;
     align-items: center;
@@ -318,4 +312,28 @@
 .join-now-button:hover {
     transform: scale(1.05);
     box-shadow: 0.5em 0.5em 0.5em 0.5em rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 700px) {
+    main {
+        margin: 0 3em;
+    }
+
+    .featured-box {
+        min-width: 12em;
+        height: 24em;
+    }
+
+    .featured-image {
+        height: 8em;
+    }
+
+    .featured-backwards-button span,
+    .featured-forward-button span {
+        font-size: 0.5em;
+    }
+
+    .join-invite-section {
+        font-size: 2.5em;
+    }
 }
