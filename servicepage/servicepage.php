@@ -12,6 +12,7 @@ if ($serviceId) {
         '
         SELECT 
             services.title_, 
+            services.avg_rating AS rating,
             categories.name_ AS category_name, 
             services.description_, 
             services.price_, 
@@ -36,7 +37,7 @@ if ($serviceId) {
     $freelancerId = $service['freelancer_id'];
 
 
-    // Fetch service media
+    // Fetch media
     $mediaStmt = $db->prepare('SELECT media_url FROM service_media WHERE service_id = :id');
     $mediaStmt->bindParam(':id', $serviceId, PDO::PARAM_INT);
     $mediaStmt->execute();
@@ -87,25 +88,6 @@ if ($serviceId) {
 
         <?php drawHeader(); ?>
         <main>
-            <section class="categories-section">
-                <button class="categories-backwards-button" type="button">
-                    <span class="material-symbols-rounded">arrow_back_ios</span>
-                </button>
-                <button class="categories-forward-button" type="button">
-                    <span class="material-symbols-rounded">arrow_forward_ios</span>
-                </button>
-
-                <?php
-                $stmt = $db->query('SELECT name_ FROM categories');
-                $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                ?>
-                <div class="categories-container">
-                    <?php foreach ($categories as $category): ?>
-                        <div class="category-box">
-                            <a href="#"><?php echo htmlspecialchars($category['name_']) ?></a>
-                        </div>
-                    <?php endforeach; ?>
-            </section>
 
             <section class="service-header-info">
                 <h3 class="service-category"><?php echo htmlspecialchars($service['category_name']); ?></h3>
@@ -165,7 +147,7 @@ if ($serviceId) {
                         <span class="freelancer-name"><?php echo htmlspecialchars($service['freelancer_name']); ?></span>
                         <div class="personal-rating-info">
                             <img src="../images/star-filled-lightest-grey.png" alt="Star Rating" class="star-rating-image">
-                            <span class="rating">4.7</span>
+                            <span class="rating"><?php echo round(htmlspecialchars($service['rating']), 2); ?></span>
                         </div>
                     </div>
                 </div>
@@ -182,22 +164,35 @@ if ($serviceId) {
                 <?php
                 //AND status_ = 2 talvez use isto na query depende se conseguir
                 $canReview = false;
+                $hasReviewed = false;
+                $hasPurchased = false;
                 if ($currentUserId) {
-                    $reviewCheckStmt = $db->prepare('
-                    SELECT id_ FROM service_requests
-                    WHERE user_id = :user_id AND service_id = :service_id
-                    LIMIT 1');
-
-                    $reviewCheckStmt->execute([
+                    $purchaseCheck = $db->prepare('
+                SELECT sr.id_ 
+                FROM service_requests sr
+                WHERE sr.user_id = :user_id AND sr.service_id = :service_id
+                LIMIT 1');
+                    $purchaseCheck->execute([
                         ':user_id' => $currentUserId,
                         ':service_id' => $serviceId
                     ]);
-                    $canReview = $reviewCheckStmt->fetch() !== false;
+                    $hasPurchased = $purchaseCheck->fetch() !== false;
+
+                    $alreadyReviewed = $db->prepare('
+                    SELECT r.id_
+                    FROM reviews r
+                    JOIN service_requests sr ON r.service_request_id = sr.id_
+                    WHERE sr.user_id = :user_id AND sr.service_id = :service_id
+                    LIMIT 1');
+                    $alreadyReviewed->execute([
+                        ':user_id' => $currentUserId,
+                        ':service_id' => $serviceId
+                    ]);
+                    $hasReviewed = $alreadyReviewed->fetch() !== false;
+
+                    $canReview = $hasPurchased && !$hasReviewed;
                 }
                 ?>
-
-
-
 
                 <?php if ($canReview): ?>
                     <form class="review-add-yours" method="post" action="submit_review.php">
@@ -205,17 +200,21 @@ if ($serviceId) {
                         <div id="star-rating" class="review-stars">
                             <?php for ($i = 1; $i <= 5; $i++): ?>
                                 <label class="your-star">
-                                    <input type="radio" name="review_rating" value="<?php echo $i; ?>" style="display:none;">
+                                    <input type="radio" name="review_rating" value="<?php echo $i; ?>" style="display:none;" required>
                                     <img src="../images/star-filled-light-grey.png" style="cursor:pointer;">
                                 </label>
                             <?php endfor; ?>
                         </div>
-                        <textarea name="review_text" class="review-input" placeholder="Write your review..."></textarea>
+                        <textarea name="review_text" class="review-input" placeholder="Write your review..." required></textarea>
                         <button type="submit" class="submit-button">Send Review</button>
                     </form>
+                <?php elseif($hasReviewed): ?>
+                    <div class="review-add-yours">
+                        <p>You can only review once</p>
+                    </div>
                 <?php else: ?>
                     <div class="review-add-yours">
-                        <p>You can only review after purchasing</p>
+                        <p>You can only review after purchasing </p>
                     </div>
                 <?php endif; ?>
 
