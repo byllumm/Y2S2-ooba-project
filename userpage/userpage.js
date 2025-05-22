@@ -6,6 +6,11 @@ const notificationsSection = document.getElementById("notifications");
 const iconInactive = document.getElementById("icon-inactive");
 const iconActive = document.getElementById("icon-active");
 
+
+//Blobar variables for chat
+let currentChatServiceId = null;
+let currentChatOtherUserId = null;
+
 function showSection(sectionToShow) {
     myservicesSection.style.display = "none";
     todoSection.style.display = "none";
@@ -16,7 +21,7 @@ function showSection(sectionToShow) {
 }
 
 function updateNotificationIcon(isNotificationsVisible) {
-    if(isNotificationsVisible) {
+    if (isNotificationsVisible) {
         iconInactive.style.display = "none";
         iconActive.style.display = "inline";
     }
@@ -82,43 +87,44 @@ window.addEventListener('DOMContentLoaded', () => {
     const sendBtn = document.getElementById('sendMessageBtn');
     if (sendBtn) {
         sendBtn.addEventListener('click', () => {
-        const messageInput = document.getElementById('messageInput');
-        const message = messageInput.value.trim();
-        if (!message) return alert('Please type a message.');
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            if (!message) return alert('Please type a message.');
 
-        sendMessage(serviceId, freelancerId, message);
+            sendMessage(currentChatServiceId, currentChatOtherUserId, message);
         });
     }
 });
 
-function openChatWithFreelancer(serviceId, freelancerId, currentUserId) {
+function openChatWithFreelancer(serviceId, otherUserId, currentUserId) {
+    currentChatServiceId = serviceId;
+    currentChatOtherUserId = otherUserId;
     document.getElementById('chatScreen').style.display = 'block';
     const rightSideInitial = document.getElementById('rightSideInitial');
     if (rightSideInitial) rightSideInitial.style.display = 'none';
-    
 
-    fetch(`load_chat.php?service_id=${serviceId}&freelancer_id=${freelancerId}&current_user_id=${currentUserId}`)
+    fetch(`load_chat.php?service_id=${serviceId}&freelancer_id=${otherUserId}&current_user_id=${currentUserId}`)
         .then(res => res.json())
         .then(data => {
-        if (data.error) {
-            console.error('Error loading chat:', data.error);
-            return;
-        }
+            if (data.error) {
+                console.error('Error loading chat:', data.error);
+                return;
+            }
 
-        const freelancerPicEl = document.getElementById('freelancerProfilePic');
-        const freelancerNameEl = document.getElementById('freelancerName');
-        const serviceTitleEl = document.getElementById('chatServiceTitle');
+            const freelancerPicEl = document.getElementById('freelancerProfilePic');
+            const freelancerNameEl = document.getElementById('freelancerName');
+            const serviceTitleEl = document.getElementById('chatServiceTitle');
 
-        if(data.freelancer && data.freelancer.profile_picture) {
-            freelancerPicEl.src = data.freelancer.profile_picture;
-        } else {
-            freelancerPicEl.src = '../images/default-user-image.png';
-        }
+            if (data.freelancer && data.freelancer.profile_picture) {
+                freelancerPicEl.src = data.freelancer.profile_picture;
+            } else {
+                freelancerPicEl.src = '../images/default-user-image.png';
+            }
 
-        freelancerNameEl.textContent = data.freelancer?.name || 'Freelancer Name';
-        serviceTitleEl.textContent = data.service?.title || 'Service Title';
+            freelancerNameEl.textContent = data.freelancer?.name || 'Freelancer Name';
+            serviceTitleEl.textContent = data.service?.title || 'Service Title';
 
-        const chatMessagesDiv = document.getElementById('chatMessages');
+            const chatMessagesDiv = document.getElementById('chatMessages');
             chatMessagesDiv.innerHTML = '';
 
             data.messages.forEach(msg => {
@@ -138,35 +144,37 @@ function openChatWithFreelancer(serviceId, freelancerId, currentUserId) {
 }
 
 function sendMessage(serviceId, otherUserId, message) {
-  fetch('/userpage/send_message.php', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      service_id: serviceId,
-      other_user_id: otherUserId,
-      message: message,
-    }),
-    credentials: 'include'
-  })
-  .then(response => response.json())
-  .then(data => {
-    if (data.success) {
-        const chatMessagesDiv = document.getElementById('chatMessages');
-        renderMessage(chatMessagesDiv, message, new Date(), true);
-        const messageInput = document.getElementById('messageInput');
-        messageInput.value = '';
-        messageInput.focus();
-    } 
-    else {
-      alert(data.error || 'Could not send a message, please try again later.');
-    }
-  })
-  .catch(err => {
-    console.error('Error sending message:', err);
-    alert('Could not send a message, please try again later.');
-  });
+    console.log('Sending message:', { serviceId, otherUserId, message }); // Debug log
+    fetch('send_message.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            service_id: serviceId,
+            other_user_id: otherUserId,
+            message: message,
+        }),
+        credentials: 'include'
+    })
+        .then(response => response.json())
+        .then(data => {
+            console.log('Send message response:', data); // Debug log
+            if (data.success) {
+                const chatMessagesDiv = document.getElementById('chatMessages');
+                renderMessage(chatMessagesDiv, message, new Date(), true);
+                const messageInput = document.getElementById('messageInput');
+                messageInput.value = '';
+                messageInput.focus();
+            }
+            else {
+                alert((data.error || 'Could not send a message, please try again later.') + (data.debug ? '\nDebug: ' + JSON.stringify(data.debug) : ''));
+            }
+        })
+        .catch(err => {
+            console.error('Error sending message:', err);
+            alert('Could not send a message, please try again later.');
+        });
 }
 
 function renderMessage(container, text, time, isSender) {
@@ -221,32 +229,34 @@ function renderChatPreviews(notifications) {
         chatPreview.className = 'chatlist-preview';
 
         chatPreview.innerHTML = `
-            <img src="${item.profile_picture || '../images/default-user-image.png'}" alt="${item.freelancer_name}" class="other-user-img" />
+            <img src="${item.profile_picture || '../images/default-user-image.png'}" alt="${item.other_user_name}" class="other-user-img" />
             <div class="chatlist-preview-info">
                 <p class='chatlist-service-title'>${item.service_title}</p>
-                <span class='other-user-name'>${item.freelancer_name}</span>
+                <span class='other-user-name'>${item.other_user_name}</span>
                 <p class='other-last-message'>${item.last_message}</p>
             </div>
         `;
 
         chatPreview.dataset.serviceId = item.service_id;
-        chatPreview.dataset.freelancerId = item.freelancer_id;
+        chatPreview.dataset.freelancerId = item.other_user_id;
 
-        chatPreview.addEventListener('click', () => {
-            const serviceId = parseInt(item.service_id, 10);
-            const freelancerId = parseInt(item.freelancer_id, 10);
+       chatPreview.addEventListener('click', () => {
+    const serviceId = parseInt(item.service_id, 10);
+    const otherUserId = parseInt(item.other_user_id, 10);
+    const currentUserId = window.currentUserId || parseInt(document.body.dataset.currentUserId, 10);
 
-            const currentUserId = window.currentUserId || parseInt(document.body.dataset.currentUserId, 10);
-            
-            const url = new URL(window.location);
-            url.searchParams.set('open_chat', '1');
-            url.searchParams.set('service_id', serviceId);
-            url.searchParams.set('freelancer_id', freelancerId);
-            url.searchParams.set('current_user_id', currentUserId);
-            history.replaceState(null, '', url.toString());
+    // Ensure freelancerId is set for the URL (for navigation/bookmarks)
+    const freelancerId = otherUserId;
 
-            openChatWithFreelancer(serviceId, freelancerId, currentUserId);
-        });
+    const url = new URL(window.location);
+    url.searchParams.set('open_chat', '1');
+    url.searchParams.set('service_id', serviceId);
+    url.searchParams.set('freelancer_id', freelancerId);
+    url.searchParams.set('current_user_id', currentUserId);
+    history.replaceState(null, '', url.toString());
+
+    openChatWithFreelancer(serviceId, otherUserId, currentUserId);
+});
 
         container.appendChild(chatPreview);
     });
@@ -254,36 +264,36 @@ function renderChatPreviews(notifications) {
 
 function formatTime(time) {
     const now = new Date();
-    const msgTime = new Date(time).getTime();
+    const msgTime = new Date(time);
     const diff = now - msgTime;
-    
+
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const msgDay = new Date(msgTime.getFullYear(), msgTime.getMonth(), msgTime.getDate());
-    
+
     if (diff < 60000) return 'Just now';
     if (diff < 3600000) return `${Math.floor(diff / 60000)}m ago`;
     if (msgDay.getTime() === today.getTime()) {
         return msgTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
     if (diff < 604800000) return msgTime.toLocaleDateString([], { weekday: 'short' });
-    
+
     return msgTime.toLocaleDateString([], { day: '2-digit', month: '2-digit' });
 }
 
 
 function scrollToBottom(element) {
-  element.scrollTop = element.scrollHeight;
+    element.scrollTop = element.scrollHeight;
 }
 
 function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
 }
 
 document.getElementById('closeChatBtn').addEventListener('click', function () {
     document.getElementById('chatScreen').style.display = 'none';
-    
+
     const rightSideInitial = document.getElementById('rightSideInitial');
     if (rightSideInitial) rightSideInitial.style.display = 'block';
 
@@ -300,20 +310,20 @@ document.getElementById('closeChatBtn').addEventListener('click', function () {
 // Description auto-resizing
 function autoResizeTextareas() {
     const textAreas = document.querySelectorAll(".description-resizable");
-    
+
     textAreas.forEach(textArea => {
         if (textArea.dataset.autoresizeAttached === "true") return;
-        
+
         textArea.addEventListener("input", () => {
             textArea.style.height = "auto";
             textArea.style.height = textArea.scrollHeight + "px";
         });
-        
+
         // Initial height in case of prefilled content
         textArea.style.height = "auto";
         textArea.style.height = textArea.scrollHeight + "px";
-  
-      textArea.dataset.autoresizeAttached = "true";
+
+        textArea.dataset.autoresizeAttached = "true";
     });
 }
 
@@ -322,12 +332,12 @@ const togglePasswordBtn = document.querySelector(".toggle-password");
 
 togglePasswordBtn.addEventListener("click", () => {
     const input = togglePasswordBtn.previousElementSibling;
-      
+
     if (input.type === "password") {
         input.type = "text";
         togglePasswordBtn.textContent = "visibility"; // open eye
     }
-      
+
     else {
         input.type = "password";
         togglePasswordBtn.textContent = "visibility_off"; // closed eye
@@ -353,7 +363,7 @@ function closePopup(popupElement, form) {
     });
 }
 
-openEditProfileBtn.addEventListener("click", function() {
+openEditProfileBtn.addEventListener("click", function () {
     editProfilePopup.classList.add("active");
     content.classList.add("blur-background");
     autoResizeTextareas();
@@ -371,13 +381,13 @@ const categoryOption = document.querySelectorAll(".category-option");
 const categoryBoxPlaceholder = document.querySelector(".select-category-placeholder");
 const chosenCategory = document.getElementById("new-service-category");
 
-chooseCategoryBox.addEventListener("click", function() {
+chooseCategoryBox.addEventListener("click", function () {
     chooseCategoryWrapper.classList.toggle("open");
 });
 
-categoryOption.forEach( function(option) {
+categoryOption.forEach(function (option) {
 
-    option.addEventListener("click", function() {
+    option.addEventListener("click", function () {
         const value = this.dataset.value;
         categoryBoxPlaceholder.textContent = this.textContent;
         chosenCategory.value = value;
@@ -388,10 +398,10 @@ categoryOption.forEach( function(option) {
 // Force price to have two decimals only
 const priceInput = document.getElementById("new-service-price");
 
-priceInput.addEventListener("blur", function() {
+priceInput.addEventListener("blur", function () {
     let value = parseFloat(priceInput.value);
 
-    if(!isNaN(value)) {
+    if (!isNaN(value)) {
         priceInput.value = value.toFixed(2);
     }
 
@@ -407,7 +417,7 @@ const closeCreateServiceBtn = document.querySelector(".close-create-service-btn"
 const createServicePopup = document.querySelector(".create-service-popup");
 const createServiceForm = document.querySelector(".create-service-form");
 
-openCreateServiceBtn.addEventListener("click", function() {
+openCreateServiceBtn.addEventListener("click", function () {
     createServicePopup.classList.add("active");
     content.classList.add("blur-background");
     autoResizeTextareas();
@@ -423,7 +433,7 @@ const closeElevateUserBtn = document.querySelector(".close-elevate-user-btn")
 const elevateUserPopup = document.querySelector(".elevate-user-popup");
 const elevateUserForm = document.querySelector(".elevate-user-form");
 
-openElevateUserBtn.addEventListener("click", function() {
+openElevateUserBtn.addEventListener("click", function () {
     elevateUserPopup.classList.add("active");
     content.classList.add("blur-background");
 });
@@ -438,7 +448,7 @@ const closeCreateCategoryBtn = document.querySelector(".close-create-category-bt
 const createCategoryPopup = document.querySelector(".create-category-popup");
 const createCategoryForm = document.querySelector(".create-category-form");
 
-openCreateCategoryBtn.addEventListener("click", function() {
+openCreateCategoryBtn.addEventListener("click", function () {
     createCategoryPopup.classList.add("active");
     content.classList.add("blur-background");
 });
@@ -448,9 +458,9 @@ closeCreateCategoryBtn.addEventListener("click", () => {
 })
 
 //Set service as completed
-document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.to-do-completed-checkbox-input').forEach(function(checkbox) {
-        checkbox.addEventListener('change', function() {
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.to-do-completed-checkbox-input').forEach(function (checkbox) {
+        checkbox.addEventListener('change', function () {
             if (this.checked) {
                 const requestId = this.dataset.requestId;
                 fetch('update_status.php', {
@@ -458,19 +468,19 @@ document.addEventListener('DOMContentLoaded', function() {
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: 'request_id=' + encodeURIComponent(requestId)
                 })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        this.disabled = true;
-                    } else {
-                        alert(data.error || 'Failed to update status.');
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            this.disabled = true;
+                        } else {
+                            alert(data.error || 'Failed to update status.');
+                            this.checked = false;
+                        }
+                    })
+                    .catch(() => {
+                        alert('Failed to update status.');
                         this.checked = false;
-                    }
-                })
-                .catch(() => {
-                    alert('Failed to update status.');
-                    this.checked = false;
-                });
+                    });
             }
         });
     });
