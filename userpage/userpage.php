@@ -53,7 +53,7 @@ $toReceiveStmt = $db->prepare('
     JOIN users u ON s.user_id = u.id_
     LEFT JOIN service_requests sr2 ON sr2.service_id = s.id_
     LEFT JOIN reviews r ON r.service_request_id = sr2.id_
-    WHERE sr.user_id = ?
+    WHERE sr.user_id = ? AND sr.status_ != 2
     GROUP BY sr.id_
 ');
 $toReceiveStmt->execute([$userId]);
@@ -196,7 +196,7 @@ $toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
                                     </a>
                                     <div class="to-do-service-completed">
                                         <label class="to-do-completed-checkbox">
-                                            <input type="checkbox" name="custom" value="1">
+                                            <input type="checkbox" class="to-do-completed-checkbox-input" data-request-id="<?php echo $request['id_']; ?>" <?php if($request['status_'] == 2) echo 'checked disabled'; ?>>
                                             <span class="checkmark"></span>
                                             Completed
                                         </label>

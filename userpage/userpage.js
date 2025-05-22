@@ -446,3 +446,33 @@ openCreateCategoryBtn.addEventListener("click", function() {
 closeCreateCategoryBtn.addEventListener("click", () => {
     closePopup(createCategoryPopup, createCategoryForm);
 })
+
+//Set service as completed
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.to-do-completed-checkbox-input').forEach(function(checkbox) {
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                const requestId = this.dataset.requestId;
+                fetch('update_status.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: 'request_id=' + encodeURIComponent(requestId)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        this.disabled = true;
+                    } else {
+                        alert(data.error || 'Failed to update status.');
+                        this.checked = false;
+                    }
+                })
+                .catch(() => {
+                    alert('Failed to update status.');
+                    this.checked = false;
+                });
+            }
+        });
+    });
+});
+
