@@ -657,7 +657,8 @@ button.to-receive-button:hover {
 .edit-profile-popup,
 .create-service-popup,
 .elevate-user-popup,
-.create-category-popup {
+.create-category-popup,
+.edit-service-popup {
     background-color: #D7D0D0;
     position: fixed;
     max-height: 90vh;
@@ -676,7 +677,8 @@ button.to-receive-button:hover {
 .edit-profile-popup.active,
 .create-service-popup.active,
 .elevate-user-popup.active,
-.create-category-popup.active {
+.create-category-popup.active,
+.edit-service-popup.active {
     top: 50%;
     opacity: 1;
     transform: translate(-50%, -50%);
@@ -886,4 +888,33 @@ button.to-receive-button:hover {
     .notifications-button {
         margin-bottom: 0;
     }
+}
+
+.my-service-item {
+    position: relative;
+}
+
+.edit-service-btn {
+    position: absolute;
+    bottom: 1em;
+    right: 1em;
+    background: #2A6FC3;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 2.5em;
+    height: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 2;
+    transition: background 0.2s;
+}
+.edit-service-btn:hover {
+    background: #34496B;
+}
+.edit-service-btn .material-symbols-rounded {
+    font-size: 1.5em;
 }

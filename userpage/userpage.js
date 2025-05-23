@@ -531,5 +531,81 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+    const editPopup = document.querySelector('.edit-service-popup');
+    const closeEditBtn = document.querySelector('.close-edit-service-btn');
+    const editForm = document.querySelector('.edit-service-form');
+    const content = document.getElementById("mainContent");
 
+    document.querySelectorAll('.edit-service-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const serviceId = this.dataset.serviceId;
+            // Fetch service data via AJAX
+            fetch(`../database/get-service.php?id=${serviceId}`)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('edit-service-id').value = data.id_;
+                    document.getElementById('edit-service-title').value = data.title_;
+                    document.getElementById('edit-service-description').value = data.description_;
+                    document.getElementById('edit-service-price').value = data.price_;
+                    document.getElementById('edit-service-delivery-time').value = data.delivery_time;
+                });
+            editPopup.classList.add('active');
+            content.classList.add('blur-background');
+        });
+    });
+
+    if (closeEditBtn) {
+        closeEditBtn.addEventListener('click', function() {
+            editPopup.classList.remove('active');
+            content.classList.remove('blur-background');
+            editForm.reset();
+        });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    // Multiple unique media selection for edit service
+    const editMediaInput = document.getElementById("edit-media-upload");
+    const editMediaPreview = document.getElementById("edit-media-preview");
+    let selectedEditMediaFiles = [];
+
+    if (editMediaInput && editMediaPreview) {
+        editMediaInput.addEventListener("change", function (e) {
+            const files = Array.from(e.target.files);
+
+            files.forEach(file => {
+                const exists = selectedEditMediaFiles.some(f => f.name === file.name && f.size === file.size);
+                if (!exists) {
+                    selectedEditMediaFiles.push(file);
+                }
+            });
+
+            updateEditMediaInput();
+        });
+
+        function updateEditMediaInput() {
+            // Update the input's FileList to match selectedEditMediaFiles
+            const dataTransfer = new DataTransfer();
+            selectedEditMediaFiles.forEach(file => dataTransfer.items.add(file));
+            editMediaInput.files = dataTransfer.files;
+
+            // Update preview
+            editMediaPreview.innerHTML = "";
+            selectedEditMediaFiles.forEach((file, idx) => {
+                const div = document.createElement("div");
+                div.textContent = file.name;
+                const removeBtn = document.createElement("button");
+                removeBtn.textContent = "Remove";
+                removeBtn.type = "button";
+                removeBtn.onclick = () => {
+                    selectedEditMediaFiles.splice(idx, 1);
+                    updateEditMediaInput();
+                };
+                div.appendChild(removeBtn);
+                editMediaPreview.appendChild(div);
+            });
+        }
+    }
+});
 

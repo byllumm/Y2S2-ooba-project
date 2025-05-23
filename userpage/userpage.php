@@ -170,6 +170,13 @@ $toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
                                         </div>
                                         <span class="my-service-price">€<?php echo htmlspecialchars($service['price_']); ?></span>
                                     </div>
+                                    <button
+                                        class="edit-service-btn"
+                                        data-service-id="<?php echo $service['id_']; ?>"
+                                        aria-label="Edit service"
+                                        type="button">
+                                        <span class="material-symbols-rounded">edit</span>
+                                    </button>
                                 </div>
                             <?php endforeach; ?>
                         </div>
@@ -196,7 +203,7 @@ $toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
                                     </a>
                                     <div class="to-do-service-completed">
                                         <label class="to-do-completed-checkbox">
-                                            <input type="checkbox" class="to-do-completed-checkbox-input" data-request-id="<?php echo $request['id_']; ?>" <?php if($request['status_'] == 2) echo 'checked disabled'; ?>>
+                                            <input type="checkbox" class="to-do-completed-checkbox-input" data-request-id="<?php echo $request['id_']; ?>" <?php if ($request['status_'] == 2) echo 'checked disabled'; ?>>
                                             <span class="checkmark"></span>
                                             Completed
                                         </label>
@@ -396,6 +403,44 @@ $toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </form>
     </div>
+
+
+<div class="edit-service-popup">
+    <button class="close-create-service-btn close-edit-service-btn" type="button">&times;</button>
+    <form class="edit-service-form" action="../database/edit-service.php" method="POST" enctype="multipart/form-data">
+        <input type="hidden" id="edit-service-id" name="service_id">
+        <div class="create-service-form-element">
+            <label for="edit-service-title">Title</label>
+            <input type="text" id="edit-service-title" name="title" required>
+        </div>
+        <div class="create-service-form-element">
+            <label for="edit-service-description">Description</label>
+            <textarea class="description-resizable" id="edit-service-description" name="description" required></textarea>
+        </div>
+        <div class="create-service-form-element">
+            <label for="edit-service-price">Price</label>
+            <input type="number" id="edit-service-price" min="0" step="0.01" name="price" required>
+        </div>
+        <div class="create-service-form-element">
+            <label for="edit-service-delivery-time">Delivery time</label>
+            <input type="number" id="edit-service-delivery-time" name="delivery_time" min="1" step="1" required>
+        </div>
+        <div class="create-service-form-element">
+            <label for="edit-service-thumbnail">Thumbnail</label>
+            <input type="file" id="edit-service-thumbnail" accept="image/*" name="thumbnail">
+        </div>
+        <div class="create-service-form-element">
+            <label for="edit-media-upload">Illustrative media</label>
+            <input type="file" id="edit-media-upload" name="media[]" accept="image/*,video/*" class="file-input" multiple>
+            <div id="edit-media-preview"></div>
+        </div>
+        <div class="create-new-service-form-element">
+            <button class="finish-create-service-btn finish-edit-service-btn" type="submit">Save changes</button>
+        </div>
+    </form>
+</div>
+
+
 
     <script src="userpage.js"></script>
     <script src="../common.js"></script>
