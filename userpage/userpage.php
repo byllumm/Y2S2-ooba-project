@@ -362,6 +362,7 @@ $toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
             <div class="create-service-form-element">
                 <label for="media-upload">Illustrative media</label>
                 <input type="file" id="new-service-media-upload" name="media[]" accept="image/*,video/*" class="file-input" multiple required>
+                <div id="media-preview"></div>
             </div>
 
             <div class="create-new-service-form-element">

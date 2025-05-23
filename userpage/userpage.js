@@ -486,3 +486,50 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 
+document.addEventListener('DOMContentLoaded', function () {
+    // Multiple unique media selection for create service
+    const mediaInput = document.getElementById("new-service-media-upload");
+    const mediaPreview = document.getElementById("media-preview");
+    let selectedMediaFiles = [];
+
+    if (mediaInput && mediaPreview) {
+        mediaInput.addEventListener("change", function (e) {
+            const files = Array.from(e.target.files);
+
+            files.forEach(file => {
+                const exists = selectedMediaFiles.some(f => f.name === file.name && f.size === file.size);
+                if (!exists) {
+                    selectedMediaFiles.push(file);
+                }
+            });
+
+            updateMediaInput();
+        });
+
+        function updateMediaInput() {
+            // Update the input's FileList to match selectedMediaFiles
+            const dataTransfer = new DataTransfer();
+            selectedMediaFiles.forEach(file => dataTransfer.items.add(file));
+            mediaInput.files = dataTransfer.files;
+
+            // Update preview
+            mediaPreview.innerHTML = "";
+            selectedMediaFiles.forEach((file, idx) => {
+                const div = document.createElement("div");
+                div.textContent = file.name;
+                const removeBtn = document.createElement("button");
+                removeBtn.textContent = "Remove";
+                removeBtn.type = "button";
+                removeBtn.onclick = () => {
+                    selectedMediaFiles.splice(idx, 1);
+                    updateMediaInput();
+                };
+                div.appendChild(removeBtn);
+                mediaPreview.appendChild(div);
+            });
+        }
+    }
+});
+
+
+
