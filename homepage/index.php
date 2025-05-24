@@ -53,7 +53,11 @@ session_start();
                     </div>
                     <div class="categories-container">
                         <?php foreach ($categories as $category): ?>
-                            <div class="category-box"><a href="#"><?php echo htmlspecialchars($category['name_']) ?></a></div>
+                            <div class="category-box" data-category="<?= htmlspecialchars($category['name_']) ?>">
+                                <a href="../explorepage/explorepage.php?category=<?= urlencode($category['name_']) ?>">
+                                    <?= htmlspecialchars($category['name_']) ?>
+                                </a>
+                            </div>
                         <?php endforeach; ?>
                     </div>
                 </div>

@@ -32,7 +32,7 @@ function getServices($db, $searchQuery, $page = 1, $servicesPerPage = 12, $minPr
     $whereClause = count($whereClauses) > 0 ? ' WHERE ' . implode(' AND ', $whereClauses) : '';
 
     $countQuery = '
-        SELECT COUNT(*)FROM services
+        SELECT COUNT(*) FROM services
             JOIN users ON services.user_id = users.id_
             JOIN categories ON services.category_id = categories.id_
         ' . $whereClause;

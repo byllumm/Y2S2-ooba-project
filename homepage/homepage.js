@@ -7,36 +7,16 @@ categoriesContainer.forEach((item, i) => {
     const categoryWidth = item.getBoundingClientRect().width;
 
     nextCategoryButton[i].addEventListener('click', () => {
-        item.scrollBy({
-            left: categoryWidth,
-            behavior: 'smooth'
-        });
+        item.scrollBy({ left: categoryWidth, behavior: 'smooth' });
     });
 
     preCategoryButton[i].addEventListener('click', () => {
-        item.scrollBy({
-            left: -categoryWidth,
-            behavior: 'smooth'
-        });
+        item.scrollBy({ left: -categoryWidth, behavior: 'smooth' });
     });
 
     function updateCategoryButtonStates() {
-
-        if (item.scrollLeft == 0) {
-            preCategoryButton[i].disabled = true;
-        }
-
-        else {
-            preCategoryButton[i].disabled = false;
-        }
-
-        if(item.scrollLeft + item.clientWidth >= item.scrollWidth) {
-            nextCategoryButton[i].disabled = true;
-        }
-
-        else {
-            nextCategoryButton[i].disabled = false;
-        }
+        preCategoryButton[i].disabled = item.scrollLeft <= 0;
+        nextCategoryButton[i].disabled = item.scrollLeft + item.clientWidth >= item.scrollWidth;
     }
 
     updateCategoryButtonStates();
@@ -52,54 +32,18 @@ featuredContainer.forEach((item, i) => {
     const featuredWidth = item.getBoundingClientRect().width;
 
     nextFeaturedButton[i].addEventListener('click', () => {
-        item.scrollBy({
-            left: featuredWidth,
-            behavior: 'smooth'
-        });
+        item.scrollBy({ left: featuredWidth, behavior: 'smooth' });
     });
 
     preFeaturedButton[i].addEventListener('click', () => {
-        item.scrollBy({
-            left: -featuredWidth,
-            behavior: 'smooth'
-        });
+        item.scrollBy({ left: -featuredWidth, behavior: 'smooth' });
     });
 
     function updateFeaturedButtonStates() {
-        if(item.scrollLeft == 0) {
-            preFeaturedButton[i].disabled = true;
-        }
-        else {
-            preFeaturedButton[i].disabled = false;
-        }
-
-        if(item.scrollLeft + item.clientWidth >= item.scrollWidth) {
-            nextFeaturedButton[i].disabled = true;
-        }
-        else {
-            nextFeaturedButton[i].disabled = false;
-        }
+        preFeaturedButton[i].disabled = item.scrollLeft <= 0;
+        nextFeaturedButton[i].disabled = item.scrollLeft + item.clientWidth >= item.scrollWidth;
     }
 
     updateFeaturedButtonStates();
     item.addEventListener('scroll', updateFeaturedButtonStates);
-});
-
-// Hide/show password
-const togglePasswordBtn = document.querySelectorAll(".toggle-password");
-
-togglePasswordBtn.forEach(toggle => {
-    toggle.addEventListener("click", () => {
-    const input = toggle.previousElementSibling;
-      
-      if (input.type === "password") {
-        input.type = "text";
-        toggle.textContent = "visibility"; // open eye
-      }
-      
-      else {
-        input.type = "password";
-        toggle.textContent = "visibility_off"; // closed eye
-      }
-    });
 });

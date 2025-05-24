@@ -125,7 +125,10 @@ function openChatWithFreelancer(serviceId, otherUserId, currentUserId) {
             serviceTitleEl.textContent = data.service?.title || 'Service Title';
 
             const chatMessagesDiv = document.getElementById('chatMessages');
-            chatMessagesDiv.innerHTML = '';
+            
+            while (chatMessagesDiv.firstChild) {
+                chatMessagesDiv.removeChild(chatMessagesDiv.firstChild);
+            }
 
             data.messages.forEach(msg => {
                 renderMessage(
@@ -217,10 +220,15 @@ document.querySelector('.notifications-button').addEventListener('click', async 
 
 function renderChatPreviews(notifications) {
     const container = document.getElementById('notifications');
-    container.innerHTML = '';
+    
+    while (container.firstChild) {
+        container.removeChild(container.firstChild);
+    }
 
     if (!notifications.length) {
-        container.innerHTML = '<p>No notifications</p>';
+        const noNotif = document.createElement('p');
+        noNotif.textContent = 'No notifications';
+        container.appendChild(noNotif);
         return;
     }
 
@@ -228,35 +236,53 @@ function renderChatPreviews(notifications) {
         const chatPreview = document.createElement('div');
         chatPreview.className = 'chatlist-preview';
 
-        chatPreview.innerHTML = `
-            <img src="${item.profile_picture || '../images/default-user-image.png'}" alt="${item.other_user_name}" class="other-user-img" />
-            <div class="chatlist-preview-info">
-                <p class='chatlist-service-title'>${item.service_title}</p>
-                <span class='other-user-name'>${item.other_user_name}</span>
-                <p class='other-last-message'>${item.last_message}</p>
-            </div>
-        `;
+        const img = document.createElement('img');
+        img.src = item.profile_picture || '../images/default-user-image.png';
+        img.alt = item.other_user_name;
+        img.className = 'other-user-img';
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'chatlist-preview-info';
+
+        const serviceTitleP = document.createElement('p');
+        serviceTitleP.className = 'chatlist-service-title';
+        serviceTitleP.textContent = item.service_title;
+
+        const userNameSpan = document.createElement('span');
+        userNameSpan.className = 'other-user-name';
+        userNameSpan.textContent = item.other_user_name;
+
+        const lastMessageP = document.createElement('p');
+        lastMessageP.className = 'other-last-message';
+        lastMessageP.textContent = item.last_message;
+
+        infoDiv.appendChild(serviceTitleP);
+        infoDiv.appendChild(userNameSpan);
+        infoDiv.appendChild(lastMessageP);
+
+        chatPreview.appendChild(img);
+        chatPreview.appendChild(infoDiv);
 
         chatPreview.dataset.serviceId = item.service_id;
         chatPreview.dataset.freelancerId = item.other_user_id;
 
-       chatPreview.addEventListener('click', () => {
-    const serviceId = parseInt(item.service_id, 10);
-    const otherUserId = parseInt(item.other_user_id, 10);
-    const currentUserId = window.currentUserId || parseInt(document.body.dataset.currentUserId, 10);
+        chatPreview.addEventListener('click', () => {
+            const serviceId = parseInt(item.service_id, 10);
+            const otherUserId = parseInt(item.other_user_id, 10);
+            const currentUserId = window.currentUserId || parseInt(document.body.dataset.currentUserId, 10);
 
-    // Ensure freelancerId is set for the URL (for navigation/bookmarks)
-    const freelancerId = otherUserId;
+            // Ensure freelancerId is set for the URL (for navigation/bookmarks)
+            const freelancerId = otherUserId;
 
-    const url = new URL(window.location);
-    url.searchParams.set('open_chat', '1');
-    url.searchParams.set('service_id', serviceId);
-    url.searchParams.set('freelancer_id', freelancerId);
-    url.searchParams.set('current_user_id', currentUserId);
-    history.replaceState(null, '', url.toString());
+            const url = new URL(window.location);
+            url.searchParams.set('open_chat', '1');
+            url.searchParams.set('service_id', serviceId);
+            url.searchParams.set('freelancer_id', freelancerId);
+            url.searchParams.set('current_user_id', currentUserId);
+            history.replaceState(null, '', url.toString());
 
-    openChatWithFreelancer(serviceId, otherUserId, currentUserId);
-});
+            openChatWithFreelancer(serviceId, otherUserId, currentUserId);
+        });
 
         container.appendChild(chatPreview);
     });
@@ -513,17 +539,25 @@ document.addEventListener('DOMContentLoaded', function () {
             mediaInput.files = dataTransfer.files;
 
             // Update preview
-            mediaPreview.innerHTML = "";
+            while (mediaPreview.firstChild) {
+                mediaPreview.removeChild(mediaPreview.firstChild);
+            }
+
             selectedMediaFiles.forEach((file, idx) => {
                 const div = document.createElement("div");
-                div.textContent = file.name;
+
+                const text = document.createTextNode(file.name);
+                div.appendChild(text);
+
                 const removeBtn = document.createElement("button");
                 removeBtn.textContent = "Remove";
                 removeBtn.type = "button";
+
                 removeBtn.onclick = () => {
                     selectedMediaFiles.splice(idx, 1);
                     updateMediaInput();
                 };
+
                 div.appendChild(removeBtn);
                 mediaPreview.appendChild(div);
             });
@@ -591,17 +625,23 @@ document.addEventListener('DOMContentLoaded', function () {
             editMediaInput.files = dataTransfer.files;
 
             // Update preview
-            editMediaPreview.innerHTML = "";
+            while (editMediaPreview.firstChild) {
+                editMediaPreview.removeChild(editMediaPreview.firstChild);
+            }
+
             selectedEditMediaFiles.forEach((file, idx) => {
                 const div = document.createElement("div");
-                div.textContent = file.name;
+                const text = document.createTextNode(file.name);
                 const removeBtn = document.createElement("button");
+
                 removeBtn.textContent = "Remove";
                 removeBtn.type = "button";
                 removeBtn.onclick = () => {
                     selectedEditMediaFiles.splice(idx, 1);
                     updateEditMediaInput();
                 };
+
+                div.appendChild(text);
                 div.appendChild(removeBtn);
                 editMediaPreview.appendChild(div);
             });

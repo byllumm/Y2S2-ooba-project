@@ -8,36 +8,16 @@ categoriesContainer.forEach((item, i) => {
     const scrollAmount = categoryBoxes[0]?.offsetWidth || 200;
 
     nextCategoryButton[i].addEventListener('click', () => {
-        item.scrollBy({
-            left: scrollAmount,
-            behavior: 'smooth'
-        });
+        item.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     });
 
     preCategoryButton[i].addEventListener('click', () => {
-        item.scrollBy({
-            left: -scrollAmount,
-            behavior: 'smooth'
-        });
+        item.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
     });
 
     function updateCategoryButtonStates() {
-
-        if (item.scrollLeft <= 0) {
-            preCategoryButton[i].disabled = true;
-        }
-
-        else {
-            preCategoryButton[i].disabled = false;
-        }
-
-        if(item.scrollLeft + item.clientWidth >= item.scrollWidth) {
-            nextCategoryButton[i].disabled = true;
-        }
-
-        else {
-            nextCategoryButton[i].disabled = false;
-        }
+        preCategoryButton[i].disabled = item.scrollLeft <= 0;
+        nextCategoryButton[i].disabled = item.scrollLeft + item.clientWidth >= item.scrollWidth;
     }
 
     updateCategoryButtonStates();
@@ -52,11 +32,10 @@ let currentSearchQuery = '';
 
 const filterPriceDropdown = document.getElementById('filterPriceDropdown');
 const filterToggle = document.getElementById('filterToggle');
-const priceDropdown = document.getElementById('filterPriceDropdown');
 const servicesContainer = document.getElementById('services-container');
 const paginationContainer = document.getElementById('pagination-container');
 
-document.getElementById('filterToggle').addEventListener('click', () => {
+filterToggle.addEventListener('click', () => {
     filterPriceDropdown.classList.toggle('dropdown-hidden');
 });
 
@@ -65,12 +44,19 @@ filterPriceDropdown.addEventListener("click", (e) => {
         currentMinPrice = parseFloat(e.target.getAttribute("data-min"));
         currentMaxPrice = parseFloat(e.target.getAttribute("data-max"));
 
-        filterToggle.innerHTML =
-            currentMaxPrice === Infinity
-                ? `€${currentMinPrice}+ <span class="material-symbols-rounded">keyboard_arrow_down</span>`
-                : `€${currentMinPrice} - €${currentMaxPrice} <span class="material-symbols-rounded">keyboard_arrow_down</span>`;
+        filterToggle.textContent = '';
+        
+        const priceText = currentMaxPrice === Infinity
+            ? `€${currentMinPrice}+`
+            : `€${currentMinPrice} - €${currentMaxPrice}`;
+        filterToggle.appendChild(document.createTextNode(priceText));
 
-        priceDropdown.classList.add("dropdown-hidden");
+        const arrow_icon = document.createElement('span');
+        arrow_icon.className = 'material-symbols-rounded';
+        arrow_icon.textContent = 'keyboard_arrow_down';
+        filterToggle.appendChild(arrow_icon);
+
+        filterPriceDropdown.classList.add("dropdown-hidden");
         filterToggle.classList.remove("active");
 
         loadServices(1, currentSearchQuery);
@@ -80,11 +66,9 @@ filterPriceDropdown.addEventListener("click", (e) => {
 document.querySelectorAll('.category-box').forEach(cat => {
     cat.addEventListener('click', () => {
         currentCategory = cat.getAttribute('data-category');
-
         document.querySelector('.explore-title').textContent = currentCategory;
-
         loadServices(1, currentSearchQuery);
-    })
+    });
 });
 
 function loadServices(page = 1, query = '') {
@@ -95,7 +79,7 @@ function loadServices(page = 1, query = '') {
     if (currentMinPrice !== null && currentMaxPrice !== null) {
         url += `&min_price=${encodeURIComponent(currentMinPrice)}&max_price=${encodeURIComponent(currentMaxPrice)}`;
     }
-    if(currentCategory) {
+    if (currentCategory) {
         url += `&category=${encodeURIComponent(currentCategory)}`;
     }
 
@@ -106,18 +90,13 @@ function loadServices(page = 1, query = '') {
             renderPagination(data.currentPage, data.totalPages);
         })
         .catch(() => {
-            servicesContainer.innerHTML = 'Error loading services.';
+            servicesContainer.textContent = 'Error loading services.';
         });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    currentSearchQuery = urlParams.get('search') || '';
-    loadServices(1, currentSearchQuery);
-});
-
 function renderServices(services) {
-    servicesContainer.innerHTML = '';
+    servicesContainer.replaceChildren();
+
     services.forEach(service => {
         const serviceEl = document.createElement('div');
         serviceEl.className = 'service-item';
@@ -132,9 +111,10 @@ function renderServices(services) {
         const img = document.createElement('img');
         img.src = service.media_url;
         img.className = 'service-image';
-
         imgContainer.appendChild(img);
+
         link.appendChild(imgContainer);
+        serviceEl.appendChild(link);
 
         const serviceInfo = document.createElement('div');
         serviceInfo.className = 'service-info';
@@ -192,15 +172,13 @@ function renderServices(services) {
         serviceInfo.appendChild(ratingInfo);
         serviceInfo.appendChild(price);
 
-        serviceEl.appendChild(link);
         serviceEl.appendChild(serviceInfo);
-
         servicesContainer.appendChild(serviceEl);
     });
 }
 
 function renderPagination(currentPage, totalPages) {
-    paginationContainer.innerHTML = '';
+    paginationContainer.replaceChildren();
 
     if (currentPage > 1) {
         const prevBtn = document.createElement('a');
@@ -235,5 +213,14 @@ function renderPagination(currentPage, totalPages) {
 document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     currentSearchQuery = urlParams.get('search') || '';
+    currentCategory = urlParams.get('category') || null;
+
+    if (currentCategory) {
+        const titleEl = document.querySelector('.explore-title');
+        if (titleEl) {
+            titleEl.textContent = currentCategory;
+        }
+    }
+
     loadServices(1, currentSearchQuery);
 });

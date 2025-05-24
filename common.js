@@ -106,3 +106,21 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+const togglePasswordBtn = document.querySelectorAll(".toggle-password");
+
+togglePasswordBtn.forEach(toggle => {
+    toggle.addEventListener("click", () => {
+    const input = toggle.previousElementSibling;
+      
+      if (input.type === "password") {
+        input.type = "text";
+        toggle.textContent = "visibility"; // open eye
+      }
+      
+      else {
+        input.type = "password";
+        toggle.textContent = "visibility_off"; // closed eye
+      }
+    });
+});
