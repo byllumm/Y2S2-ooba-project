@@ -59,6 +59,9 @@ document.getElementById('checkoutForm').addEventListener('submit', function (e) 
         .then(data => {
             if (data.success) {
                 document.getElementById('successMsg').style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = '../userpage/userpage.php';
+                }, 1500);
                 e.target.reset();
             } else {
                 alert(data.error || "Transaction failed.");

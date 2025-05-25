@@ -79,25 +79,26 @@ session_start();
 
                 <div class="featured-container">
                     <?php
-                    $stmt = $db->query('
-                    SELECT services.media_url, services.description_, users.name_, services.id_ AS service_id
-                    FROM services 
-                    JOIN users ON services.user_id = users.id_ 
-                    WHERE services.is_featured = 1
-                ');
-                    $featuredServices = $stmt->fetchAll(PDO::FETCH_ASSOC);
-                    foreach ($featuredServices as $service): ?>
-                        <div class="featured-box">
-                            <a href="../servicepage/servicepage.php?id=<?php echo htmlspecialchars($service['service_id']); ?>" class="featured-link">
-                                <img src="<?php echo htmlspecialchars($service['media_url']); ?>" alt="Featured Image" class="featured-image">
-                                <h3 class="featured-item-title"><?php echo htmlspecialchars($service['description_']); ?></h3>
-                            </a>
-                            <div class="user-info">
-                                <span class="user-by">by</span>
-                                <img src="../images/default-user-image.png" alt="Default User Image" class="user-image">
-                                <span class="user-name"><?php echo htmlspecialchars($service['name_']); ?></span>                            </div>
-                            </div>
-                    <?php endforeach; ?>
+$stmt = $db->query('
+    SELECT services.media_url, services.description_, users.name_, users.profile_picture, services.id_ AS service_id
+    FROM services 
+    JOIN users ON services.user_id = users.id_ 
+    WHERE services.is_featured = 1
+');
+$featuredServices = $stmt->fetchAll(PDO::FETCH_ASSOC);
+foreach ($featuredServices as $service): ?>
+    <div class="featured-box">
+        <a href="../servicepage/servicepage.php?id=<?php echo htmlspecialchars($service['service_id']); ?>" class="featured-link">
+            <img src="<?php echo htmlspecialchars($service['media_url']); ?>" alt="Featured Image" class="featured-image">
+            <h3 class="featured-item-title"><?php echo htmlspecialchars($service['description_']); ?></h3>
+        </a>
+        <div class="user-info">
+            <span class="user-by">by</span>
+            <img src="<?php echo htmlspecialchars($service['profile_picture'] ?: '../images/default-user-image.png'); ?>" alt="User Image" class="user-image">
+            <span class="user-name"><?php echo htmlspecialchars($service['name_']); ?></span>
+        </div>
+    </div>
+<?php endforeach; ?>
                 </div>
             </section>
 

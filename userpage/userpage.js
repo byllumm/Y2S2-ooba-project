@@ -667,3 +667,41 @@ passwordBtn.forEach(toggle => {
     });
 });
 
+document.querySelector('.create-category-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    fetch('../database/create-category.php', {
+        method: 'POST',
+        body: formData,
+        credentials: 'same-origin'
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert('Category created!');
+            this.reset();
+        } else {
+            alert(data.error || 'Failed to create category.');
+        }
+    });
+});
+
+// Handle Elevate User form
+document.querySelector('.elevate-user-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    fetch('../database/elevate-user.php', {
+        method: 'POST',
+        body: formData,
+        credentials: 'same-origin'
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert('User elevated to admin!');
+            this.reset();
+        } else {
+            alert(data.error || 'Failed to elevate user.');
+        }
+    });
+});

@@ -10,6 +10,15 @@ $chatFreelancerId = $_GET['freelancer_id'] ?? null;
 
 $userId = $_SESSION['id'];
 
+
+//Profile
+$stmt = $db->prepare('SELECT description_, is_admin FROM users WHERE id_ = ?');
+$stmt->execute([$userId]);
+$user = $stmt->fetch();
+$userDescription = $user['description_'] ?? 'Write a description for your profile.';
+$isAdmin = isset($user['is_admin']) && $user['is_admin'] == 1;
+
+
 //My Services
 $myServicesStmt = $db->prepare('
     SELECT 
@@ -97,14 +106,7 @@ $toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
                 <span class="user-name"><?php echo htmlspecialchars($_SESSION['name']); ?></span>
                 <span class="user-username">@<?php echo htmlspecialchars($_SESSION['username']); ?></span>
                 <span class="user-bio">
-                    <?php
-                    require_once '../database/connectdb.php';
-                    $db = getDatabaseConnection();
-                    $stmt = $db->prepare('SELECT description_ FROM users WHERE id_ = ?');
-                    $stmt->execute([$_SESSION['id']]);
-                    $user = $stmt->fetch();
-                    echo htmlspecialchars($user['description_'] ?? 'Write a description for your profile.');
-                    ?>
+                    <?php echo htmlspecialchars($userDescription); ?>
                 </span>
 
 
@@ -113,6 +115,7 @@ $toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
                     <p class="edit-user-profile-text">Edit profile</p>
                 </button>
 
+                <?php if ($isAdmin): ?>
                 <button class="elevate-user-button" id="openElevateUserBtn">
                     <span class="material-symbols-rounded">person</span>
                     <p class="elevate-user-text">Elevate User Status</p>
@@ -122,6 +125,7 @@ $toReceiveServices = $toReceiveStmt->fetchAll(PDO::FETCH_ASSOC);
                     <span class="material-symbols-rounded">view_list</span>
                     <p class="create-category-text">Create category</p>
                 </button>
+                <?php endif; ?> 
             </section>
 
             <div class="right-side">
