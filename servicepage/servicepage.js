@@ -148,4 +148,29 @@ document.addEventListener("DOMContentLoaded", () => {
             .catch(() => alert("Error adding to basket."));
         });
     }
+
+// Delete Service functionality
+    const deleteForm = document.getElementById('deleteServiceForm');
+    if (deleteForm) {
+        deleteForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!confirm('Are you sure you want to delete this service? This action cannot be undone.')) return;
+            const formData = new FormData(deleteForm);
+            fetch('../database/delete_service.php', {
+                method: 'POST',
+                body: formData,
+                credentials: 'include'
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Service deleted successfully.');
+                    window.location.href = '../userpage/userpage.php';
+                } else {
+                    alert(data.error || 'Failed to delete service.');
+                }
+            })
+            .catch(() => alert('Failed to delete service.'));
+        });
+    }
 });

@@ -162,7 +162,6 @@ if ($serviceId) {
 
 
                 <?php
-                //AND status_ = 2 talvez use isto na query depende se conseguir
                 $canReview = false;
                 $hasReviewed = false;
                 $hasPurchased = false;
@@ -208,7 +207,7 @@ if ($serviceId) {
                         <textarea name="review_text" class="review-input" placeholder="Write your review..." required></textarea>
                         <button type="submit" class="submit-button">Send Review</button>
                     </form>
-                <?php elseif($hasReviewed): ?>
+                <?php elseif ($hasReviewed): ?>
                     <div class="review-add-yours">
                         <p>You can only review once</p>
                     </div>
@@ -244,6 +243,17 @@ if ($serviceId) {
                     </div>
                 <?php endforeach ?>
             </section>
+
+            <?php if (isset($_SESSION['id']) && ($_SESSION['is_admin'] == 1 || $service['freelancer_id'] == $_SESSION['id'])): ?>
+                <section class="delete-service-section">
+                    <form id="deleteServiceForm" method="POST">
+                        <input type="hidden" name="service_id" value="<?= htmlspecialchars($serviceId) ?>">
+                        <button type="submit" id="deleteServiceBtn" class="delete-service-btn">
+                            Delete Service
+                        </button>
+                    </form>
+                </section>
+            <?php endif; ?>
         </main>
 
         <?php drawFooter(); ?>
