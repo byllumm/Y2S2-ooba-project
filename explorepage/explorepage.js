@@ -45,7 +45,7 @@ filterPriceDropdown.addEventListener("click", (e) => {
         currentMaxPrice = parseFloat(e.target.getAttribute("data-max"));
 
         filterToggle.textContent = '';
-        
+
         const priceText = currentMaxPrice === Infinity
             ? `€${currentMinPrice}+`
             : `€${currentMinPrice} - €${currentMaxPrice}`;
@@ -127,7 +127,7 @@ function renderServices(services) {
         userBy.textContent = 'by';
 
         const userImg = document.createElement('img');
-        userImg.src = '../images/default-user-image.png';
+        userImg.src = service.profile_picture || '../images/default-user-image.png';
         userImg.className = 'user-image';
 
         const userName = document.createElement('span');

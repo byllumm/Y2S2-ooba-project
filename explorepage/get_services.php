@@ -42,14 +42,14 @@ function getServices($db, $searchQuery, $page = 1, $servicesPerPage = 12, $minPr
     $totalPages = ceil($totalServices / $servicesPerPage);
 
     $sql = '
-        SELECT services.title_, services.price_, services.media_url, services.avg_rating,
-               users.name_, categories.name_ AS category_name, services.id_ as service_id
-        FROM services
-        JOIN users ON services.user_id = users.id_
-        JOIN categories ON services.category_id = categories.id_
-        ' . $whereClause . '
-        LIMIT :limit OFFSET :offset
-    ';
+    SELECT services.title_, services.price_, services.media_url, services.avg_rating,
+           users.name_, users.profile_picture, categories.name_ AS category_name, services.id_ as service_id
+    FROM services
+    JOIN users ON services.user_id = users.id_
+    JOIN categories ON services.category_id = categories.id_
+    ' . $whereClause . '
+    LIMIT :limit OFFSET :offset
+';
 
     $stmt = $db->prepare($sql);
 
