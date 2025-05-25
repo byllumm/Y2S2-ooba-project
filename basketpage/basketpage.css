@@ -30,6 +30,7 @@ main {
 }
 
 .service-item {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -169,6 +170,26 @@ main {
 .payment-button:hover {
     transform: scale(1.02);
     background-color: #34496B;
+}
+
+.remove-from-basket-btn {
+   background: none;
+    border: none;
+    cursor: pointer;
+    color: #c0392b;
+    position: absolute;
+    bottom: 1em;
+    right: 1em;
+    font-size: 1.5em;
+    padding: 0.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+.basket-quantity {
+    position: relative;
+    padding-right: 2.5em;
 }
 
 

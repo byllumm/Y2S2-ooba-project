@@ -76,11 +76,14 @@ $total = $subtotal + $tax;
                                             <span class="user-name"><?php echo htmlspecialchars($item['freelancer_name']); ?></span>
                                         </div>
                                         <div class="basket-quantity">
-                                            Quantity: <?php echo (int)$item['quantity']; ?>
+                                            Quantity: <span class="basket-quantity-value"><?php echo (int)$item['quantity']; ?></span>
                                         </div>
                                     </div>
                                 </div>
                                 <span class="service-price">€<?php echo number_format($item['price_'], 2); ?></span>
+                                <button class="remove-from-basket-btn" data-service-id="<?php echo $item['service_id']; ?>">
+                                    <span class="material-symbols-rounded">delete</span>
+                                </button>
                             </div>
                         <?php endforeach; ?>
                     <?php endif; ?>
@@ -102,9 +105,9 @@ $total = $subtotal + $tax;
 
 
                     <button class="payment-button"
-                    data-total="<?php echo number_format($subtotal, 2, '.', ''); ?>"
-                    data-tax="<?php echo number_format($tax, 2, '.', ''); ?>"
-                    data-final="<?php echo number_format($total, 2, '.', ''); ?>">
+                        data-total="<?php echo number_format($subtotal, 2, '.', ''); ?>"
+                        data-tax="<?php echo number_format($tax, 2, '.', ''); ?>"
+                        data-final="<?php echo number_format($total, 2, '.', ''); ?>">
                         <span class="payment-text"> Continue with payment</span>
                         <span class="payment-arrow material-symbols-rounded">arrow_forward_ios</span>
                     </button>
