@@ -29,7 +29,7 @@
 
 ## Running
     Go to the database folder and run 
-    ./setupdh.sh
+    ./setupdb.sh
     cd ..
     php -S localhost:9000
 
