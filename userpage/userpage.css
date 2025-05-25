@@ -890,6 +890,61 @@ button.to-receive-button:hover {
     }
 }
 
+@media (max-width: 700px) {
+  .edit-profile-popup,
+  .create-service-popup,
+  .elevate-user-popup,
+  .create-category-popup,
+  .edit-service-popup {
+    width: 90%;
+    padding: 1.5em;
+    max-height: 90vh;
+    border-radius: 0.8em;
+  }
+
+  .finish-edit-profile-btn,
+  .finish-create-service-btn,
+  .finish-elevate-user-btn,
+  .finish-create-category-btn {
+    font-size: 1.1em;
+    padding: 0.5em;
+  }
+
+  .close-edit-profile-btn,
+  .close-create-service-btn,
+  .close-elevate-user-btn,
+  .close-create-category-btn {
+    font-size: 1.2em;
+    width: 1.5em;
+    height: 1.5em;
+  }
+
+  .edit-profile-form-element,
+  .create-service-form-element,
+  .elevate-user-form-element,
+  .create-category-form-element {
+    margin: 0.5em 0;
+  }
+
+  .edit-profile-form-element label,
+  .create-service-form-element label,
+  .elevate-user-form-element label,
+  .create-category-form-element label {
+    font-size: 1em;
+  }
+
+  .edit-profile-form-element input[type="text"],
+  .edit-profile-form-element input[type="password"],
+  .create-service-form-element input[type="text"],
+  .create-service-form-element input[type="number"],
+  .elevate-user-form-element input[type="text"],
+  .create-category-form-element input[type="text"],
+  .edit-profile-form-element textarea,
+  .create-service-form-element textarea {
+    font-size: 0.95em;
+  }
+}
+
 .my-service-item {
     position: relative;
 }
@@ -899,6 +954,7 @@ button.to-receive-button:hover {
     bottom: 1em;
     right: 1em;
     background: #2A6FC3;
+    font-family: 'DM Sans', sans-serif;
     color: #fff;
     border: none;
     border-radius: 50%;
@@ -910,10 +966,10 @@ button.to-receive-button:hover {
     cursor: pointer;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     z-index: 2;
-    transition: background 0.2s;
+    transition: background-color 0.2s;
 }
 .edit-service-btn:hover {
-    background: #34496B;
+    background-color: #34496B;
 }
 .edit-service-btn .material-symbols-rounded {
     font-size: 1.5em;
