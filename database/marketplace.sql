@@ -178,11 +178,18 @@ INSERT INTO users (username_, name_, email_, password_, is_admin, profile_pictur
 --Services
 INSERT INTO services (user_id, category_id, title_, description_, price_, delivery_time, media_url, is_featured) VALUES 
 (1, 1, 'Custom Website Development', 'I will create a custom website tailored to your needs.', 500.00, 7, '../images/featured-1.png', 1),
-(2, 2, 'Logo Design', 'I will design a professional logo for your business.', 150.00, 3, '../images/featured-2.png', 1),
+(2, 2, 'Logo Design and Drawings', 'I will design a professional logo for your business.', 150.00, 3, '../images/featured-2.png', 1),
 (3, 8, 'SEO Optimization', 'Want to better your site visibility? I can make it happen with my SEO services.', 300.00, 5, '../images/featured-3.png', 1),
 (4, 6, 'Social Media Management', 'Tailored social media management just for you. Grow your audience now!', 400.00, 10, '../images/featured-4.png', 1),
 (5, 4, 'Video Editing', 'I will take away the boring part of making your own videos, just leave the editing to me.', 200.00, 4, '../images/featured-5.png', 1),
-(6, 5, 'Music Production', 'Helping new musicians is my passion. Turn your sound into something legendary with my professional music production.', 350.00, 14, '../images/featured-6.png', 1);
+(6, 5, 'Music Production', 'Helping new musicians is my passion. Turn your sound into something legendary with my professional music production.', 350.00, 14, '../images/featured-6.png', 1),
+(1, 1, 'API Development', 'I will build robust REST APIs for your application.', 250.00, 5, '../images/Async-API.png', 0),
+(2, 2, 'Business Card Design', 'Professional business card design for your brand.', 60.00, 2, '../images/business_cards.jpg', 0),
+(3, 3, 'Proofreading & Editing', 'I will proofread and edit your documents for clarity and grammar.', 80.00, 3, '../images/proofread.png', 0),
+(4, 4, 'Animated Explainer Video', 'Custom animated explainer videos for your business.', 350.00, 7, '../images/Explainer.jpg', 0),
+(5, 5, 'Podcast Intro Music', 'Catchy intro music for your podcast.', 5.00, 2, '../images/intro.jpg', 0),
+(6, 6, 'Instagram Marketing', 'Grow your Instagram audience with targeted marketing.', 180.00, 6, '../images/insta.jpg', 0),
+(1, 7, 'Business Plan Writing', 'I will write a detailed business plan for your startup.', 400.00, 10, '../images/plan.jpg', 0);
 
 
 
@@ -250,10 +257,10 @@ INSERT INTO reviews (service_request_id, reviewer_id, rating_, comment_, created
 
 --Basket
 INSERT INTO basket (user_id, service_id, quantity) VALUES 
-(1, 4, 1),  -- User 1 adds Social Media Management to basket
-(1, 6, 1),  -- User 1 adds Music Production to basket
-(2, 3, 1),  -- User 2 adds SEO Optimization to basket
-(6, 4, 1);  -- User 6 adds Social Media Management to basket
+(1, 4, 1), 
+(1, 6, 1), 
+(2, 3, 1),  
+(6, 4, 1);  
 
 
 
@@ -261,5 +268,18 @@ INSERT INTO basket (user_id, service_id, quantity) VALUES
 INSERT INTO service_media (service_id, media_url) VALUES 
 (1, '../images/service-image-1.png'),
 (1, '../images/service-image-2.png'),
-(1, '../images/service-image-3.png');
+(1, '../images/service-image-3.png'),
+(2, '../images/service-movie-1.mp4'),
+(2, '../images/featured-2.png'),
+(3, '../images/featured-3.png'),
+(4, '../images/featured-4.png'),
+(5, '../images/featured-5.png'),
+(6, '../images/featured-6.png'),
+(7, '../images/Async-API.png'),
+(8, '../images/business_cards.jpg'),
+(9, '../images/proofread.png'),
+(10, '../images/Explainer.jpg'),
+(11, '../images/intro.jpg'),
+(12, '../images/insta.jpg'),
+(13, '../images/plan.jpg');
 
