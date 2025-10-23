@@ -1,5 +1,9 @@
 # ltw01g07
 
+Group members:
+1. Guilherme Santos (up202304836@up.pt)
+2. Matilde Fonseca (up202306990@up.pt)
+
 ## Features
 
 **User:**
